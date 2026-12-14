@@ -230,15 +230,19 @@
       "</div></div>";
   }
 
+  /* كل بند رسمي = صف مقفول: رقم البند والصفحة، وبيتفتح على النص الإنجليزي.
+     لينك «المصدر» بيفتح ملف المصدر الرسمي على نفس الصفحة (#page=N). */
   function paraHtml(ref) {
     var p = window.PARAS[ref];
     if (!p) return "";
-    return '<div class="para">' +
-      '<div class="para-head">' +
+    return '<div class="para-item">' +
+      '<div class="para-row">' +
+      '<button class="para-toggle" type="button" data-para="1" aria-expanded="false">' +
       '<span class="ref">' + esc(p.ref) + "</span>" +
-      '<span class="para-src">' +
-      '<span class="ps-top">صفحة ' + p.page + ' · <span class="latin">' + esc(P.source.name) + "</span></span>" +
-      '<span class="ps-bot">' + esc(P.source.body) + "</span></span>" +
+      '<span class="p-meta">صفحة ' + p.page + "</span>" +
+      '<span class="p-chev" aria-hidden="true"></span>' +
+      "</button>" +
+      '<a class="p-link" href="' + P.source.pdf + "#page=" + p.page + '" target="_blank" rel="noopener">المصدر</a>' +
       "</div>" +
       '<div class="para-body">' + esc(p.text) + "</div>" +
       "</div>";
@@ -855,6 +859,16 @@
       var q = box.closest ? box.closest(".q") : null;
       var k = q ? q.getAttribute("data-k") : null;
       if (k) recordChoice(k, picked, correct);
+      return;
+    }
+
+    var pt = e.target.closest ? e.target.closest("[data-para]") : null;
+    if (pt) {
+      var item = pt.closest ? pt.closest(".para-item") : null;
+      if (item) {
+        var open = item.classList.toggle("open");
+        pt.setAttribute("aria-expanded", open ? "true" : "false");
+      }
       return;
     }
 
