@@ -10,6 +10,8 @@ window.PLATFORM = {
   owner: "أشرف حسونة — محاسب عام، أودو إمبلمنتور",
   ownerShort: "أشرف حسونة — محاسب عام",
   ownerEn: "Ashraf Hassuna — General Accountant",
+  ownerNameEn: "Ashraf Hassuna",
+  ownerRoleEn: "General Accountant",
 
   /* روابط التواصل في الفوتر — نفس ترتيب وأيقونات تطبيق عمالي.
      whatsapp رقم بالكامل، وemail عنوان بريد، والاتنين بيتحولوا لرابط في app.js */

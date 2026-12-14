@@ -243,7 +243,8 @@
   /* التذييل: الاسم الإنجليزي والسوشيال في كل الصفحات، ومفيش أي سطر تحتهم */
   function siteFooter() {
     return '<footer class="site-foot">' +
-      '<div class="foot-name-en" dir="ltr">' + esc(P.ownerEn) + "</div>" +
+      '<div class="foot-name-en" dir="ltr">' + esc(P.ownerNameEn) + "</div>" +
+      '<div class="foot-role" dir="ltr">' + esc(P.ownerRoleEn) + "</div>" +
       socialRow() +
       "</footer>";
   }

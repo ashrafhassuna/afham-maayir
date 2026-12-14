@@ -1162,6 +1162,13 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   font-weight: 700;
   color: var(--txt);
 }
+.foot-role {
+  font-family: var(--latin);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--dim);
+  margin-top: var(--s1);
+}
 /* روابط التواصل في الفوتر: أيقونات صغيرة زي فوتر تطبيق عمالي */
 .foot-social {
   display: flex;
