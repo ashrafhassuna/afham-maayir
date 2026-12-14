@@ -18,7 +18,7 @@
   }
 
   /* يلف المعادلات في اتجاه LTR عشان الأرقام ما تتقلبش جوه النص العربي */
-  var EQ = /(?:=\s*)?\d[\d,.]*%?(?:\s*[+\-−×÷=]\s*\(?\s*\d[\d,.]*%?\)?)+/g;
+  var EQ = /\d[\d,.]*%?(?:\s*[+\-−×÷=]\s*\(?\s*\d[\d,.]*%?\)?)+/g;
   function t(s) {
     return esc(s).replace(EQ, function (m) {
       return '<span class="num" dir="ltr">' + m + "</span>";
@@ -127,6 +127,14 @@
       "</div></div>";
   }
 
+  /* زر الوضع: واحد في الشريط العلوي، وواحد في هيدر الرئيسية */
+  function themeToggleHtml() {
+    return '<button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="الوضع الليلي" title="الوضع الليلي / النهاري">' +
+      '<span class="tt-ico tt-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.4 8.4 0 0 1 9.7 3.4 8.6 8.6 0 1 0 20.6 14.3Z"/></svg></span>' +
+      '<span class="tt-ico tt-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"/></svg></span>' +
+      "</button>";
+  }
+
   /* ---------- الصفحات ---------- */
 
   function renderHome() {
@@ -152,7 +160,7 @@
     app.innerHTML =
       '<div class="wrap">' +
       '<header class="brand">' +
-      "<h1>" + esc(P.brand) + "</h1>" +
+      '<div class="brand-top"><h1>' + esc(P.brand) + "</h1>" + themeToggleHtml() + "</div>" +
       '<p class="owner">' + esc(P.owner) + "</p>" +
       '<div class="rule"></div>' +
       "</header>" +
@@ -185,6 +193,7 @@
       '<div class="topbar"><div class="topbar-in">' +
       '<a class="back" href="#/">المعايير</a>' +
       '<span class="topbar-title">' + esc(std.code) + " — " + esc(std.ar) + "</span>" +
+      themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
       '<div class="std-head">' +
@@ -270,6 +279,7 @@
       '<div class="topbar"><div class="topbar-in">' +
       '<a class="back" href="#/s/' + slug + '">الموضوعات</a>' +
       '<span class="topbar-title">' + esc(std.code) + " · " + esc(tp.title) + "</span>" +
+      themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
       '<div class="chips">' + chips + "</div>" +
@@ -307,6 +317,7 @@
       '<div class="topbar"><div class="topbar-in">' +
       '<a class="back" href="#/s/' + slug + '">الموضوعات</a>' +
       '<span class="topbar-title">' + esc(ex.title) + "</span>" +
+      themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
       '<div class="t-head">' +
@@ -366,17 +377,52 @@
     }
   });
 
+  /* ---------- الوضع الليلي / النهاري ---------- */
+
+  var THEME_KEY = "afham-theme";
+
+  function themeNow() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function applyTheme(mode, remember) {
+    var light = mode === "light";
+    if (light) document.documentElement.setAttribute("data-theme", "light");
+    else document.documentElement.removeAttribute("data-theme");
+
+    var meta = document.getElementById("theme-color");
+    if (meta) meta.setAttribute("content", light ? "#faf7f0" : "#0d1116");
+
+    var btns = document.querySelectorAll(".theme-toggle");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-checked", light ? "false" : "true");
+      btns[i].setAttribute("title", light ? "الوضع النهاري — اضغط للوضع الليلي" : "الوضع الليلي — اضغط للوضع النهاري");
+    }
+    if (remember) {
+      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".theme-toggle") : null;
+    if (btn) applyTheme(themeNow() === "light" ? "dark" : "light", true);
+  });
+  applyTheme(themeNow(), false);
+
   /* ---------- الراوتر ---------- */
 
   function route() {
     var h = (location.hash || "#/").replace(/^#/, "");
     var parts = h.split("/").filter(Boolean);
     if (parts[0] === "s" && parts[1]) {
-      if (parts[2] === "t" && parts[3]) return renderTopic(parts[1], parts[3]);
-      if (parts[2] === "exam") return renderExam(parts[1]);
-      return renderStandard(parts[1]);
+      if (parts[2] === "t" && parts[3]) renderTopic(parts[1], parts[3]);
+      else if (parts[2] === "exam") renderExam(parts[1]);
+      else renderStandard(parts[1]);
+    } else {
+      renderHome();
     }
-    renderHome();
+    /* كل صفحة بترسم زر الوضع من جديد، فبنظبط حالته بعد الرسم */
+    applyTheme(themeNow(), false);
   }
 
   window.addEventListener("hashchange", route);
