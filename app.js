@@ -526,7 +526,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = P.brand + " — " + P.ownerNameAr;
+    document.title = P.brand;
     window.scrollTo(0, 0);
   }
 
