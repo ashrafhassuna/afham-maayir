@@ -240,12 +240,11 @@
     return links ? '<div class="foot-social">' + links + "</div>" : "";
   }
 
-  /* التذييل: الاسم الإنجليزي والسوشيال في كل الصفحات، وسطر المصادر في الرئيسية بس */
-  function siteFooter(withNote) {
+  /* التذييل: الاسم الإنجليزي والسوشيال في كل الصفحات، ومفيش أي سطر تحتهم */
+  function siteFooter() {
     return '<footer class="site-foot">' +
       '<div class="foot-name-en" dir="ltr">' + esc(P.ownerEn) + "</div>" +
       socialRow() +
-      (withNote ? '<div class="foot-note">كل نص بند في المنصة من النص المعتمد رسميًا، ومفيش شرح من طرف تالت في النصوص.</div>' : "") +
       "</footer>";
   }
 
@@ -355,6 +354,13 @@
   }
 
   /* زر الوضع: واحد في الشريط العلوي، وواحد في هيدر الرئيسية */
+  /* زر الرجوع: سهم + اللابل، واضح في كل الصفحات الداخلية */
+  function backBtn(href, label) {
+    return '<a class="back" href="' + href + '">' +
+      '<svg class="back-ar" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>' +
+      '<span>' + esc(label) + "</span></a>";
+  }
+
   function themeToggleHtml() {
     return '<button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="الوضع الليلي" title="الوضع الليلي / النهاري">' +
       '<span class="tt-ico tt-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.4 8.4 0 0 1 9.7 3.4 8.6 8.6 0 1 0 20.6 14.3Z"/></svg></span>' +
@@ -432,7 +438,7 @@
 
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in">' +
-      '<a class="back" href="#/">المعايير</a>' +
+      backBtn("#/", "المعايير") +
       '<span class="topbar-title">تقدمك</span>' +
       themeToggleHtml() +
       "</div></div>" +
@@ -492,7 +498,7 @@
       '<div class="std-list">' + ready.map(card).join("") + "</div>" +
       '<div class="section-label">اللي جاي بالترتيب</div>' +
       '<div class="std-list">' + soon.map(card).join("") + "</div>" +
-      siteFooter(true) +
+      siteFooter() +
       "</div>";
 
     document.title = P.brand + " — " + P.owner;
@@ -519,16 +525,11 @@
 
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in">' +
-      '<a class="back" href="#/">المعايير</a>' +
-      '<span class="topbar-title">' + esc(std.code) + " — " + esc(std.ar) + "</span>" +
+      backBtn("#/", "المعايير") +
+      '<span class="topbar-title">' + esc(std.code) + " · " + esc(std.ar) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
-      '<div class="std-head">' +
-      '<div class="code">' + esc(std.code) + "</div>" +
-      "<h1>" + esc(std.ar) + "</h1>" +
-      '<div class="en">' + esc(std.en) + "</div>" +
-      "</div>" +
       '<div class="section-label">الموضوعات</div>' +
       '<div class="topics">' + topics + "</div>" +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +
@@ -627,8 +628,8 @@
 
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
-      '<a class="back" href="#/s/' + slug + '">الموضوعات</a>' +
-      '<span class="topbar-title">' + esc(std.code) + " · " + esc(tp.title) + "</span>" +
+      backBtn("#/s/" + slug, "الموضوعات") +
+      '<span class="topbar-title">' + esc(std.code) + " · " + esc(std.ar) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' +
@@ -699,7 +700,7 @@
   function runShell(cfg) {
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
-      '<a class="back" href="' + cfg.backHref + '">' + esc(cfg.backLabel) + "</a>" +
+      backBtn(cfg.backHref, cfg.backLabel) +
       '<span class="topbar-title">' + esc(cfg.barTitle) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
@@ -800,7 +801,7 @@
     var base = "#/s/" + slug + "/exam";
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
-      '<a class="back" href="#/s/' + slug + '">الموضوعات</a>' +
+      backBtn("#/s/" + slug, "الموضوعات") +
       '<span class="topbar-title">' + esc(ex.title) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +

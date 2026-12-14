@@ -182,20 +182,29 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
   font-family: var(--ar);
   font-size: var(--fs-sm);
-  color: var(--dim);
+  font-weight: 600;
+  color: var(--txt);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--rpill);
-  padding: var(--s1) var(--s3);
+  padding: var(--s2) var(--s3);
+  min-height: 40px;
   white-space: nowrap;
   flex: 0 0 auto;
 }
-.back:hover { color: var(--txt); text-decoration: none; border-color: var(--dim-2); }
+.back .back-ar { color: var(--accent); flex: 0 0 auto; }
+.back:hover { color: var(--accent); text-decoration: none; border-color: var(--accent-line-mid); }
+.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .topbar-title {
-  font-size: var(--fs-sm);
-  color: var(--dim);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--txt);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -398,29 +407,6 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 }
 
 /* ---------- صفحة المعيار ---------- */
-
-.std-head { padding: var(--s6) 0 0; }
-.std-head .code {
-  font-family: var(--latin);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  color: var(--accent);
-}
-.std-head h1 {
-  font-size: var(--fs-h1);
-  font-weight: 700;
-  line-height: 1.35;
-  margin: var(--s2) 0 0;
-}
-.std-head .en {
-  font-family: var(--latin);
-  font-size: var(--fs-sm);
-  color: var(--dim-2);
-  margin-top: var(--s1);
-  direction: ltr;
-  unicode-bidi: isolate;
-  text-align: right;
-}
 
 /* ---------- الكروت ---------- */
 
@@ -1172,9 +1158,9 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 }
 .foot-name-en {
   font-family: var(--latin);
-  font-size: var(--fs-xs);
-  color: var(--dim-2);
-  margin-top: var(--s1);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--txt);
 }
 /* روابط التواصل في الفوتر: أيقونات صغيرة زي فوتر تطبيق عمالي */
 .foot-social {
@@ -1205,14 +1191,6 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   text-decoration: none;
 }
 
-.foot-note {
-  font-size: var(--fs-xs);
-  color: var(--dim-2);
-  line-height: 1.9;
-  margin-top: var(--s3);
-  max-width: 62ch;
-  margin-inline: auto;
-}
 
 /* ---------- الشاشات الأوسع ---------- */
 
