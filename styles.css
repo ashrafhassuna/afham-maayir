@@ -244,57 +244,25 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 .topbar-in .theme-toggle .tt-ico { width: var(--s5); height: var(--s5); }
 .topbar-in .theme-toggle .tt-ico svg { width: 15px; height: 15px; }
 
-/* ---------- الهيدر ---------- */
-
-.brand { padding: var(--s5) 0 var(--s4); }
+/* ---------- الشريط العلوي والهيدر ---------- */
 
 .brand-mark {
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--dim);
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
-.brand h1 {
-  font-size: var(--fs-hero);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.brand .owner {
+.topbar-hello {
   font-size: var(--fs-sm);
   color: var(--dim);
-  margin-top: var(--s2);
-  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.topbar-hello .latin { color: var(--txt); }
 
-.rule {
-  height: 1px;
-  background: var(--line);
-  margin-top: var(--s5);
-}
-
-/* الترحيب والبروفايل */
-.hello {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--s2);
-  flex-wrap: wrap;
-  margin-top: var(--s4);
-  font-size: var(--fs-sm);
-}
-.hello-txt { color: var(--txt); font-weight: 600; }
-.hello-name {
-  font-family: var(--latin);
-  font-size: var(--fs-xs);
-  color: var(--dim);
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  border-radius: var(--rpill);
-  padding: var(--s1) var(--s2);
-}
 .hello-link {
   font-size: var(--fs-xs);
   color: var(--accent);
@@ -302,65 +270,9 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   border-radius: var(--rpill);
   padding: var(--s1) var(--s3);
   background: var(--accent-soft);
+  white-space: nowrap;
 }
 .hello-link:hover { text-decoration: none; border-color: var(--accent); }
-
-/* ---------- الهيرو ---------- */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s5);
-  padding: var(--s4) 0 var(--s3);
-  align-items: start;
-}
-.hero .brand { padding: 0; }
-.hero + .section-label { margin-top: var(--s4); }
-
-.hero-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r3);
-  box-shadow: var(--shadow);
-  padding: var(--s4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-}
-.hc-label { font-size: var(--fs-2xs); color: var(--dim-2); }
-.hc-big { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; }
-.hc-pct {
-  font-family: var(--latin);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--accent);
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-.hc-sub { font-size: var(--fs-xs); color: var(--dim); }
-.hc-rows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s1);
-  border-top: 1px solid var(--line-soft);
-  padding-top: var(--s3);
-}
-.hc-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s2);
-  font-size: var(--fs-xs);
-  color: var(--dim);
-}
-.hc-row b { color: var(--txt); font-weight: 600; }
-.hc-link {
-  font-size: var(--fs-xs);
-  color: var(--accent);
-  align-self: flex-start;
-}
-.hc-link:hover { text-decoration: underline; }
 
 /* ---------- عناوين الأقسام ---------- */
 
@@ -467,6 +379,8 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   line-height: 1.2;
 }
 .prog-txt { font-size: var(--fs-xs); color: var(--dim); line-height: 1.6; }
+.acc-line { font-size: var(--fs-xs); color: var(--dim); line-height: 1.6; margin-top: var(--s2); }
+.acc-line b { color: var(--txt); font-weight: 600; }
 
 .bar {
   height: var(--s1);
@@ -1267,13 +1181,26 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   display: inline-block;
 }
 
-.foot {
-  margin-top: var(--s6);
-  padding-top: var(--s4);
+.site-foot {
+  margin-top: var(--s7);
+  padding-top: var(--s5);
   border-top: 1px solid var(--line-soft);
+  text-align: center;
+}
+.foot-name { font-size: var(--fs-sm); font-weight: 600; color: var(--txt); }
+.foot-name-en {
+  font-family: var(--latin);
+  font-size: var(--fs-xs);
+  color: var(--dim-2);
+  margin-top: var(--s1);
+}
+.foot-note {
   font-size: var(--fs-xs);
   color: var(--dim-2);
   line-height: 1.9;
+  margin-top: var(--s3);
+  max-width: 62ch;
+  margin-inline: auto;
 }
 
 /* ---------- الشاشات الأوسع ---------- */
@@ -1290,7 +1217,6 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 
 /* لابتوب: المعايير عمودين، والكارت أوسع */
 @media (min-width: 1000px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); gap: var(--s6); }
   .std-list { grid-template-columns: 1fr 1fr; gap: var(--s4); }
   .std-list > .std:only-child { grid-column: 1 / -1; }
   /* الكارت الوحيد في الصف يبقى صف عريض: العنوان يمين والتقدم شمال */
@@ -1319,6 +1245,10 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 
 @media (min-width: 1100px) {
   :root { --gutter: var(--s8); }
+}
+
+@media (max-width: 430px) {
+  .topbar-hello { display: none; }
 }
 
 @media (max-width: 400px) {

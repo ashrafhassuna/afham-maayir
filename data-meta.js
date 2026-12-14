@@ -8,6 +8,8 @@ window.registerStandard = function (slug, obj) { window.CONTENT[slug] = obj; };
 window.PLATFORM = {
   brand: "افهم معايير",
   owner: "أشرف حسونة — محاسب عام، أودو إمبلمنتور",
+  ownerShort: "أشرف حسونة — محاسب عام",
+  ownerEn: "Ashraf Hassuna — General Accountant",
 
   /* المصدر الرسمي للنصوص — واحد لكل المعايير، وبيتكرر في كل بند */
   source: {

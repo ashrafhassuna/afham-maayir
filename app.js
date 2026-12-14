@@ -116,11 +116,19 @@
       if (std.status !== "ready") return;
       contentFor(std.slug).topics.forEach(function (tp) {
         var s = tally(std.slug, "t" + tp.n, tp.quiz.theory.length);
-        if (s.ans) rows.push({ slug: std.slug, code: std.code, num: tp.n, title: tp.title, s: s });
+        if (s.ans >= 3) rows.push({ slug: std.slug, code: std.code, num: tp.n, title: tp.title, s: s });
       });
     });
     rows.sort(function (a, b) { return (a.s.pct - b.s.pct) || (b.s.ans - a.s.ans); });
     return rows.slice(0, howMany || 3);
+  }
+
+  function startedCount(slug) {
+    var c = contentFor(slug), k = 0;
+    c.topics.forEach(function (tp) {
+      if (tally(slug, "t" + tp.n, tp.quiz.theory.length).ans) k++;
+    });
+    return k;
   }
 
   function n(v) { return '<span class="num" dir="ltr">' + esc(v) + "</span>"; }
@@ -140,20 +148,32 @@
       barHtml(pct);
   }
 
+  /* النسبة الكبيرة = نسبة اللي جاوبته من المنهج (تقدم)، والدقة سطر لوحدها */
+  function progressBlock(ts, emptyTxt) {
+    var has = ts.ans > 0;
+    return '<div class="prog-big"><span class="pv">' + (has ? n(ts.cover + "%") : "—") + "</span>" +
+      '<span class="pl">' + (has
+        ? "جاوبت " + n(ts.ans) + " من " + n(ts.total) + " سؤال"
+        : emptyTxt) + "</span></div>" +
+      barHtml(has ? ts.cover : null) +
+      (has ? '<div class="acc-line">دقة الإجابات <b>' + n(ts.pct + "%") + "</b> · " +
+        n(ts.right) + " صح من " + n(ts.ans) + "</div>" : "");
+  }
+
   function stdProgInner(slug) {
     var s = stdTally(slug);
     var txt = s.ans
-      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " · " + n(s.right) + " صح"
+      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " سؤال · دقة " + n(s.pct + "%")
       : "لسه ما بدأتش · " + n(s.total) + " سؤال";
-    return progBlock(s.pct, txt);
+    return progBlock(s.ans ? s.cover : null, txt);
   }
 
   function scopeProgInner(slug, scope, total) {
     var s = tally(slug, scope, total);
     var txt = s.ans
-      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " · " + n(s.right) + " صح"
+      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " سؤال · دقة " + n(s.pct + "%")
       : "لسه ما جاوبتش · " + n(s.total) + " سؤال";
-    return progBlock(s.pct, txt);
+    return progBlock(s.ans ? s.cover : null, txt);
   }
 
   function refreshStrips() {
@@ -179,16 +199,20 @@
       esc(resetLabel) + "</button></div>";
   }
 
-  /* التحية عربي دايمًا. لو الاسم مكتوب بحروف عربية يدخل في الجملة،
-     ولو لاتيني يبقى شيب جنبها مش جوه الجملة. */
-  function helloHtml() {
+  /* تحية مختصرة للشريط العلوي. الاسم اللاتيني في ران لوحده عشان ما يلخبطش الجملة */
+  function helloText() {
     var g = progRead();
-    var arName = /[\u0600-\u06FF]/.test(g.name);
-    return '<div class="hello">' +
-      '<span class="hello-txt">' + (arName ? "أهلًا يا " + esc(g.name) : "أهلًا بيك") + "</span>" +
-      (g.name && !arName ? '<span class="hello-name" dir="ltr">' + esc(g.name) + "</span>" : "") +
-      '<a class="hello-link" href="#/p">تقدمك</a>' +
-      "</div>";
+    if (!g.name) return "أهلًا";
+    if (/[\u0600-\u06FF]/.test(g.name)) return "أهلًا يا " + esc(g.name);
+    return 'أهلًا، <span class="latin">' + esc(g.name) + "</span>";
+  }
+
+  function siteFooter() {
+    return '<footer class="site-foot">' +
+      '<div class="foot-name">' + esc(P.ownerShort) + "</div>" +
+      '<div class="foot-name-en" dir="ltr">' + esc(P.ownerEn) + "</div>" +
+      '<div class="foot-note">كل نص بند في المنصة من النص المعتمد رسميًا، ومفيش شرح من طرف تالت في النصوص.</div>' +
+      "</footer>";
   }
 
   function nameCard(firstRun) {
@@ -310,19 +334,17 @@
 
   function stdProgressCard(slug, std) {
     var s = stdTally(slug);
-    var weak = weakList(3).filter(function (w) { return w.slug === slug; });
+    var weak = startedCount(slug) >= 2
+      ? weakList(3).filter(function (w) { return w.slug === slug; })
+      : [];
     return '<div class="card prog-card">' +
       '<div class="card-label">تقدمك في ' + esc(std.code) + "</div>" +
-      '<div class="prog-big"><span class="pv">' + (s.pct == null ? "—" : n(s.pct + "%")) + "</span>" +
-      '<span class="pl">' + (s.ans
-        ? n(s.right) + " صح من " + n(s.ans) + " · جاوبت على " + n(s.ans) + " من " + n(s.total) + " سؤال"
-        : "لسه ما جاوبتش على أي سؤال") + "</span></div>" +
-      barHtml(s.pct) +
+      progressBlock(s, "لسه ما جاوبتش على أي سؤال") +
       (weak.length ? '<div class="weak"><div class="sub-label"><span class="dot bad"></span>أضعف المواضيع</div>' +
         weak.map(function (w) {
           return '<a class="weak-row" href="#/s/' + w.slug + "/t/" + w.num + '">' +
             '<span class="weak-name">' + esc(w.title) + "</span>" +
-            '<span class="weak-num">' + n(w.s.pct + "%") + " · " + n(w.s.ans) + " سؤال</span></a>";
+            '<span class="weak-num">دقة ' + n(w.s.pct + "%") + " · " + n(w.s.ans) + " سؤال</span></a>";
         }).join("") + "</div>" : "") +
       '<a class="btn ghost" href="#/p">كل التفاصيل</a>' +
       "</div>";
@@ -331,8 +353,10 @@
   function progRow(slug, scope, label, ts) {
     return '<div class="prow">' +
       '<div class="prow-top"><span class="prow-name">' + esc(label) + "</span>" +
-      '<span class="prow-num">' + (ts.ans ? n(ts.right + "/" + ts.total) + " · " + n(ts.pct + "%") : "—") + "</span></div>" +
-      barHtml(ts.pct) +
+      '<span class="prow-num">' + (ts.ans
+        ? "جاوبت " + n(ts.ans) + " من " + n(ts.total) + " · " + n(ts.right) + " صح"
+        : "لسه ما بدأتش") + "</span></div>" +
+      barHtml(ts.ans ? ts.cover : null) +
       '<button class="linkbtn" type="button" data-reset="' + esc(slug + "|" + scope) + '">صفّر</button>' +
       "</div>";
   }
@@ -369,21 +393,18 @@
       }
       return '<div class="card prog-card">' +
         '<div class="card-label">' + esc(std.code) + " — " + esc(std.ar) + "</div>" +
-        '<div class="prog-big"><span class="pv">' + (s.pct == null ? "—" : n(s.pct + "%")) + "</span>" +
-        '<span class="pl">' + (s.ans
-          ? n(s.right) + " صح من " + n(s.ans) + " · جاوبت على " + n(s.ans) + " من " + n(s.total) + " سؤال"
-          : "لسه ما جاوبتش على أي سؤال") + "</span></div>" +
-        barHtml(s.pct) +
+        progressBlock(s, "لسه ما جاوبتش على أي سؤال") +
         '<div class="prog-rows">' + rows + "</div></div>";
     }).join("");
 
-    var weak = weakList(3);
+    var startedAll = ready.reduce(function (a, st) { return a + startedCount(st.slug); }, 0);
+    var weak = startedAll >= 2 ? weakList(3) : [];
     var weakHtml = weak.length
       ? '<div class="card"><div class="card-label">أضعف المواضيع</div>' +
         '<div class="weak-list">' + weak.map(function (w) {
           return '<a class="weak-row" href="#/s/' + w.slug + "/t/" + w.num + '">' +
             '<span class="weak-name">' + esc(w.code) + " · " + esc(w.title) + "</span>" +
-            '<span class="weak-num">' + n(w.s.pct + "%") + " · " + n(w.s.ans) + " سؤال</span></a>";
+            '<span class="weak-num">دقة ' + n(w.s.pct + "%") + " · " + n(w.s.ans) + " سؤال</span></a>";
         }).join("") + "</div></div>"
       : "";
 
@@ -421,44 +442,6 @@
     window.scrollTo(0, 0);
   }
 
-  /* كارت الهيرو: ملخص حقيقي جنب العنوان بدل نص الشاشة الفاضي */
-  function heroCard() {
-    var std = null;
-    P.standards.forEach(function (s) { if (!std && s.status === "ready") std = s; });
-    if (!std) return "";
-    var c = contentFor(std.slug);
-    var s = stdTally(std.slug);
-    var started = 0;
-    c.topics.forEach(function (tp) {
-      if (tally(std.slug, "t" + tp.n, tp.quiz.theory.length).ans) started++;
-    });
-    if (!s.ans) {
-      return '<aside class="hero-card">' +
-        '<div class="hc-label">' + esc(std.code) + " · " + esc(std.ar) + "</div>" +
-        '<div class="hc-big"><span class="hc-pct">' + esc(String(c.topics.length)) + "</span>" +
-        '<span class="hc-sub">موضوع · ' + n(s.total) + " سؤال</span></div>" +
-        '<div class="hc-rows">' +
-        '<div class="hc-row"><span>أول موضوع</span><b>' + esc(c.topics[0].title) + "</b></div>" +
-        '<div class="hc-row"><span>الامتحان</span><b>نظري وعملي</b></div>' +
-        "</div>" +
-        '<a class="btn ghost" href="#/s/' + std.slug + '/t/1">ابدأ من أول موضوع</a>' +
-        "</aside>";
-    }
-    var weak = weakList(1)[0];
-    return '<aside class="hero-card">' +
-      '<div class="hc-label">تقدمك في ' + esc(std.code) + "</div>" +
-      '<div class="hc-big"><span class="hc-pct">' + esc(String(s.pct) + "%") + "</span>" +
-      '<span class="hc-sub">' + n(s.right) + " صح من " + n(s.ans) + "</span></div>" +
-      barHtml(s.pct) +
-      '<div class="hc-rows">' +
-      '<div class="hc-row"><span>مواضيع بدأتها</span><b>' + n(started) + " من " + n(c.topics.length) + "</b></div>" +
-      '<div class="hc-row"><span>جاوبت</span><b>' + n(s.ans) + " من " + n(s.total) + " سؤال</b></div>" +
-      (weak ? '<div class="hc-row"><span>أضعف موضوع</span><b>' + esc(weak.title) + " · " + n(weak.s.pct + "%") + "</b></div>" : "") +
-      "</div>" +
-      '<a class="hc-link" href="#/p">كل التفاصيل ←</a>' +
-      "</aside>";
-  }
-
   function renderHome() {
     var ready = [], soon = [];
     P.standards.forEach(function (s) { (s.status === "ready" ? ready : soon).push(s); });
@@ -483,23 +466,16 @@
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in">' +
       '<span class="brand-mark">' + esc(P.brand) + "</span>" +
+      '<span class="topbar-hello">' + helloText() + "</span>" +
+      '<a class="hello-link" href="#/p">تقدمك</a>' +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
-      '<div class="hero">' +
-      '<header class="brand">' +
-      "<h1>" + esc(P.brand) + "</h1>" +
-      '<p class="owner">' + esc(P.owner) + "</p>" +
-      helloHtml() +
-      "</header>" +
-      heroCard() +
-      "</div>" +
-      (progRead().name || progRead().asked ? "" : nameCard(true)) +
       '<div class="section-label">المعايير المتاحة</div>' +
       '<div class="std-list">' + ready.map(card).join("") + "</div>" +
       '<div class="section-label">اللي جاي بالترتيب</div>' +
       '<div class="std-list">' + soon.map(card).join("") + "</div>" +
-      '<div class="foot">كل نص بند في المنصة من النص المعتمد رسميًا، ومفيش شرح من طرف تالت في النصوص. الشرح العربي والتمارين من إعداد ' + esc(P.owner) + ".</div>" +
+      siteFooter() +
       "</div>";
 
     document.title = P.brand + " — " + P.owner;
@@ -593,11 +569,7 @@
     var href = "#/s/" + slug + "/t/" + tp.n + "/q";
     var label = s.ans === 0 ? "ابدأ الأسئلة" : (s.ans < s.total ? "كمّل الأسئلة" : "راجع الأسئلة");
     return '<div class="card quiz-cta">' +
-      '<div class="prog-big"><span class="pv">' + (s.pct == null ? "—" : n(s.pct + "%")) + "</span>" +
-      '<span class="pl">' + (s.ans
-        ? n(s.right) + " صح من " + n(s.ans) + " · جاوبت على " + n(s.ans) + " من " + n(s.total) + " سؤال"
-        : n(s.total) + " أسئلة على الموضوع، وسؤال عملي في الآخر") + "</span></div>" +
-      barHtml(s.pct) +
+      progressBlock(s, n(s.total) + " أسئلة على الموضوع، وسؤال عملي في الآخر") +
       '<a class="btn block" href="' + href + '">' + esc(label) + "</a>" +
       "</div>";
   }
@@ -740,7 +712,9 @@
       body: '<div class="card summary">' +
         '<div class="card-label">النتيجة</div>' +
         '<div class="big-score">' + n(s.right + " / " + s.total) + "</div>" +
-        '<div class="summary-line">' + (s.pct == null ? "" : n(s.pct + "%") + " · ") + esc(msg) + "</div>" +
+        '<div class="summary-line">' + (s.pct == null ? ""
+          : "دقة " + n(s.pct + "%") +
+            (s.ans < s.total ? " · جاوبت " + n(s.ans) + " من " + n(s.total) : "") + " · ") + esc(msg) + "</div>" +
         barHtml(s.pct) +
         '<div class="btn-row"><a class="btn" href="' + cfg.base + '/0">راجع الأسئلة من الأول</a>' +
         '<a class="btn ghost" href="' + cfg.doneHref + '">' + esc(cfg.doneLabel) + "</a></div>" +
@@ -832,11 +806,7 @@
       '<div class="card explain"><div class="card-label">تعليمات</div><p>' + t(ex.brief) + "</p></div>" +
       '<div class="card quiz-cta">' +
       '<div class="card-label">الجزء النظري</div>' +
-      '<div class="prog-big"><span class="pv">' + (s.pct == null ? "—" : n(s.pct + "%")) + "</span>" +
-      '<span class="pl">' + (s.ans
-        ? n(s.right) + " صح من " + n(s.ans) + " · جاوبت على " + n(s.ans) + " من " + n(s.total)
-        : n(ex.theory.length) + " سؤال، سؤال ورا سؤال") + "</span></div>" +
-      barHtml(s.pct) +
+      progressBlock(s, n(ex.theory.length) + " سؤال، سؤال ورا سؤال") +
       '<a class="btn block" href="' + base + '/theory">' +
       (s.ans === 0 ? "ابدأ النظري" : (s.ans < s.total ? "كمّل النظري" : "راجع النظري")) + "</a>" +
       "</div>" +
