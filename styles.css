@@ -449,6 +449,7 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 .topics { display: grid; gap: var(--s3); margin-top: var(--s4); }
 
 .topic-card {
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: 0;
@@ -460,6 +461,32 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   box-shadow: var(--shadow);
 }
 .topic-card:hover { text-decoration: none; border-color: var(--accent-line-mid); }
+
+/* حالة الموضوع: اتخلص (كل أسئلته اتجاوبت) أو بدأ */
+.topic-card.done {
+  background: var(--accent-soft);
+  border-color: var(--accent-line-mid);
+}
+.topic-card.done .tnum {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--rpill);
+}
+.topic-card.done .tc-quiz { background: transparent; }
+.topic-card.done .tc-q-num,
+.topic-card.partial .tc-q-num { color: var(--accent); font-weight: 700; }
+.topic-card.partial .tnum { color: var(--txt); border-color: var(--accent-line-mid); }
+.topic-card.partial::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--accent);
+  border-start-start-radius: var(--r2);
+  border-end-start-radius: var(--r2);
+}
 
 .tc-main {
   flex: 1 1 auto;
@@ -1024,6 +1051,7 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 
 .prog-rows { display: flex; flex-direction: column; }
 .prow {
+  position: relative;
   padding: var(--s3) 0;
   border-top: 1px solid var(--line-soft);
   display: flex;
@@ -1034,6 +1062,17 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 .prow-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
 .prow-name { font-size: var(--fs-sm); line-height: 1.6; }
 .prow-num { font-size: var(--fs-xs); color: var(--dim); white-space: nowrap; }
+.prow.done .prow-num,
+.prow.partial .prow-num { color: var(--accent); font-weight: 700; }
+.prow.partial::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--s2);
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: var(--rpill);
+}
 
 .weak { display: flex; flex-direction: column; gap: var(--s1); margin-top: var(--s2); }
 .weak-row {

@@ -116,7 +116,8 @@
       if (std.status !== "ready") return;
       contentFor(std.slug).topics.forEach(function (tp) {
         var s = tally(std.slug, "t" + tp.n, tp.quiz.theory.length);
-        if (s.ans >= 3) rows.push({ slug: std.slug, code: std.code, num: tp.n, title: tp.title, s: s });
+        /* موضوع كله صح مش «أضعف موضوع»، فمش بيدخل القائمة */
+        if (s.ans >= 3 && s.pct < 100) rows.push({ slug: std.slug, code: std.code, num: tp.n, title: tp.title, s: s });
       });
     });
     rows.sort(function (a, b) { return (a.s.pct - b.s.pct) || (b.s.ans - a.s.ans); });
@@ -369,15 +370,19 @@
       "</button>";
   }
 
+  /* علامة إن الموضوع اتخلص */
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.8 4.4 4.4L19 7.4"/></svg>';
+
   /* ---------- الصفحات ---------- */
 
   var flash = "";
 
   function progRow(slug, scope, label, ts) {
-    return '<div class="prow">' +
+    var done = ts.total > 0 && ts.ans >= ts.total;
+    return '<div class="prow' + (done ? " done" : (ts.ans ? " partial" : "")) + '">' +
       '<div class="prow-top"><span class="prow-name">' + esc(label) + "</span>" +
       '<span class="prow-num">' + (ts.ans
-        ? "جاوبت " + n(ts.ans) + " من " + n(ts.total) + " · " + n(ts.right) + " صح"
+        ? (done ? "✓ " : "") + "جاوبت " + n(ts.ans) + " من " + n(ts.total) + " · " + n(ts.right) + " صح"
         : "لسه ما بدأتش") + "</span></div>" +
       barHtml(ts.ans ? ts.cover : null) +
       '<button class="linkbtn" type="button" data-reset="' + esc(slug + "|" + scope) + '">صفّر</button>' +
@@ -513,9 +518,10 @@
 
     var topics = content.topics.map(function (tp) {
       var st = tally(slug, "t" + tp.n, tp.quiz.theory.length);
-      return '<div class="topic-card">' +
+      var done = st.total > 0 && st.ans >= st.total;
+      return '<div class="topic-card' + (done ? " done" : (st.ans ? " partial" : "")) + '">' +
         '<a class="tc-main" href="#/s/' + slug + "/t/" + tp.n + '">' +
-        '<span class="tnum">' + tp.n + "</span>" +
+        '<span class="tnum">' + (done ? ICON_CHECK : tp.n) + "</span>" +
         '<span class="tc-txt"><span class="t-title">' + esc(tp.title) + "</span>" +
         '<span class="t-hook">' + esc(tp.hook) + "</span></span></a>" +
         '<a class="tc-quiz" href="#/s/' + slug + "/t/" + tp.n + '/q" aria-label="أسئلة الموضوع">' +
