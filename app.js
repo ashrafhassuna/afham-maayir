@@ -421,6 +421,44 @@
     window.scrollTo(0, 0);
   }
 
+  /* كارت الهيرو: ملخص حقيقي جنب العنوان بدل نص الشاشة الفاضي */
+  function heroCard() {
+    var std = null;
+    P.standards.forEach(function (s) { if (!std && s.status === "ready") std = s; });
+    if (!std) return "";
+    var c = contentFor(std.slug);
+    var s = stdTally(std.slug);
+    var started = 0;
+    c.topics.forEach(function (tp) {
+      if (tally(std.slug, "t" + tp.n, tp.quiz.theory.length).ans) started++;
+    });
+    if (!s.ans) {
+      return '<aside class="hero-card">' +
+        '<div class="hc-label">' + esc(std.code) + " · " + esc(std.ar) + "</div>" +
+        '<div class="hc-big"><span class="hc-pct">' + esc(String(c.topics.length)) + "</span>" +
+        '<span class="hc-sub">موضوع · ' + n(s.total) + " سؤال</span></div>" +
+        '<div class="hc-rows">' +
+        '<div class="hc-row"><span>أول موضوع</span><b>' + esc(c.topics[0].title) + "</b></div>" +
+        '<div class="hc-row"><span>الامتحان</span><b>نظري وعملي</b></div>' +
+        "</div>" +
+        '<a class="btn ghost" href="#/s/' + std.slug + '/t/1">ابدأ من أول موضوع</a>' +
+        "</aside>";
+    }
+    var weak = weakList(1)[0];
+    return '<aside class="hero-card">' +
+      '<div class="hc-label">تقدمك في ' + esc(std.code) + "</div>" +
+      '<div class="hc-big"><span class="hc-pct">' + esc(String(s.pct) + "%") + "</span>" +
+      '<span class="hc-sub">' + n(s.right) + " صح من " + n(s.ans) + "</span></div>" +
+      barHtml(s.pct) +
+      '<div class="hc-rows">' +
+      '<div class="hc-row"><span>مواضيع بدأتها</span><b>' + n(started) + " من " + n(c.topics.length) + "</b></div>" +
+      '<div class="hc-row"><span>جاوبت</span><b>' + n(s.ans) + " من " + n(s.total) + " سؤال</b></div>" +
+      (weak ? '<div class="hc-row"><span>أضعف موضوع</span><b>' + esc(weak.title) + " · " + n(weak.s.pct + "%") + "</b></div>" : "") +
+      "</div>" +
+      '<a class="hc-link" href="#/p">كل التفاصيل ←</a>' +
+      "</aside>";
+  }
+
   function renderHome() {
     var ready = [], soon = [];
     P.standards.forEach(function (s) { (s.status === "ready" ? ready : soon).push(s); });
@@ -448,11 +486,14 @@
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
+      '<div class="hero">' +
       '<header class="brand">' +
       "<h1>" + esc(P.brand) + "</h1>" +
       '<p class="owner">' + esc(P.owner) + "</p>" +
       helloHtml() +
       "</header>" +
+      heroCard() +
+      "</div>" +
       (progRead().name || progRead().asked ? "" : nameCard(true)) +
       '<div class="section-label">المعايير المتاحة</div>' +
       '<div class="std-list">' + ready.map(card).join("") + "</div>" +
