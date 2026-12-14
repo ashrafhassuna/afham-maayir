@@ -22,6 +22,12 @@ window.PLATFORM = {
     email: "ashraf.hassunaa@gmail.com"
   },
 
+  /* ملف المصدر الرسمي لكل معيار — البند بيلاقي ملفه من رقمه (IFRS 15 / IAS 2) */
+  sources: {
+    "IAS 2": "https://www.endorsement-board.uk/documents/110/IAS_2_-_Inventories_2025.pdf",
+    "IFRS 15": "https://www.endorsement-board.uk/documents/101/IFRS_15_-_Revenue_from_Contracts_with_Customers_2025.pdf"
+  },
+
   /* المصدر الرسمي للنصوص — واحد لكل المعايير، وبيتكرر في كل بند */
   source: {
     name: "UK-adopted IAS 2 (2025)",
@@ -39,6 +45,7 @@ window.PLATFORM = {
       slug: "ias2",
       code: "IAS 2",
       ar: "المخزون",
+      navAr: "المخزون",
       en: "Inventories",
       status: "ready",
       episodes: 9,
@@ -57,9 +64,10 @@ window.PLATFORM = {
       slug: "ifrs15",
       code: "IFRS 15",
       ar: "الإيراد من العقود مع العملاء",
+      navAr: "الإيراد",
       en: "Revenue from Contracts with Customers",
-      status: "soon",
-      order: 3,
+      status: "ready",
+      episodes: 9,
       blurb: "خطوات الاعتراف الخمسة، التزامات الأداء، توزيع سعر المعاملة، وتوقيت الاعتراف."
     },
     {

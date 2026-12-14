@@ -306,6 +306,12 @@
 
   /* كل بند رسمي = صف مقفول: رقم البند والصفحة، وبيتفتح على النص الإنجليزي.
      لينك «المصدر» بيفتح ملف المصدر الرسمي على نفس الصفحة (#page=N). */
+  /* ملف المصدر الرسمي بيتحدد من رقم المعيار في البند: IFRS 15 له ملفه، وIAS 2 له ملفه */
+  function paraPdf(ref) {
+    var key = String(ref || "").split(".")[0];
+    return (P.sources && P.sources[key]) || P.source.pdf;
+  }
+
   function paraHtml(ref) {
     var p = window.PARAS[ref];
     if (!p) return "";
@@ -316,7 +322,7 @@
       '<span class="p-meta">صفحة ' + p.page + "</span>" +
       '<span class="p-chev" aria-hidden="true"></span>' +
       "</button>" +
-      '<a class="p-link" href="' + P.source.pdf + "#page=" + p.page + '" target="_blank" rel="noopener">المصدر</a>' +
+      '<a class="p-link" href="' + paraPdf(p.ref) + "#page=" + p.page + '" target="_blank" rel="noopener">المصدر</a>' +
       "</div>" +
       '<div class="para-body">' + esc(p.text) + "</div>" +
       "</div>";
@@ -356,6 +362,15 @@
   }
 
   /* زر الوضع: واحد في الشريط العلوي، وواحد في هيدر الرئيسية */
+  /* عنوان الشريط: رقم المعيار واسمه. الاسم الكامل على الشاشات الواسعة،
+     والاسم المختصر (navAr) على الموبايل عشان ما يتقطعش بنقط. */
+  function titleHtml(std) {
+    var full = esc(std.code) + " · " + esc(std.ar);
+    var short = esc(std.code) + " · " + esc(std.navAr || std.ar);
+    if (full === short) return full;
+    return '<span class="tt-full">' + full + '</span><span class="tt-short">' + short + "</span>";
+  }
+
   /* زر الرجوع: سهم + اللابل، واضح في كل الصفحات الداخلية */
   function backBtn(href, label) {
     return '<a class="back" href="' + href + '">' +
@@ -533,7 +548,7 @@
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in">' +
       backBtn("#/", "المعايير") +
-      '<span class="topbar-title">' + esc(std.code) + " · " + esc(std.ar) + "</span>" +
+      '<span class="topbar-title">' + titleHtml(std) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
@@ -562,6 +577,10 @@
   }
 
   function videoHtml(tp) {
+    if (!tp.episode || !tp.episode.video) {
+      return '<div class="card"><div class="card-label">الحلقة</div>' +
+        '<p class="prof-lead">حلقة «' + esc(tp.title) + '» لسه ما نزلتش. أول ما تنزل هتلاقي مكانها هنا.</p></div>';
+    }
     return '<a class="video-btn" href="' + videoUrl(tp.episode.video) + '" target="_blank" rel="noopener">' +
       '<span class="play">▶</span>' +
       "<span><span class=\"v-txt\">شوف الحلقة " + tp.episode.n + " — " + esc(tp.episode.name) + "</span>" +
@@ -653,7 +672,7 @@
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
       backBtn("#/s/" + slug, "الموضوعات") +
-      '<span class="topbar-title">' + esc(std.code) + " · " + esc(std.ar) + "</span>" +
+      '<span class="topbar-title">' + titleHtml(std) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' +
