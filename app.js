@@ -194,14 +194,16 @@
   function nameCard(firstRun) {
     var g = progRead();
     var lead = g.name
-      ? "الاسم المحفوظ: <b>" + esc(g.name) + "</b>"
-      : "اكتب اسمك مرة واحدة. المنصة بتحفظ تقدمك في المتصفح ده وتوريك نتيجتك في كل موضوع.";
+      ? ""
+      : '<p class="prof-lead">اكتب اسمك مرة واحدة. المنصة بتحفظ تقدمك في المتصفح ده وتوريك نتيجتك في كل موضوع.</p>';
     return '<div class="card prof">' +
       '<div class="card-label">بروفايلك</div>' +
-      '<p class="prof-lead">' + lead + "</p>" +
+      lead +
       '<form class="prof-form" data-prof="1">' +
-      '<input class="prof-input" type="text" name="name" maxlength="40" placeholder="اسمك" ' +
-      'value="' + esc(g.name) + '" autocomplete="name" aria-label="اسمك">' +
+      (g.name ? '<span class="prof-name">' + esc(g.name) + "</span>" : "") +
+      '<input class="prof-input" type="text" name="name" maxlength="40" ' +
+      'placeholder="' + (g.name ? "غيّر الاسم" : "اسمك") + '" ' +
+      'autocomplete="name" aria-label="اسمك">' +
       '<button class="btn" type="submit">' + (g.name ? "احفظ" : "يلا نبدأ") + "</button>" +
       "</form>" +
       (firstRun && !g.name ? '<button class="linkbtn" type="button" data-skip="1">كمّل من غير اسم</button>' : "") +
@@ -401,7 +403,8 @@
       '<div class="t-head">' +
       '<div class="step">البروفايل</div>' +
       "<h1>تقدمك</h1>" +
-      '<div class="hook">' + (g.name ? "يا " + esc(g.name) + "، " : "") + "كل إجابة بتتحفظ في المتصفح ده، وبترجع زي ما هي لما تفتح تاني." + "</div>" +
+      '<div class="hook">' + (/[\u0600-\u06FF]/.test(g.name) ? "أهلًا يا " + esc(g.name) + "، " : "أهلًا بيك، ") +
+        "كل إجابة بتتحفظ في المتصفح ده، وبترجع زي ما هي لما تفتح تاني." + "</div>" +
       "</div>" +
       msg + warn +
       nameCard(false) +
@@ -1150,7 +1153,7 @@
     var inp = f.querySelector(".prof-input");
     var v = inp ? String(inp.value || "").replace(/\s+/g, " ").trim().slice(0, 40) : "";
     var g = progRead();
-    g.name = v;
+    if (v) g.name = v;
     g.asked = true;
     progWrite();
     route();
