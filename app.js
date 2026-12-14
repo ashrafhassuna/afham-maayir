@@ -7,6 +7,186 @@
   var P = window.PLATFORM;
   var app = document.getElementById("app");
 
+  /* ---------- اللغة ----------
+     عربي افتراضي. الإنجليزي بيحوّل اتجاه الصفحة لـ LTR.
+     اللي بيترجم: الواجهة كلها (هيدر، ناف، أزرار، عناوين أقسام، شاشة التقدم،
+     الأسئلة والامتحان، الحالات الفاضية) وعناوين المعايير. اللي بيفضل عربي:
+     شرح المعيار نفسه والنصوص الرسمية والأسئلة — ومكتوب ده في ملاحظة صريحة. */
+
+  var LANG_KEY = "afham-lang";
+  var LANG = "ar";
+  try { if (localStorage.getItem(LANG_KEY) === "en") LANG = "en"; } catch (e) {}
+
+  var STR = {
+    brand: { ar: "افهم معايير", en: "Afham Maayir" },
+    nav_standards: { ar: "المعايير", en: "Standards" },
+    nav_progress: { ar: "تقدمك", en: "Your progress" },
+    nav_topics: { ar: "الموضوعات", en: "Topics" },
+    nav_progress_short: { ar: "تقدمك", en: "Progress" },
+    social_linkedin: { ar: "لينكدإن", en: "LinkedIn" },
+    social_facebook: { ar: "فيسبوك", en: "Facebook" },
+    social_whatsapp: { ar: "واتساب", en: "WhatsApp" },
+    social_email: { ar: "البريد الإلكتروني", en: "Email" },
+    hello: { ar: "أهلًا", en: "Welcome" },
+    hello_name_ar: { ar: "أهلًا يا {name}", en: "Hi, {name}" },
+    hello_name: { ar: "أهلًا، {name}", en: "Hi, {name}" },
+    lang_label: { ar: "اللغة", en: "Language" },
+    theme_dark: { ar: "الوضع الليلي", en: "Dark mode" },
+    theme_switch_dark: { ar: "الوضع الليلي — اضغط للوضع النهاري", en: "Dark mode — switch to light" },
+    theme_switch_light: { ar: "الوضع النهاري — اضغط للوضع الليلي", en: "Light mode — switch to dark" },
+    sec_ready: { ar: "المعايير المتاحة", en: "Available standards" },
+    sec_soon: { ar: "اللي جاي بالترتيب", en: "Coming next" },
+    pill_ready_n: { ar: "{n} موضوعات · جاهز", en: "{n} topics · ready" },
+    pill_ready: { ar: "جاهز", en: "Ready" },
+    pill_soon: { ar: "قادم", en: "Soon" },
+    sec_topics: { ar: "الموضوعات", en: "Topics" },
+    q_chip: { ar: "الأسئلة", en: "Questions" },
+    q_aria: { ar: "أسئلة الموضوع", en: "Topic questions" },
+    exam_full_on: { ar: "الامتحان الكامل على {code}", en: "Full exam on {code}" },
+    exam_info_en: { ar: "", en: "{t} theory questions · {p} practical" },
+    answered_of: { ar: "جاوبت {a} من {b} سؤال", en: "Answered {a} of {b} questions" },
+    answered_acc: { ar: "جاوبت {a} من {b} سؤال · دقة {p}", en: "Answered {a} of {b} questions · accuracy {p}" },
+    not_started: { ar: "لسه ما بدأتش · {n} سؤال", en: "Not started yet · {n} questions" },
+    not_answered: { ar: "لسه ما جاوبتش · {n} سؤال", en: "Not answered yet · {n} questions" },
+    right_n: { ar: "{n} صح", en: "{n} right" },
+    acc_line: { ar: "دقة الإجابات <b>{p}</b> · {r} صح من {a}", en: "Accuracy <b>{p}</b> · {r} right of {a}" },
+    prog_title: { ar: "تقدمك", en: "Your progress" },
+    prog_step: { ar: "البروفايل", en: "Profile" },
+    prog_hook: { ar: "كل إجابة بتتحفظ في المتصفح ده، وبترجع زي ما هي لما تفتح تاني.", en: "Every answer is saved in this browser and comes back when you open the page again." },
+    prog_hello_ar: { ar: "أهلًا يا {name}، ", en: "Hi {name}, " },
+    prog_hello: { ar: "أهلًا بيك، ", en: "Welcome back. " },
+    row_topic: { ar: "الموضوع {n} — {title}", en: "Topic {n} — {title}" },
+    row_exam: { ar: "الامتحان الكامل", en: "Full exam" },
+    row_notstarted: { ar: "لسه ما بدأتش", en: "Not started yet" },
+    row_reset: { ar: "صفّر", en: "Reset" },
+    empty_no_answers: { ar: "لسه ما جاوبتش على أي سؤال", en: "No answers yet" },
+    weak_label: { ar: "أضعف المواضيع", en: "Weakest topics" },
+    weak_acc: { ar: "دقة {p} · {n} سؤال", en: "Accuracy {p} · {n} questions" },
+    warn_store: { ar: "المتصفح مش بيسمح بالحفظ هنا، فالتقدم هيفضل في الجلسة دي بس وهيتصفر لما تقفل الصفحة.", en: "This browser blocks saving here, so your progress stays in this session only and resets when you close the page." },
+    reset_label: { ar: "تصفير", en: "Reset" },
+    reset_all: { ar: "صفّر كل التقدم", en: "Reset all progress" },
+    reset_fine: { ar: "النتيجة بتحسب أول إجابة اخترتها في كل سؤال، مش آخر واحدة، عشان الغرض يبان. تصفير أي موضوع بيمسح إجاباته بس ويسيب باقي التقدم.", en: "Scoring counts the first answer you picked for each question, not the last, so the purpose shows. Resetting a topic deletes its answers and leaves the rest of your progress alone." },
+    prof_label: { ar: "بروفايلك", en: "Your profile" },
+    prof_lead: { ar: "اكتب اسمك مرة واحدة. المنصة بتحفظ تقدمك في المتصفح ده وتوريك نتيجتك في كل موضوع.", en: "Write your name once. The site saves your progress in this browser and shows your score in every topic." },
+    prof_ph_name: { ar: "اسمك", en: "Your name" },
+    prof_ph_change: { ar: "غيّر الاسم", en: "Change name" },
+    prof_save: { ar: "احفظ", en: "Save" },
+    prof_start: { ar: "يلا نبدأ", en: "Let's start" },
+    prof_skip: { ar: "كمّل من غير اسم", en: "Continue without a name" },
+    tr_label: { ar: "نقل التقدم لجهاز تاني", en: "Move progress to another device" },
+    tr_lead: { ar: "دي طريقة تنقل نتيجتك لجهاز أو متصفح تاني من غير حساب: بتعمل كود صغير، تنسخه، وتلزقه هناك.", en: "This is how you move your score to another device or browser without an account: make a short code, copy it, paste it there." },
+    tr_code_label: { ar: "كود جهازك", en: "Your device code" },
+    tr_ph_out: { ar: "اضغط «اعمل كود» عشان يتولد", en: "Press \"Make code\" to generate it" },
+    tr_make: { ar: "اعمل كود", en: "Make code" },
+    tr_copy: { ar: "انسخ", en: "Copy" },
+    tr_import_label: { ar: "استيراد كود من جهاز تاني", en: "Import a code from another device" },
+    tr_ph_in: { ar: "الصق الكود هنا", en: "Paste the code here" },
+    tr_merge: { ar: "استورد وأدمج", en: "Import and merge" },
+    tr_replace: { ar: "استورد واستبدل", en: "Import and replace" },
+    tr_fine: { ar: "«أدمج» بتضيف اللي مش موجود عندك وتسيب إجاباتك الحالية زي ما هي. «استبدل» بتمسح تقدمك الحالي وتحط مكانه اللي في الكود.", en: "\"Merge\" adds what you don't have and leaves your current answers alone. \"Replace\" wipes your current progress and puts the code's answers in its place." },
+    step_topic: { ar: "{code} · الموضوع {n} من {total}", en: "{code} · Topic {n} of {total}" },
+    sec_paras: { ar: "النص الرسمي", en: "Official text" },
+    sec_explain_chip: { ar: "الشرح", en: "Explanation" },
+    sec_explain: { ar: "الشرح العملي", en: "Practical explanation" },
+    sec_entry: { ar: "القيد", en: "Entry" },
+    sec_video: { ar: "الحلقة", en: "Episode" },
+    sec_reality_chip: { ar: "الأخطاء الشائعة", en: "Common mistakes" },
+    sec_reality: { ar: "الأخطاء الشائعة في الشغل", en: "Common mistakes at work" },
+    sec_quiz: { ar: "الأسئلة", en: "Questions" },
+    entry_empty: { ar: "الموضوع ده مفيهوش قيد لوحده. القيد العملي عليه في السؤال العملي آخر الأسئلة.", en: "This topic has no entry of its own. Its practical entry comes with the last question." },
+    practical_q: { ar: "السؤال العملي", en: "Practical question" },
+    next_topic: { ar: "الموضوع اللي بعده: {title}", en: "Next topic: {title}" },
+    video_missing: { ar: "حلقة «{title}» لسه ما نزلتش. أول ما تنزل هتلاقي مكانها هنا.", en: "The episode for \"{title}\" isn't out yet. It will appear here once it's published." },
+    video_watch: { ar: "شوف الحلقة {n} — {name}", en: "Watch episode {n} — {name}" },
+    video_sub: { ar: "Google Drive · تفتح في تاب جديد", en: "Google Drive · opens in a new tab" },
+    en_note: { ar: "", en: "The standard's explanation and its official text are in Arabic for now. Only the interface is in English." },
+    quiz_start: { ar: "ابدأ الأسئلة", en: "Start questions" },
+    quiz_cont: { ar: "كمّل الأسئلة", en: "Continue questions" },
+    quiz_review: { ar: "راجع الأسئلة", en: "Review questions" },
+    quiz_sub: { ar: "{n} أسئلة على الموضوع، وسؤال عملي في الآخر", en: "{n} questions on this topic, plus one practical question" },
+    q_counter: { ar: "سؤال {i} من {total}", en: "Question {i} of {total}" },
+    q_counter_pr: { ar: "سؤال عملي {i} من {total}", en: "Practical question {i} of {total}" },
+    quiz_bar: { ar: "أسئلة {title}", en: "Questions" },
+    btn_prev: { ar: "السابق", en: "Previous" },
+    btn_next: { ar: "السؤال اللي بعده", en: "Next question" },
+    btn_result: { ar: "شوف نتيجتك", en: "See your result" },
+    peek: { ar: "وريني الإجابة", en: "Show the answer" },
+    peek_done: { ar: "الإجابة ظاهرة تحت", en: "Answer shown below" },
+    reveal_show: { ar: "أظهر الإجابة", en: "Show answer" },
+    reveal_hide: { ar: "اخفي الإجابة", en: "Hide answer" },
+    verdict_ok: { ar: "صح.", en: "Correct." },
+    verdict_no: { ar: "الإجابة الصح: {l}.", en: "Correct answer: {l}." },
+    sum_label: { ar: "النتيجة", en: "Result" },
+    sum_none: { ar: "لسه ما جاوبتش على حاجة", en: "Nothing answered yet" },
+    sum_80: { ar: "الموضوع ده مظبوط معاك", en: "You've got this topic" },
+    sum_50: { ar: "كويس، وفيه نقط محتاجة مراجعة", en: "Good, with a few points to review" },
+    sum_low: { ar: "الأحسن ترجع للشرح قبل ما تكمل", en: "Better to go back to the explanation first" },
+    sum_acc: { ar: "دقة {p}", en: "Accuracy {p}" },
+    sum_answered: { ar: " · جاوبت {a} من {b}", en: " · answered {a} of {b}" },
+    sum_again: { ar: "راجع الأسئلة من الأول", en: "Review from the start" },
+    back_topic: { ar: "رجوع للموضوع", en: "Back to topic" },
+    back_topic_short: { ar: "الموضوع", en: "Topic" },
+    back_exam: { ar: "الامتحان", en: "Exam" },
+    back_exam_long: { ar: "رجوع للامتحان", en: "Back to the exam" },
+    exam_step: { ar: "{code} · امتحان كامل", en: "{code} · Full exam" },
+    exam_instr: { ar: "تعليمات", en: "Instructions" },
+    exam_theory: { ar: "الجزء النظري", en: "Theory part" },
+    exam_practical: { ar: "الجزء العملي", en: "Practical part" },
+    exam_theory_sub: { ar: "{n} سؤال، سؤال ورا سؤال", en: "{n} questions, one at a time" },
+    exam_start_theory: { ar: "ابدأ النظري", en: "Start theory" },
+    exam_cont_theory: { ar: "كمّل النظري", en: "Continue theory" },
+    exam_rev_theory: { ar: "راجع النظري", en: "Review theory" },
+    exam_practical_lead: { ar: "{n} أسئلة عملية. كل سؤال وراه إجابته النموذجية بالخطوات والقيد.", en: "{n} practical questions. Each comes with its model answer, steps and entry." },
+    exam_start_practical: { ar: "ابدأ العملي", en: "Start practical" },
+    exam_done_practical: { ar: "خلصت العملي", en: "Finish practical" },
+    flash_reset_all: { ar: "اتصفّر كل التقدم.", en: "All progress reset." },
+    flash_copy_ok: { ar: "اتنسخ", en: "Copied" },
+    flash_copy_manual: { ar: "اتحدد، انسخه يدوي", en: "Selected, copy manually" },
+    flash_bad_code: { ar: "الكود مش مقروء. اتأكد إنك نسخته كامل من غير زيادة.", en: "That code can't be read. Make sure you copied all of it." },
+    flash_replaced: { ar: "اتستبدل التقدم بـ {n} إجابة.", en: "Progress replaced with {n} answers." },
+    flash_merged: { ar: "اتضاف {n} إجابة من الكود (اللي عندك فضل زي ما هو).", en: "Added {n} answers from the code (your own stayed as they are)." },
+    armed: { ar: "متأكد؟ اضغط تاني", en: "Sure? Tap again" },
+    tab_progress: { ar: "تقدمك", en: "Your progress" },
+    tab_exam: { ar: "امتحان {code}", en: "{code} exam" },
+    tab_theory: { ar: "امتحان {code} · نظري", en: "{code} exam · Theory" },
+    tab_practical: { ar: "امتحان {code} · عملي", en: "{code} exam · Practical" },
+    tab_quiz: { ar: "{code} · أسئلة", en: "{code} · Questions" },
+    real_problems: { ar: "مشاكل بتتكرر", en: "Recurring problems" },
+    real_judge: { ar: "قرارات محتاجة اجتهاد", en: "Judgement calls" },
+    real_mismatch: { ar: "لما الواقع مش زي الكتاب", en: "When reality differs from the book" },
+    page_n: { ar: "صفحة {n}", en: "page {n}" },
+    source_link: { ar: "المصدر", en: "Source" },
+    practical_short: { ar: "عملي", en: "Practical" }
+  };
+
+  function L(k, v) {
+    var e = STR[k];
+    var out = e ? (e[LANG] || e.ar) : k;
+    if (v) for (var p in v) out = out.split("{" + p + "}").join(v[p]);
+    return out;
+  }
+  function isEn() { return LANG === "en"; }
+
+  function applyLang() {
+    document.documentElement.lang = isEn() ? "en" : "ar";
+    document.documentElement.dir = isEn() ? "ltr" : "rtl";
+  }
+
+  function setLang(v) {
+    LANG = v === "en" ? "en" : "ar";
+    try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+    applyLang();
+    route();
+  }
+
+  function langToggleHtml() {
+    return '<div class="lang-toggle" role="group" aria-label="' + L("lang_label") + '">' +
+      '<button type="button" class="lt-btn' + (isEn() ? "" : " on") + '" data-lang="ar" lang="ar" title="عربي">ع</button>' +
+      '<button type="button" class="lt-btn' + (isEn() ? " on" : "") + '" data-lang="en" lang="en" title="English">EN</button>' +
+      "</div>";
+  }
+
+
   /* ---------- أدوات ---------- */
 
   function esc(s) {
@@ -25,7 +205,10 @@
     });
   }
 
-  function letters(i) { return ["أ", "ب", "ج", "د", "هـ", "و"][i] || String(i + 1); }
+  function letters(i) {
+    if (isEn()) return ["A", "B", "C", "D", "E", "F"][i] || String(i + 1);
+    return ["أ", "ب", "ج", "د", "هـ", "و"][i] || String(i + 1);
+  }
 
   function stdBySlug(slug) {
     for (var i = 0; i < P.standards.length; i++) if (P.standards[i].slug === slug) return P.standards[i];
@@ -154,26 +337,26 @@
     var has = ts.ans > 0;
     return '<div class="prog-big"><span class="pv">' + (has ? n(ts.cover + "%") : "—") + "</span>" +
       '<span class="pl">' + (has
-        ? "جاوبت " + n(ts.ans) + " من " + n(ts.total) + " سؤال"
+        ? L("answered_of", { a: n(ts.ans), b: n(ts.total) })
         : emptyTxt) + "</span></div>" +
       barHtml(has ? ts.cover : null) +
-      (has ? '<div class="acc-line">دقة الإجابات <b>' + n(ts.pct + "%") + "</b> · " +
-        n(ts.right) + " صح من " + n(ts.ans) + "</div>" : "");
+      (has ? '<div class="acc-line">' +
+        L("acc_line", { p: n(ts.pct + "%"), r: n(ts.right), a: n(ts.ans) }) + "</div>" : "");
   }
 
   function stdProgInner(slug) {
     var s = stdTally(slug);
     var txt = s.ans
-      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " سؤال · دقة " + n(s.pct + "%")
-      : "لسه ما بدأتش · " + n(s.total) + " سؤال";
+      ? L("answered_acc", { a: n(s.ans), b: n(s.total), p: n(s.pct + "%") })
+      : L("not_started", { n: n(s.total) });
     return progBlock(s.ans ? s.cover : null, txt);
   }
 
   function scopeProgInner(slug, scope, total) {
     var s = tally(slug, scope, total);
     var txt = s.ans
-      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " سؤال · دقة " + n(s.pct + "%")
-      : "لسه ما جاوبتش · " + n(s.total) + " سؤال";
+      ? L("answered_acc", { a: n(s.ans), b: n(s.total), p: n(s.pct + "%") })
+      : L("not_answered", { n: n(s.total) });
     return progBlock(s.ans ? s.cover : null, txt);
   }
 
@@ -188,7 +371,7 @@
     var sc = app.querySelectorAll("[data-live-score]");
     for (i = 0; i < sc.length; i++) {
       p = sc[i].getAttribute("data-live-score").split("|");
-      sc[i].innerHTML = n(tally(p[0], p[1], Number(p[2])).right) + " صح";
+      sc[i].innerHTML = L("right_n", { n: n(tally(p[0], p[1], Number(p[2])).right) });
     }
   }
 
@@ -203,9 +386,9 @@
   /* تحية مختصرة للشريط العلوي. الاسم اللاتيني في ران لوحده عشان ما يلخبطش الجملة */
   function helloText() {
     var g = progRead();
-    if (!g.name) return "أهلًا";
-    if (/[\u0600-\u06FF]/.test(g.name)) return "أهلًا يا " + esc(g.name);
-    return 'أهلًا، <span class="latin">' + esc(g.name) + "</span>";
+    if (!g.name) return L("hello");
+    if (!isEn() && /[\u0600-\u06FF]/.test(g.name)) return L("hello_name_ar", { name: esc(g.name) });
+    return L("hello_name", { name: '<span class="latin">' + esc(g.name) + "</span>" });
   }
 
   /* أيقونات التواصل: منقولة بالحرف من فوتر تطبيق عمالي */
@@ -215,7 +398,7 @@
     whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3.6 20.5l1.4-4.3A8.4 8.4 0 1 1 20.5 11.7z"/><path d="M9.5 9.2a5.1 5.1 0 0 0 5.2 5.1"/><path d="M9.5 9.2l1.5-.5.8 1.6-1.1.9"/><path d="M14.7 14.3l-.5 1.5-1.6-.8.9-1.1"/></svg>',
     email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.8 7.4 8.2 5.8 8.2-5.8"/></svg>'
   };
-  var SOCIAL_TITLES = { linkedin: "لينكدإن", facebook: "فيسبوك", whatsapp: "واتساب", email: "البريد الإلكتروني" };
+  function socialTitle(k) { return L("social_" + k); }
   var SOCIAL_ORDER = ["linkedin", "facebook", "whatsapp", "email"];
 
   function socialHref(kind) {
@@ -235,7 +418,7 @@
       var k = SOCIAL_ORDER[i];
       var href = socialHref(k);
       if (!href || !SOCIAL_ICONS[k]) continue;
-      links += '<a href="' + href + '" title="' + SOCIAL_TITLES[k] + '" aria-label="' + SOCIAL_TITLES[k] +
+      links += '<a href="' + href + '" title="' + socialTitle(k) + '" aria-label="' + socialTitle(k) +
         '" target="_blank" rel="noopener noreferrer">' + SOCIAL_ICONS[k] + "</a>";
     }
     return links ? '<div class="foot-social">' + links + "</div>" : "";
@@ -254,18 +437,18 @@
     var g = progRead();
     var lead = g.name
       ? ""
-      : '<p class="prof-lead">اكتب اسمك مرة واحدة. المنصة بتحفظ تقدمك في المتصفح ده وتوريك نتيجتك في كل موضوع.</p>';
+      : '<p class="prof-lead">' + L("prof_lead") + "</p>";
     return '<div class="card prof">' +
-      '<div class="card-label">بروفايلك</div>' +
+      '<div class="card-label">' + L("prof_label") + "</div>" +
       lead +
       '<form class="prof-form" data-prof="1">' +
       (g.name ? '<span class="prof-name">' + esc(g.name) + "</span>" : "") +
       '<input class="prof-input" type="text" name="name" maxlength="40" ' +
-      'placeholder="' + (g.name ? "غيّر الاسم" : "اسمك") + '" ' +
-      'autocomplete="name" aria-label="اسمك">' +
-      '<button class="btn" type="submit">' + (g.name ? "احفظ" : "يلا نبدأ") + "</button>" +
+      'placeholder="' + (g.name ? L("prof_ph_change") : L("prof_ph_name")) + '" ' +
+      'autocomplete="name" aria-label="' + L("prof_ph_name") + '">' +
+      '<button class="btn" type="submit">' + (g.name ? L("prof_save") : L("prof_start")) + "</button>" +
       "</form>" +
-      (firstRun && !g.name ? '<button class="linkbtn" type="button" data-skip="1">كمّل من غير اسم</button>' : "") +
+      (firstRun && !g.name ? '<button class="linkbtn" type="button" data-skip="1">' + L("prof_skip") + "</button>" : "") +
       "</div>";
   }
 
@@ -319,10 +502,10 @@
       '<div class="para-row">' +
       '<button class="para-toggle" type="button" data-para="1" aria-expanded="false">' +
       '<span class="ref">' + esc(p.ref) + "</span>" +
-      '<span class="p-meta">صفحة ' + p.page + "</span>" +
+      '<span class="p-meta">' + L("page_n", { n: p.page }) + "</span>" +
       '<span class="p-chev" aria-hidden="true"></span>' +
       "</button>" +
-      '<a class="p-link" href="' + paraPdf(p.ref) + "#page=" + p.page + '" target="_blank" rel="noopener">المصدر</a>' +
+      '<a class="p-link" href="' + paraPdf(p.ref) + "#page=" + p.page + '" target="_blank" rel="noopener">' + L("source_link") + "</a>" +
       "</div>" +
       '<div class="para-body">' + esc(p.text) + "</div>" +
       "</div>";
@@ -352,8 +535,8 @@
 
   function practicalHtml(p) {
     return '<div class="q">' +
-      '<div class="q-head"><span class="q-num">عملي</span><div class="q-text">' + t(p.q) + "</div></div>" +
-      '<button class="reveal" type="button">أظهر الإجابة</button>' +
+      '<div class="q-head"><span class="q-num">' + L("practical_short") + '</span><div class="q-text">' + t(p.q) + "</div></div>" +
+      '<button class="reveal" type="button">' + L("reveal_show") + "</button>" +
       '<div class="answer">' +
       (p.steps ? '<ol class="steps">' + p.steps.map(function (s) { return "<li>" + t(s) + "</li>"; }).join("") + "</ol>" : "") +
       entriesHtml(p.entries) +
@@ -364,17 +547,18 @@
   /* زر الوضع: واحد في الشريط العلوي، وواحد في هيدر الرئيسية */
   /* اسم المعيار في عنوان التاب: رقمه واسمه المختصر (navAr) — نفس قاعدة الشريط
      اللاصق، عشان التاب يبقى قصير ومميز مهما كان اسم المعيار طويل. */
-  function stdTitle(std) { return std.code + " · " + (std.navAr || std.ar); }
+  function stdTitle(std) { return std.code + " · " + (isEn() ? (std.navEn || std.en) : (std.navAr || std.ar)); }
 
   /* عنوان التاب: اسم المنصة الأول (يمين في RTL) وبعده اسم الصفحة.
      المكان الوحيد اللي بيتبني فيه العنوان — ممنوع تكرار الترتيب في مكان تاني. */
-  function docTitle(page) { return page ? P.brand + " — " + page : P.brand; }
+  function docTitle(page) { return page ? L("brand") + " — " + page : L("brand"); }
 
   /* عنوان الشريط: رقم المعيار واسمه. الاسم الكامل على الشاشات الواسعة،
      والاسم المختصر (navAr) على الموبايل عشان ما يتقطعش بنقط. */
   function titleHtml(std) {
-    var full = esc(std.code) + " · " + esc(std.ar);
-    var short = esc(std.code) + " · " + esc(std.navAr || std.ar);
+    var full = esc(std.code) + " · " + esc(isEn() ? std.en : std.ar);
+    var short = isEn() ? esc(std.navEn || std.en)
+                       : esc(std.code) + " · " + esc(std.navAr || std.ar);
     if (full === short) return full;
     return '<span class="tt-full">' + full + '</span><span class="tt-short">' + short + "</span>";
   }
@@ -387,7 +571,7 @@
   }
 
   function themeToggleHtml() {
-    return '<button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="الوضع الليلي" title="الوضع الليلي / النهاري">' +
+    return '<button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="' + L("theme_dark") + '" title="' + L("theme_switch_dark") + '">' +
       '<span class="tt-ico tt-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.4 8.4 0 0 1 9.7 3.4 8.6 8.6 0 1 0 20.6 14.3Z"/></svg></span>' +
       '<span class="tt-ico tt-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"/></svg></span>' +
       "</button>";
@@ -405,26 +589,27 @@
     return '<div class="prow' + (done ? " done" : (ts.ans ? " partial" : "")) + '">' +
       '<div class="prow-top"><span class="prow-name">' + esc(label) + "</span>" +
       '<span class="prow-num">' + (ts.ans
-        ? (done ? "✓ " : "") + "جاوبت " + n(ts.ans) + " من " + n(ts.total) + " · " + n(ts.right) + " صح"
-        : "لسه ما بدأتش") + "</span></div>" +
+        ? (done ? "✓ " : "") + L("answered_of", { a: n(ts.ans), b: n(ts.total) }) + " · " +
+          L("right_n", { n: n(ts.right) })
+        : L("row_notstarted")) + "</span></div>" +
       barHtml(ts.ans ? ts.cover : null) +
-      '<button class="linkbtn" type="button" data-reset="' + esc(slug + "|" + scope) + '">صفّر</button>' +
+      '<button class="linkbtn" type="button" data-reset="' + esc(slug + "|" + scope) + '">' + L("row_reset") + '</button>' +
       "</div>";
   }
 
   function transferCard() {
     return '<div class="card">' +
-      '<div class="card-label">نقل التقدم لجهاز تاني</div>' +
-      '<p class="prof-lead">دي طريقة تنقل نتيجتك لجهاز أو متصفح تاني من غير حساب: بتعمل كود صغير، تنسخه، وتلزقه هناك.</p>' +
-      '<div class="sub-label"><span class="dot"></span>كود جهازك</div>' +
-      '<textarea class="code-box" rows="3" readonly data-export-out placeholder="اضغط «اعمل كود» عشان يتولد"></textarea>' +
-      '<div class="btn-row"><button class="btn" type="button" data-export="1">اعمل كود</button>' +
-      '<button class="btn ghost" type="button" data-copy="1">انسخ</button></div>' +
-      '<div class="sub-label"><span class="dot warn"></span>استيراد كود من جهاز تاني</div>' +
-      '<textarea class="code-box" rows="3" data-import-in placeholder="الصق الكود هنا"></textarea>' +
-      '<div class="btn-row"><button class="btn ghost" type="button" data-import="merge">استورد وأدمج</button>' +
-      '<button class="btn ghost" type="button" data-import="replace">استورد واستبدل</button></div>' +
-      '<p class="fine">«أدمج» بتضيف اللي مش موجود عندك وتسيب إجاباتك الحالية زي ما هي. «استبدل» بتمسح تقدمك الحالي وتحط مكانه اللي في الكود.</p>' +
+      '<div class="card-label">' + L("tr_label") + "</div>" +
+      '<p class="prof-lead">' + L("tr_lead") + "</p>" +
+      '<div class="sub-label"><span class="dot"></span>' + L("tr_code_label") + "</div>" +
+      '<textarea class="code-box" rows="3" readonly data-export-out placeholder="' + L("tr_ph_out") + '"></textarea>' +
+      '<div class="btn-row"><button class="btn" type="button" data-export="1">' + L("tr_make") + "</button>" +
+      '<button class="btn ghost" type="button" data-copy="1">' + L("tr_copy") + "</button></div>" +
+      '<div class="sub-label"><span class="dot warn"></span>' + L("tr_import_label") + "</div>" +
+      '<textarea class="code-box" rows="3" data-import-in placeholder="' + L("tr_ph_in") + '"></textarea>' +
+      '<div class="btn-row"><button class="btn ghost" type="button" data-import="merge">' + L("tr_merge") + "</button>" +
+      '<button class="btn ghost" type="button" data-import="replace">' + L("tr_replace") + "</button></div>" +
+      '<p class="fine">' + L("tr_fine") + "</p>" +
       "</div>";
   }
 
@@ -436,61 +621,63 @@
       var c = contentFor(std.slug);
       var s = stdTally(std.slug);
       var rows = c.topics.map(function (tp) {
-        return progRow(std.slug, "t" + tp.n, "الموضوع " + tp.n + " — " + tp.title,
+        return progRow(std.slug, "t" + tp.n, L("row_topic", { n: tp.n, title: tp.title }),
           tally(std.slug, "t" + tp.n, tp.quiz.theory.length));
       }).join("");
       if (c.exam) {
-        rows += progRow(std.slug, "exam", "الامتحان الكامل", tally(std.slug, "exam", c.exam.theory.length));
+        rows += progRow(std.slug, "exam", L("row_exam"), tally(std.slug, "exam", c.exam.theory.length));
       }
       return '<div class="card prog-card">' +
-        '<div class="card-label">' + esc(std.code) + " — " + esc(std.ar) + "</div>" +
-        progressBlock(s, "لسه ما جاوبتش على أي سؤال") +
+        '<div class="card-label">' + esc(std.code) + " — " + esc(isEn() ? std.en : std.ar) + "</div>" +
+        progressBlock(s, L("empty_no_answers")) +
         '<div class="prog-rows">' + rows + "</div></div>";
     }).join("");
 
     var startedAll = ready.reduce(function (a, st) { return a + startedCount(st.slug); }, 0);
     var weak = startedAll >= 2 ? weakList(3) : [];
     var weakHtml = weak.length
-      ? '<div class="card"><div class="card-label">أضعف المواضيع</div>' +
+      ? '<div class="card"><div class="card-label">' + L("weak_label") + "</div>" +
         '<div class="weak-list">' + weak.map(function (w) {
           return '<a class="weak-row" href="#/s/' + w.slug + "/t/" + w.num + '">' +
             '<span class="weak-name">' + esc(w.code) + " · " + esc(w.title) + "</span>" +
-            '<span class="weak-num">دقة ' + n(w.s.pct + "%") + " · " + n(w.s.ans) + " سؤال</span></a>";
+            '<span class="weak-num">' + L("weak_acc", { p: n(w.s.pct + "%"), n: n(w.s.ans) }) + "</span></a>";
         }).join("") + "</div></div>"
       : "";
 
     var warn = storeOk ? "" :
-      '<div class="card warn-card">المتصفح مش بيسمح بالحفظ هنا، فالتقدم هيفضل في الجلسة دي بس وهيتصفر لما تقفل الصفحة.</div>';
+      '<div class="card warn-card">' + L("warn_store") + "</div>";
 
     var msg = flash ? '<div class="flash">' + flash + "</div>" : "";
     flash = "";
 
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in">' +
-      backBtn("#/", "المعايير") +
-      '<span class="topbar-title">تقدمك</span>' +
+      backBtn("#/", L("nav_standards")) +
+      '<span class="topbar-title">' + L("nav_progress_short") + "</span>" +
+      langToggleHtml() +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
       '<div class="t-head">' +
-      '<div class="step">البروفايل</div>' +
-      "<h1>تقدمك</h1>" +
-      '<div class="hook">' + (/[\u0600-\u06FF]/.test(g.name) ? "أهلًا يا " + esc(g.name) + "، " : "أهلًا بيك، ") +
-        "كل إجابة بتتحفظ في المتصفح ده، وبترجع زي ما هي لما تفتح تاني." + "</div>" +
+      '<div class="step">' + L("prog_step") + "</div>" +
+      "<h1>" + L("prog_title") + "</h1>" +
+      '<div class="hook">' +
+        (!isEn() && /[\u0600-\u06FF]/.test(g.name) ? L("prog_hello_ar", { name: esc(g.name) }) : L("prog_hello")) +
+        L("prog_hook") + "</div>" +
       "</div>" +
       msg + warn +
       nameCard(false) +
       weakHtml +
       blocks +
       transferCard() +
-      '<div class="card"><div class="card-label">تصفير</div>' +
-      '<button class="btn danger" type="button" data-resetall="1">صفّر كل التقدم</button>' +
-      '<p class="fine">النتيجة بتحسب أول إجابة اخترتها في كل سؤال، مش آخر واحدة، عشان الغرض يبان. تصفير أي موضوع بيمسح إجاباته بس ويسيب باقي التقدم.</p>' +
+      '<div class="card"><div class="card-label">' + L("reset_label") + "</div>" +
+      '<button class="btn danger" type="button" data-resetall="1">' + L("reset_all") + "</button>" +
+      '<p class="fine">' + L("reset_fine") + "</p>" +
       "</div>" +
       siteFooter() +
       "</div>";
 
-    document.title = docTitle("تقدمك");
+    document.title = docTitle(L("tab_progress"));
     window.scrollTo(0, 0);
   }
 
@@ -504,10 +691,10 @@
         '<div class="std-top">' +
         '<span class="std-code">' + esc(s.code) + "</span>" +
         '<span class="pill' + (isReady ? " on" : "") + '">' +
-        (isReady ? (s.episodes ? s.episodes + " موضوعات · جاهز" : "جاهز") : "قادم") + "</span>" +
+        (isReady ? (s.episodes ? L("pill_ready_n", { n: s.episodes }) : L("pill_ready")) : L("pill_soon")) + "</span>" +
         "</div>" +
-        '<div class="std-ar">' + esc(s.ar) + "</div>" +
-        '<div class="std-en">' + esc(s.en) + "</div>" +
+        '<div class="std-ar">' + esc(isEn() ? s.en : s.ar) + "</div>" +
+        '<div class="std-en">' + esc(isEn() ? s.ar : s.en) + "</div>" +
         (isReady ? '<div class="std-prog" data-live="' + esc(s.slug + "|std") + '">' +
           stdProgInner(s.slug) + "</div>" : "");
       return isReady
@@ -516,16 +703,19 @@
     }
 
     app.innerHTML =
-      '<div class="topbar"><div class="topbar-in">' +
-      '<span class="brand-mark">' + esc(P.brand) + "</span>" +
-      '<span class="topbar-hello">' + helloText() + "</span>" +
-      '<a class="hello-link" href="#/p">تقدمك</a>' +
+      '<div class="topbar"><div class="topbar-in tb-3">' +
+      '<div class="tb-side tb-right"><span class="topbar-hello">' + helloText() + "</span></div>" +
+      '<a class="brand-mark" href="#/">' + esc(L("brand")) + "</a>" +
+      '<div class="tb-side tb-left">' +
+      '<a class="hello-link" href="#/p">' + L("nav_progress_short") + "</a>" +
+      langToggleHtml() +
       themeToggleHtml() +
+      "</div>" +
       "</div></div>" +
       '<div class="wrap">' +
-      '<div class="section-label">المعايير المتاحة</div>' +
+      '<div class="section-label">' + L("sec_ready") + "</div>" +
       '<div class="std-list">' + ready.map(card).join("") + "</div>" +
-      '<div class="section-label">اللي جاي بالترتيب</div>' +
+      '<div class="section-label">' + L("sec_soon") + "</div>" +
       '<div class="std-list">' + soon.map(card).join("") + "</div>" +
       siteFooter() +
       "</div>";
@@ -547,25 +737,27 @@
         '<span class="tnum">' + (done ? ICON_CHECK : tp.n) + "</span>" +
         '<span class="tc-txt"><span class="t-title">' + esc(tp.title) + "</span>" +
         '<span class="t-hook">' + esc(tp.hook) + "</span></span></a>" +
-        '<a class="tc-quiz" href="#/s/' + slug + "/t/" + tp.n + '/q" aria-label="أسئلة الموضوع">' +
-        '<span class="tc-q-label">الأسئلة</span>' +
+        '<a class="tc-quiz" href="#/s/' + slug + "/t/" + tp.n + '/q" aria-label="' + L("q_aria") + '">' +
+        '<span class="tc-q-label">' + L("q_chip") + "</span>" +
         '<span class="tc-q-num">' + (st.ans ? n(st.right + "/" + st.total) : n(st.total)) + "</span></a>" +
         "</div>";
     }).join("");
 
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in">' +
-      backBtn("#/", "المعايير") +
+      backBtn("#/", L("nav_standards")) +
       '<span class="topbar-title">' + titleHtml(std) + "</span>" +
+      langToggleHtml() +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
-      '<div class="section-label">الموضوعات</div>' +
+      (isEn() ? '<p class="en-note">' + L("en_note") + "</p>" : "") +
+      '<div class="section-label">' + L("sec_topics") + "</div>" +
       '<div class="topics">' + topics + "</div>" +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +
       '<div class="ec-label">EXAM</div>' +
-      '<div class="ec-title">' + esc(content.exam.title) + "</div>" +
-      '<div class="ec-sub">' + esc(content.exam.info) + "</div>" +
+      '<div class="ec-title">' + esc(isEn() ? L("exam_full_on", { code: std.code }) : content.exam.title) + "</div>" +
+      '<div class="ec-sub">' + esc(isEn() ? L("exam_info_en", { t: content.exam.theory.length, p: content.exam.practical.length }) : content.exam.info) + "</div>" +
       "</a>" : "") +
       siteFooter() +
       "</div>";
@@ -586,20 +778,20 @@
 
   function videoHtml(tp) {
     if (!tp.episode || !tp.episode.video) {
-      return '<div class="card"><div class="card-label">الحلقة</div>' +
-        '<p class="prof-lead">حلقة «' + esc(tp.title) + '» لسه ما نزلتش. أول ما تنزل هتلاقي مكانها هنا.</p></div>';
+      return '<div class="card"><div class="card-label">' + L("sec_video") + "</div>" +
+        '<p class="prof-lead">' + L("video_missing", { title: esc(tp.title) }) + "</p></div>";
     }
     return '<a class="video-btn" href="' + videoUrl(tp.episode.video) + '" target="_blank" rel="noopener">' +
       '<span class="play">▶</span>' +
-      "<span><span class=\"v-txt\">شوف الحلقة " + tp.episode.n + " — " + esc(tp.episode.name) + "</span>" +
-      '<span class="v-sub">Google Drive · تفتح في تاب جديد</span></span></a>';
+      "<span><span class=\"v-txt\">" + L("video_watch", { n: tp.episode.n, name: esc(tp.episode.name) }) + "</span>" +
+      '<span class="v-sub">' + L("video_sub") + "</span></span></a>";
   }
 
   function realityCardHtml(r) {
     return '<div class="card">' +
-      '<div class="sub-label"><span class="dot bad"></span>مشاكل بتتكرر</div>' + itemsHtml(r.problems) +
-      '<div class="sub-label"><span class="dot warn"></span>قرارات محتاجة اجتهاد</div>' + itemsHtml(r.judgements) +
-      '<div class="sub-label"><span class="dot ok"></span>لما الواقع مش زي الكتاب</div>' + itemsHtml(r.mismatches) +
+      '<div class="sub-label"><span class="dot bad"></span>' + L("real_problems") + "</div>" + itemsHtml(r.problems) +
+      '<div class="sub-label"><span class="dot warn"></span>' + L("real_judge") + "</div>" + itemsHtml(r.judgements) +
+      '<div class="sub-label"><span class="dot ok"></span>' + L("real_mismatch") + "</div>" + itemsHtml(r.mismatches) +
       (r.odoo ? '<div class="odoo-note"><b>Odoo:</b> ' + t(r.odoo) + "</div>" : "") +
       "</div>";
   }
@@ -608,9 +800,9 @@
     var qs = tp.quiz.theory;
     var s = tally(slug, "t" + tp.n, qs.length);
     var href = "#/s/" + slug + "/t/" + tp.n + "/q";
-    var label = s.ans === 0 ? "ابدأ الأسئلة" : (s.ans < s.total ? "كمّل الأسئلة" : "راجع الأسئلة");
+    var label = s.ans === 0 ? L("quiz_start") : (s.ans < s.total ? L("quiz_cont") : L("quiz_review"));
     return '<div class="card quiz-cta">' +
-      progressBlock(s, n(s.total) + " أسئلة على الموضوع، وسؤال عملي في الآخر") +
+      progressBlock(s, L("quiz_sub", { n: n(s.total) })) +
       '<a class="btn block" href="' + href + '">' + esc(label) + "</a>" +
       "</div>";
   }
@@ -635,20 +827,20 @@
 
   function topicSections(slug, tp) {
     var secs = [];
-    secs.push({ id: "paras", chip: "النص الرسمي", title: "النص الرسمي",
+    secs.push({ id: "paras", chip: L("sec_paras"), title: L("sec_paras"),
       body: tp.paras.map(paraHtml).join("") });
-    secs.push({ id: "explain", chip: "الشرح", title: "الشرح العملي",
+    secs.push({ id: "explain", chip: L("sec_explain_chip"), title: L("sec_explain"),
       body: '<div class="ex-wrap">' + explainCards(tp) +
         (tp.calc ? '<div class="card">' + calcHtml(tp.calc) + "</div>" : "") + "</div>" });
-    secs.push({ id: "entry", chip: "القيد", title: "القيد",
+    secs.push({ id: "entry", chip: L("sec_entry"), title: L("sec_entry"),
       body: (tp.entries && tp.entries.length)
         ? '<div class="card">' + entriesHtml(tp.entries) + "</div>"
-        : '<div class="card"><p class="prof-lead">الموضوع ده مفيهوش قيد لوحده. القيد العملي عليه في السؤال العملي آخر الأسئلة.</p>' +
-          '<a class="btn ghost" href="#/s/' + slug + "/t/" + tp.n + "/q/" + tp.quiz.theory.length + '">السؤال العملي</a></div>' });
-    secs.push({ id: "video", chip: "الحلقة", title: "الحلقة", body: videoHtml(tp) });
-    secs.push({ id: "reality", chip: "الأخطاء الشائعة", title: "الأخطاء الشائعة في الشغل",
+        : '<div class="card"><p class="prof-lead">' + L("entry_empty") + "</p>" +
+          '<a class="btn ghost" href="#/s/' + slug + "/t/" + tp.n + "/q/" + tp.quiz.theory.length + '">' + L("practical_q") + "</a></div>" });
+    secs.push({ id: "video", chip: L("sec_video"), title: L("sec_video"), body: videoHtml(tp) });
+    secs.push({ id: "reality", chip: L("sec_reality_chip"), title: L("sec_reality"),
       body: realityCardHtml(tp.reality) });
-    secs.push({ id: "quiz", chip: "الأسئلة", title: "الأسئلة", body: quizCtaHtml(slug, tp) });
+    secs.push({ id: "quiz", chip: L("sec_quiz"), title: L("sec_quiz"), body: quizCtaHtml(slug, tp) });
     return secs;
   }
 
@@ -662,7 +854,7 @@
 
     /* زرار الأسئلة مثبت في أول الشريط عشان يفضل ظاهر على الموبايل */
     var toc = '<div class="toc"><div class="toc-in">' +
-      '<a class="toc-chip go" href="#/s/' + slug + "/t/" + tp.n + '/q">الأسئلة</a>' +
+      '<a class="toc-chip go" href="#/s/' + slug + "/t/" + tp.n + '/q">' + L("q_chip") + "</a>" +
       secs.filter(function (s) { return s.id !== "quiz"; }).map(function (s) {
         return '<button class="toc-chip" type="button" data-jump="' + s.id + '">' + esc(s.chip) + "</button>";
       }).join("") + "</div></div>";
@@ -673,19 +865,21 @@
       var nx = all[idx + 1];
       next = '<a class="next-topic" href="#/s/' + slug + "/t/" + nx.n + '">' +
         '<span class="tnum">' + nx.n + "</span>" +
-        '<span><span class="t-title">الموضوع اللي بعده: ' + esc(nx.title) + "</span>" +
+        '<span><span class="t-title">' + L("next_topic", { title: esc(nx.title) }) + "</span>" +
         '<span class="t-hook">' + esc(nx.hook) + "</span></span></a>";
     }
 
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
-      backBtn("#/s/" + slug, "الموضوعات") +
+      backBtn("#/s/" + slug, L("nav_topics")) +
       '<span class="topbar-title">' + titleHtml(std) + "</span>" +
+      langToggleHtml() +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' +
+      (isEn() ? '<p class="en-note">' + L("en_note") + "</p>" : "") +
       '<div class="t-head">' +
-      '<div class="step">' + esc(std.code) + " · الموضوع " + tp.n + " من " + all.length + "</div>" +
+      '<div class="step">' + L("step_topic", { code: esc(std.code), n: tp.n, total: all.length }) + "</div>" +
       "<h1>" + esc(tp.title) + "</h1>" +
       '<div class="hook">' + esc(tp.hook) + "</div>" +
       "</div>" +
@@ -694,8 +888,8 @@
       next +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +
       '<div class="ec-label">EXAM</div>' +
-      '<div class="ec-title">الامتحان الكامل على ' + esc(std.code) + "</div>" +
-      '<div class="ec-sub">' + esc(content.exam.info) + "</div>" +
+      '<div class="ec-title">' + esc(isEn() ? L("exam_full_on", { code: std.code }) : ("الامتحان الكامل على " + std.code)) + "</div>" +
+      '<div class="ec-sub">' + esc(isEn() ? L("exam_info_en", { t: content.exam.theory.length, p: content.exam.practical.length }) : content.exam.info) + "</div>" +
       "</a>" : "") +
       siteFooter() +
       "</div>";
@@ -718,18 +912,18 @@
       '<div class="why"><span class="verdict"></span> ' + t(q.why) +
       '<span class="refchip">' + esc(q.ref) + "</span></div>" +
       "</div>" +
-      '<div class="qfoot"><button class="linkbtn" type="button" data-peek="1">وريني الإجابة</button></div>' +
+      '<div class="qfoot"><button class="linkbtn" type="button" data-peek="1">' + L("peek") + "</button></div>" +
       "</div>";
   }
 
   function runNav(base, i, total, lastLabel) {
     var prev = i > 0
-      ? '<a class="btn ghost" href="' + base + "/" + (i - 1) + '">السابق</a>'
+      ? '<a class="btn ghost" href="' + base + "/" + (i - 1) + '">' + L("btn_prev") + "</a>"
       : '<span class="btn-spacer"></span>';
     var next;
-    if (i < total - 1) next = '<a class="btn" href="' + base + "/" + (i + 1) + '">السؤال اللي بعده</a>';
-    else if (i === total - 1) next = '<a class="btn" href="' + base + "/" + total + '">' + esc(lastLabel || "شوف نتيجتك") + "</a>";
-    else next = '<a class="btn" href="' + base + '/summary">شوف نتيجتك</a>';
+    if (i < total - 1) next = '<a class="btn" href="' + base + "/" + (i + 1) + '">' + L("btn_next") + "</a>";
+    else if (i === total - 1) next = '<a class="btn" href="' + base + "/" + total + '">' + esc(lastLabel || L("btn_result")) + "</a>";
+    else next = '<a class="btn" href="' + base + '/summary">' + L("btn_result") + "</a>";
     return '<div class="qnav">' + prev + next + "</div>";
   }
 
@@ -742,7 +936,7 @@
     }
     return '<div class="runhead">' +
       '<div class="run-top"><span class="run-counter">' + counter + "</span>" +
-      (key ? '<span class="run-score" data-live-score="' + esc(key) + '">' + n(right) + " صح</span>" : "") + "</div>" +
+      (key ? '<span class="run-score" data-live-score="' + esc(key) + '">' + L("right_n", { n: n(right) }) + "</span>" : "") + "</div>" +
       '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
       '<div class="run-title">' + esc(title) + "</div>" +
       "</div>";
@@ -753,6 +947,7 @@
       '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
       backBtn(cfg.backHref, cfg.backLabel) +
       '<span class="topbar-title">' + esc(cfg.barTitle) + "</span>" +
+      langToggleHtml() +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' + cfg.body + "</div>";
@@ -762,20 +957,20 @@
 
   function renderRunSummary(cfg) {
     var s = tally(cfg.slug, cfg.scope, cfg.total);
-    var msg = s.pct == null ? "لسه ما جاوبتش على حاجة"
-      : s.pct >= 80 ? "الموضوع ده مظبوط معاك"
-      : s.pct >= 50 ? "كويس، وفيه نقط محتاجة مراجعة"
-      : "الأحسن ترجع للشرح قبل ما تكمل";
+    var msg = s.pct == null ? L("sum_none")
+      : s.pct >= 80 ? L("sum_80")
+      : s.pct >= 50 ? L("sum_50")
+      : L("sum_low");
     runShell({
       backHref: cfg.backHref, backLabel: cfg.backLabel, barTitle: cfg.barTitle, docTitle: cfg.docTitle,
       body: '<div class="card summary">' +
-        '<div class="card-label">النتيجة</div>' +
+        '<div class="card-label">' + L("sum_label") + "</div>" +
         '<div class="big-score">' + n(s.right + " / " + s.total) + "</div>" +
         '<div class="summary-line">' + (s.pct == null ? ""
-          : "دقة " + n(s.pct + "%") +
-            (s.ans < s.total ? " · جاوبت " + n(s.ans) + " من " + n(s.total) : "") + " · ") + esc(msg) + "</div>" +
+          : L("sum_acc", { p: n(s.pct + "%") }) +
+            (s.ans < s.total ? L("sum_answered", { a: n(s.ans), b: n(s.total) }) : "") + " · ") + esc(msg) + "</div>" +
         barHtml(s.pct) +
-        '<div class="btn-row"><a class="btn" href="' + cfg.base + '/0">راجع الأسئلة من الأول</a>' +
+        '<div class="btn-row"><a class="btn" href="' + cfg.base + '/0">' + L("sum_again") + "</a>" +
         '<a class="btn ghost" href="' + cfg.doneHref + '">' + esc(cfg.doneLabel) + "</a></div>" +
         "</div>"
     });
@@ -789,14 +984,14 @@
     var qs = tp.quiz.theory, total = qs.length, scope = "t" + tp.n;
     var base = "#/s/" + slug + "/t/" + tp.n + "/q";
     var backHref = "#/s/" + slug + "/t/" + tp.n;
-    var barTitle = "أسئلة " + tp.title;
+    var barTitle = L("quiz_bar", { title: tp.title });
     var hasPractical = !!tp.quiz.practical;
     var steps = total + (hasPractical ? 1 : 0);
 
     if (raw === "summary") {
       renderRunSummary({ slug: slug, scope: scope, total: total, base: base,
-        backHref: backHref, backLabel: "رجوع للموضوع", doneHref: backHref, doneLabel: "رجوع للموضوع",
-        barTitle: barTitle, docTitle: std.code + " · أسئلة " + tp.title });
+        backHref: backHref, backLabel: L("back_topic"), doneHref: backHref, doneLabel: L("back_topic"),
+        barTitle: barTitle, docTitle: L("tab_quiz", { code: std.code }) });
       return;
     }
 
@@ -817,23 +1012,23 @@
     var s = tally(slug, scope, total);
     var body, counter, nav;
     if (i < total) {
-      counter = "سؤال " + n(i + 1) + " من " + n(total);
+      counter = L("q_counter", { i: n(i + 1), total: n(total) });
       body = oneQuestionHtml(slug, scope, i, qs[i]);
       nav = hasPractical
-        ? runNav(base, i, total, "السؤال العملي")
+        ? runNav(base, i, total, L("practical_q"))
         : (i === total - 1
-            ? '<div class="qnav"><span class="btn-spacer"></span><a class="btn" href="' + base + '/summary">شوف نتيجتك</a></div>'
-            : runNav(base, i, total, "شوف نتيجتك"));
+            ? '<div class="qnav"><span class="btn-spacer"></span><a class="btn" href="' + base + '/summary">' + L("btn_result") + "</a></div>"
+            : runNav(base, i, total, L("btn_result")));
     } else {
-      counter = "السؤال العملي";
+      counter = L("practical_q");
       body = '<div class="card">' + practicalHtml(tp.quiz.practical) + "</div>";
-      nav = '<div class="qnav"><a class="btn ghost" href="' + base + "/" + (total - 1) + '">السابق</a>' +
-        '<a class="btn" href="' + base + '/summary">شوف نتيجتك</a></div>';
+      nav = '<div class="qnav"><a class="btn ghost" href="' + base + "/" + (total - 1) + '">' + L("btn_prev") + "</a>" +
+        '<a class="btn" href="' + base + '/summary">' + L("btn_result") + "</a></div>";
     }
 
     runShell({
-      backHref: backHref, backLabel: "الموضوع", barTitle: barTitle,
-      docTitle: std.code + " · أسئلة " + tp.title,
+      backHref: backHref, backLabel: L("back_topic_short"), barTitle: barTitle,
+      docTitle: L("tab_quiz", { code: std.code }),
       body: runHeadHtml(tp.title, counter, Math.min(i, steps), steps,
         slug + "|" + scope + "|" + total) + body + nav
     });
@@ -853,31 +1048,33 @@
     var base = "#/s/" + slug + "/exam";
     app.innerHTML =
       '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
-      backBtn("#/s/" + slug, "الموضوعات") +
-      '<span class="topbar-title">' + esc(ex.title) + "</span>" +
+      backBtn("#/s/" + slug, L("nav_topics")) +
+      '<span class="topbar-title">' + esc(L("row_exam")) + "</span>" +
+      langToggleHtml() +
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' +
+      (isEn() ? '<p class="en-note">' + L("en_note") + "</p>" : "") +
       '<div class="t-head">' +
-      '<div class="step">' + esc(std.code) + " · امتحان كامل</div>" +
-      "<h1>" + esc(ex.title) + "</h1>" +
-      '<div class="hook">' + esc(ex.info) + "</div>" +
+      '<div class="step">' + L("exam_step", { code: esc(std.code) }) + "</div>" +
+      "<h1>" + esc(isEn() ? L("exam_full_on", { code: std.code }) : ex.title) + "</h1>" +
+      '<div class="hook">' + esc(isEn() ? L("exam_info_en", { t: ex.theory.length, p: ex.practical.length }) : ex.info) + "</div>" +
       "</div>" +
-      '<div class="card explain"><div class="card-label">تعليمات</div><p>' + t(ex.brief) + "</p></div>" +
+      '<div class="card explain"><div class="card-label">' + L("exam_instr") + '</div><p>' + t(ex.brief) + "</p></div>" +
       '<div class="card quiz-cta">' +
-      '<div class="card-label">الجزء النظري</div>' +
-      progressBlock(s, n(ex.theory.length) + " سؤال، سؤال ورا سؤال") +
+      '<div class="card-label">' + L("exam_theory") + "</div>" +
+      progressBlock(s, L("exam_theory_sub", { n: n(ex.theory.length) })) +
       '<a class="btn block" href="' + base + '/theory">' +
-      (s.ans === 0 ? "ابدأ النظري" : (s.ans < s.total ? "كمّل النظري" : "راجع النظري")) + "</a>" +
+      (s.ans === 0 ? L("exam_start_theory") : (s.ans < s.total ? L("exam_cont_theory") : L("exam_rev_theory"))) + "</a>" +
       "</div>" +
       '<div class="card quiz-cta">' +
-      '<div class="card-label">الجزء العملي</div>' +
-      '<p class="prof-lead">' + n(ex.practical.length) + " أسئلة عملية. كل سؤال وراه إجابته النموذجية بالخطوات والقيد.</p>" +
-      '<a class="btn block ghost" href="' + base + '/practical">ابدأ العملي</a>' +
+      '<div class="card-label">' + L("exam_practical") + "</div>" +
+      '<p class="prof-lead">' + L("exam_practical_lead", { n: n(ex.practical.length) }) + "</p>" +
+      '<a class="btn block ghost" href="' + base + '/practical">' + L("exam_start_practical") + "</a>" +
       "</div>" +
       siteFooter() +
       "</div>";
-    document.title = docTitle(ex.title);
+    document.title = docTitle(L("tab_exam", { code: std.code }));
     window.scrollTo(0, 0);
   }
 
@@ -885,12 +1082,12 @@
     var qs = ex.theory, total = qs.length, scope = "exam";
     var base = "#/s/" + slug + "/exam/theory";
     var backHref = "#/s/" + slug + "/exam";
-    var barTitle = "الجزء النظري";
+    var barTitle = L("exam_theory");
 
     if (raw === "summary") {
       renderRunSummary({ slug: slug, scope: scope, total: total, base: base,
-        backHref: backHref, backLabel: "الامتحان", doneHref: backHref, doneLabel: "رجوع للامتحان",
-        barTitle: barTitle, docTitle: ex.title + " · نظري" });
+        backHref: backHref, backLabel: L("back_exam"), doneHref: backHref, doneLabel: L("back_exam_long"),
+        barTitle: barTitle, docTitle: L("tab_theory", { code: std.code }) });
       return;
     }
 
@@ -908,14 +1105,14 @@
 
     var s = tally(slug, scope, total);
     runShell({
-      backHref: backHref, backLabel: "الامتحان", barTitle: barTitle,
-      docTitle: ex.title + " · نظري",
-      body: runHeadHtml(ex.title, "سؤال " + n(i + 1) + " من " + n(total), i + 1, total,
+      backHref: backHref, backLabel: L("back_exam"), barTitle: barTitle,
+      docTitle: L("tab_theory", { code: std.code }),
+      body: runHeadHtml(isEn() ? L("exam_theory") : ex.title, L("q_counter", { i: n(i + 1), total: n(total) }), i + 1, total,
         slug + "|" + scope + "|" + total) +
         oneQuestionHtml(slug, scope, i, qs[i]) +
         (i === total - 1
-          ? '<div class="qnav"><span class="btn-spacer"></span><a class="btn" href="' + base + '/summary">شوف نتيجتك</a></div>'
-          : runNav(base, i, total, "شوف نتيجتك"))
+          ? '<div class="qnav"><span class="btn-spacer"></span><a class="btn" href="' + base + '/summary">' + L("btn_result") + "</a></div>"
+          : runNav(base, i, total, L("btn_result")))
     });
   }
 
@@ -926,15 +1123,15 @@
     if (isNaN(i) || i < 0) i = 0;
     if (i > total - 1) i = total - 1;
     runShell({
-      backHref: "#/s/" + slug + "/exam", backLabel: "الامتحان", barTitle: "الجزء العملي",
-      docTitle: ex.title + " · عملي",
-      body: runHeadHtml(ex.title, "سؤال عملي " + n(i + 1) + " من " + n(total), i + 1, total, null) +
+      backHref: "#/s/" + slug + "/exam", backLabel: L("back_exam"), barTitle: L("exam_practical"),
+      docTitle: L("tab_practical", { code: std.code }),
+      body: runHeadHtml(isEn() ? L("exam_practical") : ex.title, L("q_counter_pr", { i: n(i + 1), total: n(total) }), i + 1, total, null) +
         '<div class="card">' + practicalHtml(ex.practical[i]) + "</div>" +
         '<div class="qnav">' +
-        (i > 0 ? '<a class="btn ghost" href="' + base + "/" + (i - 1) + '">السابق</a>' : '<span class="btn-spacer"></span>') +
+        (i > 0 ? '<a class="btn ghost" href="' + base + "/" + (i - 1) + '">' + L("btn_prev") + "</a>" : '<span class="btn-spacer"></span>') +
         (i < total - 1
-          ? '<a class="btn" href="' + base + "/" + (i + 1) + '">السؤال اللي بعده</a>'
-          : '<a class="btn" href="#/s/' + slug + '/exam">خلصت العملي</a>') +
+          ? '<a class="btn" href="' + base + "/" + (i + 1) + '">' + L("btn_next") + "</a>"
+          : '<a class="btn" href="#/s/' + slug + '/exam">' + L("exam_done_practical") + "</a>") +
         "</div>"
     });
   }
@@ -942,6 +1139,9 @@
   /* ---------- الأحداث ---------- */
 
   document.addEventListener("click", function (e) {
+    var lb = e.target.closest ? e.target.closest("[data-lang]") : null;
+    if (lb) { setLang(lb.getAttribute("data-lang")); return; }
+
     var opt = e.target.closest ? e.target.closest(".opt") : null;
     if (opt) {
       var box = opt.parentNode;
@@ -982,7 +1182,7 @@
       var qc = peek.closest(".qcard");
       var pbox = qc ? qc.querySelector(".opts") : null;
       if (pbox) applyChoice(pbox, -1);
-      peek.textContent = "الإجابة ظاهرة تحت";
+      peek.textContent = L("peek_done");
       return;
     }
 
@@ -994,7 +1194,7 @@
       } else {
         rb.setAttribute("data-arm", "1");
         rb.classList.add("armed");
-        rb.textContent = "متأكد؟ اضغط تاني";
+        rb.textContent = L("armed");
       }
       return;
     }
@@ -1003,12 +1203,12 @@
     if (ra) {
       if (ra.getAttribute("data-arm") === "1") {
         resetAll();
-        flash = "اتصفّر كل التقدم.";
+        flash = L("flash_reset_all");
         route();
       } else {
         ra.setAttribute("data-arm", "1");
         ra.classList.add("armed");
-        ra.textContent = "متأكد؟ اضغط تاني";
+        ra.textContent = L("armed");
       }
       return;
     }
@@ -1040,7 +1240,7 @@
         navigator.clipboard.writeText(box2.value);
         done = true;
       }
-      cp.textContent = done ? "اتنسخ" : "اتحدد، انسخه يدوي";
+      cp.textContent = done ? L("flash_copy_ok") : L("flash_copy_manual");
       return;
     }
 
@@ -1052,7 +1252,7 @@
       var ans = rev.nextElementSibling;
       if (ans && ans.classList.contains("answer")) {
         ans.classList.toggle("show");
-        rev.textContent = ans.classList.contains("show") ? "اخفي الإجابة" : "أظهر الإجابة";
+        rev.textContent = ans.classList.contains("show") ? L("reveal_hide") : L("reveal_show");
       }
     }
   });
@@ -1075,7 +1275,7 @@
       var v = why.querySelector(".verdict");
       if (v) {
         var ok = picked === correct;
-        v.textContent = ok ? "صح." : "الإجابة الصح: " + letters(correct) + ".";
+        v.textContent = ok ? L("verdict_ok") : L("verdict_no", { l: letters(correct) });
         v.className = "verdict " + (ok ? "ok" : "no");
       }
     }
@@ -1203,17 +1403,17 @@
   function applyImport(mode) {
     var el = app.querySelector("[data-import-in]");
     var data = el ? progDecode(el.value) : null;
-    if (!data) { flash = "الكود مش مقروء. اتأكد إنك نسخته كامل من غير زيادة."; route(); return; }
+    if (!data) { flash = L("flash_bad_code"); route(); return; }
     var g = progRead();
     var cnt = Object.keys(data.a).length;
     if (mode === "replace") {
       g.a = data.a;
       if (data.name) g.name = data.name;
-      flash = "اتستبدل التقدم بـ " + n(cnt) + " إجابة.";
+      flash = L("flash_replaced", { n: n(cnt) });
     } else {
       Object.keys(data.a).forEach(function (k) { if (!g.a[k]) g.a[k] = data.a[k]; });
       if (!g.name && data.name) g.name = data.name;
-      flash = "اتضاف " + n(cnt) + " إجابة من الكود (اللي عندك فضل زي ما هو).";
+      flash = L("flash_merged", { n: n(cnt) });
     }
     g.asked = true;
     progWrite();
@@ -1252,7 +1452,7 @@
     var btns = document.querySelectorAll(".theme-toggle");
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute("aria-checked", light ? "false" : "true");
-      btns[i].setAttribute("title", light ? "الوضع النهاري — اضغط للوضع الليلي" : "الوضع الليلي — اضغط للوضع النهاري");
+      btns[i].setAttribute("title", light ? L("theme_switch_light") : L("theme_switch_dark"));
     }
     if (remember) {
       try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
@@ -1264,6 +1464,7 @@
     if (btn) applyTheme(themeNow() === "light" ? "dark" : "light", true);
   });
   applyTheme(themeNow(), false);
+  applyLang();
 
   /* ---------- الراوتر ---------- */
 

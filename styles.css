@@ -128,8 +128,7 @@ body {
   font-family: var(--ar);
   font-size: var(--fs-body);
   line-height: 1.85;
-  direction: rtl;
-  text-align: right;
+  text-align: start;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
 }
@@ -251,7 +250,89 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   color: var(--on-accent);
 }
 .topbar-in-narrow { max-width: 860px; }
-.topbar-in .theme-toggle { margin-inline-start: auto; }
+.topbar-in .lang-toggle { margin-inline-start: auto; }
+.topbar-in .theme-toggle { margin-inline-start: 0; }
+
+/* ---------- تبديل اللغة ---------- */
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--rpill);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  flex: 0 0 auto;
+}
+.lang-toggle .lt-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1;
+  padding: 7px 8px;
+  min-width: 27px;
+  border-radius: var(--rpill);
+  cursor: pointer;
+}
+.lang-toggle .lt-btn.on { background: var(--accent); color: var(--on-accent); }
+.lang-toggle .lt-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* الهيدر الرئيسي: تحية يمين، اسم المنصة في النص، والأدوات شمال */
+.topbar-in.tb-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--s2);
+}
+.tb-side { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.tb-right { justify-content: flex-start; }
+.tb-left { justify-content: flex-end; }
+.topbar-in.tb-3 .theme-toggle { margin-inline-start: 0; }
+.topbar-in.tb-3 .lang-toggle { margin-inline-start: 0; }
+.tb-right .topbar-hello { min-width: 0; }
+
+/* ملاحظة صريحة في الواجهة الإنجليزية: الشرح لسه بالعربي */
+.en-note {
+  margin: var(--s4) 0 0;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--accent-line-soft);
+  background: var(--accent-soft);
+  border-radius: var(--r2);
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  line-height: 1.7;
+}
+
+/* على الموبايل التلات مناطق مش بتدخل في سطر واحد من غير تزاحم،
+   فاسم المنصة بياخد سطر لوحده في النص، وتحته التحية يمين والأدوات شمال. */
+@media (max-width: 560px) {
+  .topbar-in.tb-3 {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand brand brand" "right . left";
+    row-gap: var(--s1);
+    padding-block: var(--s2);
+    padding-inline: var(--s3);
+  }
+  .topbar-in.tb-3 .brand-mark { grid-area: brand; justify-self: center; }
+  .topbar-in.tb-3 .tb-right { grid-area: right; }
+  .topbar-in.tb-3 .tb-left { grid-area: left; }
+  .tb-side { gap: var(--s1); }
+  .topbar-in.tb-3 .hello-link { padding: 4px 8px; font-size: var(--fs-2xs); }
+  .topbar-in.tb-3 .theme-toggle .tt-ico { width: 18px; height: 18px; }
+  .topbar-in.tb-3 .theme-toggle .tt-ico svg { width: 14px; height: 14px; }
+  .topbar-in.tb-3 .lang-toggle .lt-btn { padding: 6px 6px; min-width: 22px; }
+  .topbar-in.tb-3 .topbar-hello { font-size: var(--fs-2xs); }
+  .topbar-in:not(.tb-3) .lang-toggle .lt-btn { padding: 6px 6px; min-width: 22px; }
+}
+
+/* السهم بيقلب مع اتجاه الصفحة */
+html[dir="ltr"] .back-ar { transform: scaleX(-1); }
 .topbar-in .theme-toggle .tt-ico { width: var(--s5); height: var(--s5); }
 .topbar-in .theme-toggle .tt-ico svg { width: 15px; height: 15px; }
 
@@ -259,11 +340,14 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 
 .brand-mark {
   font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--dim);
+  font-weight: 700;
+  color: var(--txt);
   letter-spacing: 0.01em;
   white-space: nowrap;
+  text-align: center;
+  min-width: max-content;
 }
+a.brand-mark:hover { color: var(--accent); text-decoration: none; }
 
 .topbar-hello {
   font-size: var(--fs-sm);
@@ -362,7 +446,7 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   line-height: 1.6;
   direction: ltr;
   unicode-bidi: isolate;
-  text-align: right;
+  text-align: start;
 }
 /* كتلة التقدم: عنوان ونسبة في سطر، وشريط بعرض الكارت */
 .std-prog {
@@ -664,7 +748,7 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   color: var(--txt);
   font-family: var(--ar);
   font-size: var(--fs-sm);
-  text-align: right;
+  text-align: start;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
@@ -885,7 +969,7 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   display: flex;
   gap: var(--s3);
   align-items: flex-start;
-  text-align: right;
+  text-align: start;
   font-family: var(--ar);
   font-size: var(--fs-sm);
   line-height: 1.75;
@@ -1301,10 +1385,6 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 @media (max-width: 640px) {
   .topbar-title .tt-full { display: none; }
   .topbar-title .tt-short { display: inline; }
-}
-
-@media (max-width: 430px) {
-  .topbar-hello { display: none; }
 }
 
 @media (max-width: 400px) {
