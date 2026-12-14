@@ -611,8 +611,8 @@
     secs.push({ id: "paras", chip: "النص الرسمي", title: "النص الرسمي",
       body: tp.paras.map(paraHtml).join("") });
     secs.push({ id: "explain", chip: "الشرح", title: "الشرح العملي",
-      body: explainCards(tp) +
-        (tp.calc ? '<div class="card">' + calcHtml(tp.calc) + "</div>" : "") });
+      body: '<div class="ex-wrap">' + explainCards(tp) +
+        (tp.calc ? '<div class="card">' + calcHtml(tp.calc) + "</div>" : "") + "</div>" });
     secs.push({ id: "entry", chip: "القيد", title: "القيد",
       body: (tp.entries && tp.entries.length)
         ? '<div class="card">' + entriesHtml(tp.entries) + "</div>"

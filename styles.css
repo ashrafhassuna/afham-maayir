@@ -735,6 +735,9 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 .explain p { margin: 0 0 var(--s3); font-size: var(--fs-body); line-height: 1.95; }
 .explain p:last-child { margin-bottom: 0; }
 
+/* كروت الشرح: نفس المسافة اللي بين كروت المواضيع (var(--s3)) */
+.ex-wrap { display: flex; flex-direction: column; gap: var(--s3); }
+
 /* عنوان الفكرة الواحدة في الشرح العملي */
 .ex-head {
   font-size: var(--fs-h3);
