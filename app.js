@@ -366,6 +366,10 @@
      اللاصق، عشان التاب يبقى قصير ومميز مهما كان اسم المعيار طويل. */
   function stdTitle(std) { return std.code + " · " + (std.navAr || std.ar); }
 
+  /* عنوان التاب: اسم المنصة الأول (يمين في RTL) وبعده اسم الصفحة.
+     المكان الوحيد اللي بيتبني فيه العنوان — ممنوع تكرار الترتيب في مكان تاني. */
+  function docTitle(page) { return page ? P.brand + " — " + page : P.brand; }
+
   /* عنوان الشريط: رقم المعيار واسمه. الاسم الكامل على الشاشات الواسعة،
      والاسم المختصر (navAr) على الموبايل عشان ما يتقطعش بنقط. */
   function titleHtml(std) {
@@ -486,7 +490,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = "تقدمك — " + P.brand;
+    document.title = docTitle("تقدمك");
     window.scrollTo(0, 0);
   }
 
@@ -526,7 +530,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = P.brand;
+    document.title = docTitle();
     window.scrollTo(0, 0);
   }
 
@@ -566,7 +570,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = stdTitle(std) + " — " + P.brand;
+    document.title = docTitle(stdTitle(std));
     window.scrollTo(0, 0);
   }
 
@@ -696,7 +700,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = stdTitle(std) + " — " + P.brand;
+    document.title = docTitle(stdTitle(std));
     window.scrollTo(0, 0);
   }
 
@@ -752,7 +756,7 @@
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' + cfg.body + "</div>";
-    document.title = (cfg.docTitle || cfg.barTitle) + " — " + P.brand;
+    document.title = docTitle(cfg.docTitle || cfg.barTitle);
     window.scrollTo(0, 0);
   }
 
@@ -873,7 +877,7 @@
       "</div>" +
       siteFooter() +
       "</div>";
-    document.title = ex.title + " — " + P.brand;
+    document.title = docTitle(ex.title);
     window.scrollTo(0, 0);
   }
 
