@@ -362,6 +362,10 @@
   }
 
   /* زر الوضع: واحد في الشريط العلوي، وواحد في هيدر الرئيسية */
+  /* اسم المعيار في عنوان التاب: رقمه واسمه المختصر (navAr) — نفس قاعدة الشريط
+     اللاصق، عشان التاب يبقى قصير ومميز مهما كان اسم المعيار طويل. */
+  function stdTitle(std) { return std.code + " · " + (std.navAr || std.ar); }
+
   /* عنوان الشريط: رقم المعيار واسمه. الاسم الكامل على الشاشات الواسعة،
      والاسم المختصر (navAr) على الموبايل عشان ما يتقطعش بنقط. */
   function titleHtml(std) {
@@ -522,7 +526,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = P.brand + " — " + P.owner;
+    document.title = P.brand + " — " + P.ownerNameAr;
     window.scrollTo(0, 0);
   }
 
@@ -562,7 +566,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = std.code + " — " + std.ar + " · " + P.brand;
+    document.title = stdTitle(std) + " — " + P.brand;
     window.scrollTo(0, 0);
   }
 
@@ -692,7 +696,7 @@
       siteFooter() +
       "</div>";
 
-    document.title = tp.title + " · " + std.code + " — " + P.brand;
+    document.title = stdTitle(std) + " — " + P.brand;
     window.scrollTo(0, 0);
   }
 
@@ -748,7 +752,7 @@
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' + cfg.body + "</div>";
-    document.title = cfg.barTitle + " — " + P.brand;
+    document.title = (cfg.docTitle || cfg.barTitle) + " — " + P.brand;
     window.scrollTo(0, 0);
   }
 
@@ -759,7 +763,7 @@
       : s.pct >= 50 ? "كويس، وفيه نقط محتاجة مراجعة"
       : "الأحسن ترجع للشرح قبل ما تكمل";
     runShell({
-      backHref: cfg.backHref, backLabel: cfg.backLabel, barTitle: cfg.barTitle,
+      backHref: cfg.backHref, backLabel: cfg.backLabel, barTitle: cfg.barTitle, docTitle: cfg.docTitle,
       body: '<div class="card summary">' +
         '<div class="card-label">النتيجة</div>' +
         '<div class="big-score">' + n(s.right + " / " + s.total) + "</div>" +
@@ -788,7 +792,7 @@
     if (raw === "summary") {
       renderRunSummary({ slug: slug, scope: scope, total: total, base: base,
         backHref: backHref, backLabel: "رجوع للموضوع", doneHref: backHref, doneLabel: "رجوع للموضوع",
-        barTitle: barTitle });
+        barTitle: barTitle, docTitle: std.code + " · أسئلة " + tp.title });
       return;
     }
 
@@ -825,6 +829,7 @@
 
     runShell({
       backHref: backHref, backLabel: "الموضوع", barTitle: barTitle,
+      docTitle: std.code + " · أسئلة " + tp.title,
       body: runHeadHtml(tp.title, counter, Math.min(i, steps), steps,
         slug + "|" + scope + "|" + total) + body + nav
     });
@@ -881,7 +886,7 @@
     if (raw === "summary") {
       renderRunSummary({ slug: slug, scope: scope, total: total, base: base,
         backHref: backHref, backLabel: "الامتحان", doneHref: backHref, doneLabel: "رجوع للامتحان",
-        barTitle: barTitle });
+        barTitle: barTitle, docTitle: ex.title + " · نظري" });
       return;
     }
 
@@ -900,6 +905,7 @@
     var s = tally(slug, scope, total);
     runShell({
       backHref: backHref, backLabel: "الامتحان", barTitle: barTitle,
+      docTitle: ex.title + " · نظري",
       body: runHeadHtml(ex.title, "سؤال " + n(i + 1) + " من " + n(total), i + 1, total,
         slug + "|" + scope + "|" + total) +
         oneQuestionHtml(slug, scope, i, qs[i]) +
@@ -917,6 +923,7 @@
     if (i > total - 1) i = total - 1;
     runShell({
       backHref: "#/s/" + slug + "/exam", backLabel: "الامتحان", barTitle: "الجزء العملي",
+      docTitle: ex.title + " · عملي",
       body: runHeadHtml(ex.title, "سؤال عملي " + n(i + 1) + " من " + n(total), i + 1, total, null) +
         '<div class="card">' + practicalHtml(ex.practical[i]) + "</div>" +
         '<div class="qnav">' +
