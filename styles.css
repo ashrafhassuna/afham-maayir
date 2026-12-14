@@ -421,12 +421,6 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   unicode-bidi: isolate;
   text-align: right;
 }
-.std-head .intro {
-  color: var(--dim);
-  font-size: var(--fs-sm);
-  margin-top: var(--s3);
-  line-height: 1.85;
-}
 
 /* ---------- الكروت ---------- */
 
@@ -1168,18 +1162,7 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   color: var(--accent);
 }
 
-/* ---------- المصادر والتذييل ---------- */
-
-.sources { font-size: var(--fs-xs); color: var(--dim); line-height: 1.9; }
-.sources p { margin: 0 0 var(--s2); }
-.sources a {
-  font-family: var(--latin);
-  font-size: var(--fs-2xs);
-  word-break: break-all;
-  direction: ltr;
-  unicode-bidi: isolate;
-  display: inline-block;
-}
+/* ---------- التذييل ---------- */
 
 .site-foot {
   margin-top: var(--s7);
@@ -1187,7 +1170,6 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   border-top: 1px solid var(--line-soft);
   text-align: center;
 }
-.foot-name { font-size: var(--fs-sm); font-weight: 600; color: var(--txt); }
 .foot-name-en {
   font-family: var(--latin);
   font-size: var(--fs-xs);

@@ -240,12 +240,12 @@
     return links ? '<div class="foot-social">' + links + "</div>" : "";
   }
 
-  function siteFooter() {
+  /* التذييل: الاسم الإنجليزي والسوشيال في كل الصفحات، وسطر المصادر في الرئيسية بس */
+  function siteFooter(withNote) {
     return '<footer class="site-foot">' +
-      '<div class="foot-name">' + esc(P.ownerShort) + "</div>" +
       '<div class="foot-name-en" dir="ltr">' + esc(P.ownerEn) + "</div>" +
       socialRow() +
-      '<div class="foot-note">كل نص بند في المنصة من النص المعتمد رسميًا، ومفيش شرح من طرف تالت في النصوص.</div>' +
+      (withNote ? '<div class="foot-note">كل نص بند في المنصة من النص المعتمد رسميًا، ومفيش شرح من طرف تالت في النصوص.</div>' : "") +
       "</footer>";
   }
 
@@ -366,24 +366,6 @@
 
   var flash = "";
 
-  function stdProgressCard(slug, std) {
-    var s = stdTally(slug);
-    var weak = startedCount(slug) >= 2
-      ? weakList(3).filter(function (w) { return w.slug === slug; })
-      : [];
-    return '<div class="card prog-card">' +
-      '<div class="card-label">تقدمك في ' + esc(std.code) + "</div>" +
-      progressBlock(s, "لسه ما جاوبتش على أي سؤال") +
-      (weak.length ? '<div class="weak"><div class="sub-label"><span class="dot bad"></span>أضعف المواضيع</div>' +
-        weak.map(function (w) {
-          return '<a class="weak-row" href="#/s/' + w.slug + "/t/" + w.num + '">' +
-            '<span class="weak-name">' + esc(w.title) + "</span>" +
-            '<span class="weak-num">دقة ' + n(w.s.pct + "%") + " · " + n(w.s.ans) + " سؤال</span></a>";
-        }).join("") + "</div>" : "") +
-      '<a class="btn ghost" href="#/p">كل التفاصيل</a>' +
-      "</div>";
-  }
-
   function progRow(slug, scope, label, ts) {
     return '<div class="prow">' +
       '<div class="prow-top"><span class="prow-name">' + esc(label) + "</span>" +
@@ -470,6 +452,7 @@
       '<button class="btn danger" type="button" data-resetall="1">صفّر كل التقدم</button>' +
       '<p class="fine">النتيجة بتحسب أول إجابة اخترتها في كل سؤال، مش آخر واحدة، عشان الغرض يبان. تصفير أي موضوع بيمسح إجاباته بس ويسيب باقي التقدم.</p>' +
       "</div>" +
+      siteFooter() +
       "</div>";
 
     document.title = "تقدمك — " + P.brand;
@@ -509,7 +492,7 @@
       '<div class="std-list">' + ready.map(card).join("") + "</div>" +
       '<div class="section-label">اللي جاي بالترتيب</div>' +
       '<div class="std-list">' + soon.map(card).join("") + "</div>" +
-      siteFooter() +
+      siteFooter(true) +
       "</div>";
 
     document.title = P.brand + " — " + P.owner;
@@ -519,7 +502,6 @@
   function renderStandard(slug) {
     var std = stdBySlug(slug);
     if (!std) { renderHome(); return; }
-    var meta = window.IAS2_META && slug === "ias2" ? window.IAS2_META : {};
     var content = contentFor(slug);
 
     var topics = content.topics.map(function (tp) {
@@ -546,9 +528,7 @@
       '<div class="code">' + esc(std.code) + "</div>" +
       "<h1>" + esc(std.ar) + "</h1>" +
       '<div class="en">' + esc(std.en) + "</div>" +
-      (meta.intro ? '<p class="intro">' + esc(meta.intro) + "</p>" : "") +
       "</div>" +
-      stdProgressCard(slug, std) +
       '<div class="section-label">الموضوعات</div>' +
       '<div class="topics">' + topics + "</div>" +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +
@@ -556,15 +536,7 @@
       '<div class="ec-title">' + esc(content.exam.title) + "</div>" +
       '<div class="ec-sub">' + esc(content.exam.info) + "</div>" +
       "</a>" : "") +
-      '<div class="card sources">' +
-      '<div class="card-label">المصادر</div>' +
-      '<p><span class="latin">' + esc(P.source.name) + '</span> — <span class="latin">' + esc(P.source.body) + "</span></p>" +
-      "<p>" + esc(P.source.line) + "</p>" +
-      "<p>" + esc(P.source.note) + "</p>" +
-      '<p><a href="' + P.source.pdf + '" target="_blank" rel="noopener">' + P.source.pdf + "</a></p>" +
-      '<p><a href="' + P.source.ifrs + '" target="_blank" rel="noopener">' + P.source.ifrs + "</a></p>" +
-      '<p><a href="' + P.source.eurlex + '" target="_blank" rel="noopener">' + P.source.eurlex + "</a></p>" +
-      "</div>" +
+      siteFooter() +
       "</div>";
 
     document.title = std.code + " — " + std.ar + " · " + P.brand;
@@ -673,6 +645,7 @@
       '<div class="ec-title">الامتحان الكامل على ' + esc(std.code) + "</div>" +
       '<div class="ec-sub">' + esc(content.exam.info) + "</div>" +
       "</a>" : "") +
+      siteFooter() +
       "</div>";
 
     document.title = tp.title + " · " + std.code + " — " + P.brand;
@@ -849,6 +822,7 @@
       '<p class="prof-lead">' + n(ex.practical.length) + " أسئلة عملية. كل سؤال وراه إجابته النموذجية بالخطوات والقيد.</p>" +
       '<a class="btn block ghost" href="' + base + '/practical">ابدأ العملي</a>' +
       "</div>" +
+      siteFooter() +
       "</div>";
     document.title = ex.title + " — " + P.brand;
     window.scrollTo(0, 0);
