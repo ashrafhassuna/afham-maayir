@@ -588,14 +588,31 @@
       "</div>";
   }
 
+  /* الشرح العملي: كل فكرة في كارت لوحدها بعنوان قصير من كلام الفقرة نفسها.
+     العنوان الفاضي (null) معناه الفقرة تفضل مع الكارت اللي قبلها، عشان ما نعملش سكشن سطر واحد. */
+  function explainCards(tp) {
+    var heads = tp.explainHeads || [];
+    var groups = [];
+    tp.explain.forEach(function (p, i) {
+      var h = heads[i] || null;
+      if (!h && groups.length) { groups[groups.length - 1].paras.push(p); return; }
+      groups.push({ head: h, paras: [p] });
+    });
+    return groups.map(function (g) {
+      return '<div class="card explain ex-sec">' +
+        (g.head ? '<div class="ex-head">' + esc(g.head) + "</div>" : "") +
+        g.paras.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("") +
+        "</div>";
+    }).join("");
+  }
+
   function topicSections(slug, tp) {
     var secs = [];
     secs.push({ id: "paras", chip: "النص الرسمي", title: "النص الرسمي",
       body: tp.paras.map(paraHtml).join("") });
     secs.push({ id: "explain", chip: "الشرح", title: "الشرح العملي",
-      body: '<div class="card explain">' +
-        tp.explain.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("") +
-        calcHtml(tp.calc) + "</div>" });
+      body: explainCards(tp) +
+        (tp.calc ? '<div class="card">' + calcHtml(tp.calc) + "</div>" : "") });
     secs.push({ id: "entry", chip: "القيد", title: "القيد",
       body: (tp.entries && tp.entries.length)
         ? '<div class="card">' + entriesHtml(tp.entries) + "</div>"
