@@ -1194,6 +1194,35 @@ html[data-theme="light"] .theme-toggle .tt-sun {
   color: var(--dim-2);
   margin-top: var(--s1);
 }
+/* روابط التواصل في الفوتر: أيقونات صغيرة زي فوتر تطبيق عمالي */
+.foot-social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+.foot-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r1);
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.foot-social a svg { width: 19px; height: 19px; display: block; }
+.foot-social a:hover,
+.foot-social a:focus-visible {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-line-mid);
+  text-decoration: none;
+}
+
 .foot-note {
   font-size: var(--fs-xs);
   color: var(--dim-2);

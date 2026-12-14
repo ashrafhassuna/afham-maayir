@@ -207,10 +207,44 @@
     return 'أهلًا، <span class="latin">' + esc(g.name) + "</span>";
   }
 
+  /* أيقونات التواصل: منقولة بالحرف من فوتر تطبيق عمالي */
+  var SOCIAL_ICONS = {
+    linkedin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.6 10.4V17"/><path d="M7.6 7.5v.01"/><path d="M11.6 17v-6.6"/><path d="M11.6 13.2a2.6 2.6 0 0 1 5.2 0V17"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M15.6 8.2h-1.1a2.2 2.2 0 0 0-2.2 2.2V17"/><path d="M9.9 12.2h4.6"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3.6 20.5l1.4-4.3A8.4 8.4 0 1 1 20.5 11.7z"/><path d="M9.5 9.2a5.1 5.1 0 0 0 5.2 5.1"/><path d="M9.5 9.2l1.5-.5.8 1.6-1.1.9"/><path d="M14.7 14.3l-.5 1.5-1.6-.8.9-1.1"/></svg>',
+    email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.8 7.4 8.2 5.8 8.2-5.8"/></svg>'
+  };
+  var SOCIAL_TITLES = { linkedin: "لينكدإن", facebook: "فيسبوك", whatsapp: "واتساب", email: "البريد الإلكتروني" };
+  var SOCIAL_ORDER = ["linkedin", "facebook", "whatsapp", "email"];
+
+  function socialHref(kind) {
+    var v = ((P.social || {})[kind] || "").replace(/^\s+|\s+$/g, "");
+    if (!v) return "";
+    if (kind === "email") return "https://mail.google.com/mail/?view=cm&fs=1&to=" + v.replace(/^mailto:/i, "");
+    if (kind === "whatsapp") {
+      var digits = v.replace(/[^0-9]/g, "");
+      return digits ? "https://wa.me/" + digits : "";
+    }
+    return v;
+  }
+
+  function socialRow() {
+    var links = "";
+    for (var i = 0; i < SOCIAL_ORDER.length; i++) {
+      var k = SOCIAL_ORDER[i];
+      var href = socialHref(k);
+      if (!href || !SOCIAL_ICONS[k]) continue;
+      links += '<a href="' + href + '" title="' + SOCIAL_TITLES[k] + '" aria-label="' + SOCIAL_TITLES[k] +
+        '" target="_blank" rel="noopener noreferrer">' + SOCIAL_ICONS[k] + "</a>";
+    }
+    return links ? '<div class="foot-social">' + links + "</div>" : "";
+  }
+
   function siteFooter() {
     return '<footer class="site-foot">' +
       '<div class="foot-name">' + esc(P.ownerShort) + "</div>" +
       '<div class="foot-name-en" dir="ltr">' + esc(P.ownerEn) + "</div>" +
+      socialRow() +
       '<div class="foot-note">كل نص بند في المنصة من النص المعتمد رسميًا، ومفيش شرح من طرف تالت في النصوص.</div>' +
       "</footer>";
   }

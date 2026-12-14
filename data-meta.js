@@ -11,6 +11,15 @@ window.PLATFORM = {
   ownerShort: "أشرف حسونة — محاسب عام",
   ownerEn: "Ashraf Hassuna — General Accountant",
 
+  /* روابط التواصل في الفوتر — نفس ترتيب وأيقونات تطبيق عمالي.
+     whatsapp رقم بالكامل، وemail عنوان بريد، والاتنين بيتحولوا لرابط في app.js */
+  social: {
+    linkedin: "https://www.linkedin.com/in/ashrafhassuna",
+    facebook: "https://www.facebook.com/Ashraf.hassuna",
+    whatsapp: "201027645929",
+    email: "ashraf.hassunaa@gmail.com"
+  },
+
   /* المصدر الرسمي للنصوص — واحد لكل المعايير، وبيتكرر في كل بند */
   source: {
     name: "UK-adopted IAS 2 (2025)",
