@@ -298,16 +298,6 @@ html[data-theme="light"] .theme-toggle .tt-sun {
 .tb-right .topbar-hello { min-width: 0; }
 
 /* ملاحظة صريحة في الواجهة الإنجليزية: الشرح لسه بالعربي */
-.en-note {
-  margin: var(--s4) 0 0;
-  padding: var(--s3) var(--s4);
-  border: 1px solid var(--accent-line-soft);
-  background: var(--accent-soft);
-  border-radius: var(--r2);
-  font-size: var(--fs-xs);
-  color: var(--dim);
-  line-height: 1.7;
-}
 
 /* على الموبايل التلات مناطق مش بتدخل في سطر واحد من غير تزاحم،
    فاسم المنصة بياخد سطر لوحده في النص، وتحته التحية يمين والأدوات شمال. */

@@ -9,9 +9,9 @@
 
   /* ---------- اللغة ----------
      عربي افتراضي. الإنجليزي بيحوّل اتجاه الصفحة لـ LTR.
-     اللي بيترجم: الواجهة كلها (هيدر، ناف، أزرار، عناوين أقسام، شاشة التقدم،
-     الأسئلة والامتحان، الحالات الفاضية) وعناوين المعايير. اللي بيفضل عربي:
-     شرح المعيار نفسه والنصوص الرسمية والأسئلة — ومكتوب ده في ملاحظة صريحة. */
+     الواجهة من STR، والمحتوى من طبقة بيانات موازية: window.CONTENT_EN
+     (data-*-en.js) بنفس مفاتيح النسخة العربية بالحرف. مفيش نص عربي في وضع
+     الإنجليزية خالص، والفحص في check-content.js بيفشل لو مفتاح ناقص. */
 
   var LANG_KEY = "afham-lang";
   var LANG = "ar";
@@ -42,8 +42,6 @@
     sec_topics: { ar: "الموضوعات", en: "Topics" },
     q_chip: { ar: "الأسئلة", en: "Questions" },
     q_aria: { ar: "أسئلة الموضوع", en: "Topic questions" },
-    exam_full_on: { ar: "الامتحان الكامل على {code}", en: "Full exam on {code}" },
-    exam_info_en: { ar: "", en: "{t} theory questions · {p} practical" },
     answered_of: { ar: "جاوبت {a} من {b} سؤال", en: "Answered {a} of {b} questions" },
     answered_acc: { ar: "جاوبت {a} من {b} سؤال · دقة {p}", en: "Answered {a} of {b} questions · accuracy {p}" },
     not_started: { ar: "لسه ما بدأتش · {n} سؤال", en: "Not started yet · {n} questions" },
@@ -99,7 +97,6 @@
     video_missing: { ar: "حلقة «{title}» لسه ما نزلتش. أول ما تنزل هتلاقي مكانها هنا.", en: "The episode for \"{title}\" isn't out yet. It will appear here once it's published." },
     video_watch: { ar: "شوف الحلقة {n} — {name}", en: "Watch episode {n} — {name}" },
     video_sub: { ar: "Google Drive · تفتح في تاب جديد", en: "Google Drive · opens in a new tab" },
-    en_note: { ar: "", en: "The standard's explanation and its official text are in Arabic for now. Only the interface is in English." },
     quiz_start: { ar: "ابدأ الأسئلة", en: "Start questions" },
     quiz_cont: { ar: "كمّل الأسئلة", en: "Continue questions" },
     quiz_review: { ar: "راجع الأسئلة", en: "Review questions" },
@@ -181,7 +178,8 @@
 
   function langToggleHtml() {
     return '<div class="lang-toggle" role="group" aria-label="' + L("lang_label") + '">' +
-      '<button type="button" class="lt-btn' + (isEn() ? "" : " on") + '" data-lang="ar" lang="ar" title="عربي">ع</button>' +
+      '<button type="button" class="lt-btn' + (isEn() ? "" : " on") + '" data-lang="ar" lang="ar" title="' +
+        (isEn() ? "Arabic" : "عربي") + '">' + (isEn() ? "AR" : "ع") + "</button>" +
       '<button type="button" class="lt-btn' + (isEn() ? " on" : "") + '" data-lang="en" lang="en" title="English">EN</button>' +
       "</div>";
   }
@@ -216,7 +214,9 @@
   }
 
   /* المحتوى بيتسجل لوحده عن كارت المعيار: إضافة معيار = كارت + registerStandard */
+  /* المحتوى بيتبدل باللغة: نفس الشكل بالحرف، طبقة إنجليزية موازية */
   function contentFor(slug) {
+    if (isEn() && window.CONTENT_EN && window.CONTENT_EN[slug]) return window.CONTENT_EN[slug];
     var c = window.CONTENT[slug];
     return c || { topics: [], exam: null };
   }
@@ -694,7 +694,7 @@
         (isReady ? (s.episodes ? L("pill_ready_n", { n: s.episodes }) : L("pill_ready")) : L("pill_soon")) + "</span>" +
         "</div>" +
         '<div class="std-ar">' + esc(isEn() ? s.en : s.ar) + "</div>" +
-        '<div class="std-en">' + esc(isEn() ? s.ar : s.en) + "</div>" +
+        (isEn() ? "" : '<div class="std-en">' + esc(s.en) + "</div>") +
         (isReady ? '<div class="std-prog" data-live="' + esc(s.slug + "|std") + '">' +
           stdProgInner(s.slug) + "</div>" : "");
       return isReady
@@ -751,13 +751,12 @@
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap">' +
-      (isEn() ? '<p class="en-note">' + L("en_note") + "</p>" : "") +
       '<div class="section-label">' + L("sec_topics") + "</div>" +
       '<div class="topics">' + topics + "</div>" +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +
       '<div class="ec-label">EXAM</div>' +
-      '<div class="ec-title">' + esc(isEn() ? L("exam_full_on", { code: std.code }) : content.exam.title) + "</div>" +
-      '<div class="ec-sub">' + esc(isEn() ? L("exam_info_en", { t: content.exam.theory.length, p: content.exam.practical.length }) : content.exam.info) + "</div>" +
+      '<div class="ec-title">' + esc(content.exam.title) + "</div>" +
+      '<div class="ec-sub">' + esc(content.exam.info) + "</div>" +
       "</a>" : "") +
       siteFooter() +
       "</div>";
@@ -877,7 +876,6 @@
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' +
-      (isEn() ? '<p class="en-note">' + L("en_note") + "</p>" : "") +
       '<div class="t-head">' +
       '<div class="step">' + L("step_topic", { code: esc(std.code), n: tp.n, total: all.length }) + "</div>" +
       "<h1>" + esc(tp.title) + "</h1>" +
@@ -888,8 +886,8 @@
       next +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +
       '<div class="ec-label">EXAM</div>' +
-      '<div class="ec-title">' + esc(isEn() ? L("exam_full_on", { code: std.code }) : ("الامتحان الكامل على " + std.code)) + "</div>" +
-      '<div class="ec-sub">' + esc(isEn() ? L("exam_info_en", { t: content.exam.theory.length, p: content.exam.practical.length }) : content.exam.info) + "</div>" +
+      '<div class="ec-title">' + esc(isEn() ? content.exam.title : ("الامتحان الكامل على " + std.code)) + "</div>" +
+      '<div class="ec-sub">' + esc(content.exam.info) + "</div>" +
       "</a>" : "") +
       siteFooter() +
       "</div>";
@@ -1054,11 +1052,10 @@
       themeToggleHtml() +
       "</div></div>" +
       '<div class="wrap wrap-narrow">' +
-      (isEn() ? '<p class="en-note">' + L("en_note") + "</p>" : "") +
       '<div class="t-head">' +
       '<div class="step">' + L("exam_step", { code: esc(std.code) }) + "</div>" +
-      "<h1>" + esc(isEn() ? L("exam_full_on", { code: std.code }) : ex.title) + "</h1>" +
-      '<div class="hook">' + esc(isEn() ? L("exam_info_en", { t: ex.theory.length, p: ex.practical.length }) : ex.info) + "</div>" +
+      "<h1>" + esc(ex.title) + "</h1>" +
+      '<div class="hook">' + esc(ex.info) + "</div>" +
       "</div>" +
       '<div class="card explain"><div class="card-label">' + L("exam_instr") + '</div><p>' + t(ex.brief) + "</p></div>" +
       '<div class="card quiz-cta">' +
