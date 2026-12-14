@@ -132,20 +132,28 @@
     return '<div class="bar"><span style="width:' + v + '%"></span></div>';
   }
 
+  /* سطر واحد: النسبة على طرف والعدّاد على الطرف التاني، وتحته شريط بعرض الكارت */
+  function progBlock(pct, txt) {
+    return '<div class="prog-line">' +
+      '<span class="prog-pct">' + (pct == null ? "—" : n(pct + "%")) + "</span>" +
+      '<span class="prog-txt">' + txt + "</span></div>" +
+      barHtml(pct);
+  }
+
   function stdProgInner(slug) {
     var s = stdTally(slug);
     var txt = s.ans
-      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " · " + n(s.right) + " صح · " + n(s.pct + "%")
+      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " · " + n(s.right) + " صح"
       : "لسه ما بدأتش · " + n(s.total) + " سؤال";
-    return barHtml(s.pct) + '<span class="prog-txt">' + txt + "</span>";
+    return progBlock(s.pct, txt);
   }
 
   function scopeProgInner(slug, scope, total) {
     var s = tally(slug, scope, total);
     var txt = s.ans
-      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " · " + n(s.right) + " صح · " + n(s.pct + "%")
+      ? "جاوبت " + n(s.ans) + " من " + n(s.total) + " · " + n(s.right) + " صح"
       : "لسه ما جاوبتش · " + n(s.total) + " سؤال";
-    return barHtml(s.pct) + '<span class="prog-txt">' + txt + "</span>";
+    return progBlock(s.pct, txt);
   }
 
   function refreshStrips() {
@@ -171,11 +179,16 @@
       esc(resetLabel) + "</button></div>";
   }
 
+  /* التحية عربي دايمًا. لو الاسم مكتوب بحروف عربية يدخل في الجملة،
+     ولو لاتيني يبقى شيب جنبها مش جوه الجملة. */
   function helloHtml() {
     var g = progRead();
-    if (!g.name) return "";
-    return '<div class="hello">أهلًا، <b>' + esc(g.name) + '</b>' +
-      '<a class="hello-link" href="#/p">تقدمك</a></div>';
+    var arName = /[\u0600-\u06FF]/.test(g.name);
+    return '<div class="hello">' +
+      '<span class="hello-txt">' + (arName ? "أهلًا يا " + esc(g.name) : "أهلًا بيك") + "</span>" +
+      (g.name && !arName ? '<span class="hello-name" dir="ltr">' + esc(g.name) + "</span>" : "") +
+      '<a class="hello-link" href="#/p">تقدمك</a>' +
+      "</div>";
   }
 
   function nameCard(firstRun) {
@@ -419,7 +432,6 @@
         "</div>" +
         '<div class="std-ar">' + esc(s.ar) + "</div>" +
         '<div class="std-en">' + esc(s.en) + "</div>" +
-        '<div class="std-blurb">' + esc(s.blurb) + "</div>" +
         (isReady ? '<div class="std-prog" data-live="' + esc(s.slug + "|std") + '">' +
           stdProgInner(s.slug) + "</div>" : "");
       return isReady
@@ -428,13 +440,16 @@
     }
 
     app.innerHTML =
+      '<div class="topbar"><div class="topbar-in">' +
+      '<span class="brand-mark">' + esc(P.brand) + "</span>" +
+      themeToggleHtml() +
+      "</div></div>" +
       '<div class="wrap">' +
       '<header class="brand">' +
-      '<div class="brand-top"><h1>' + esc(P.brand) + "</h1>" + themeToggleHtml() + "</div>" +
+      "<h1>" + esc(P.brand) + "</h1>" +
       '<p class="owner">' + esc(P.owner) + "</p>" +
-      '<div class="rule"></div>' +
-      "</header>" +
       helloHtml() +
+      "</header>" +
       (progRead().name || progRead().asked ? "" : nameCard(true)) +
       '<div class="section-label">المعايير المتاحة</div>' +
       '<div class="std-list">' + ready.map(card).join("") + "</div>" +
@@ -589,12 +604,12 @@
     }
 
     app.innerHTML =
-      '<div class="topbar"><div class="topbar-in">' +
+      '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
       '<a class="back" href="#/s/' + slug + '">الموضوعات</a>' +
       '<span class="topbar-title">' + esc(std.code) + " · " + esc(tp.title) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
-      '<div class="wrap">' +
+      '<div class="wrap wrap-narrow">' +
       '<div class="t-head">' +
       '<div class="step">' + esc(std.code) + " · الموضوع " + tp.n + " من " + all.length + "</div>" +
       "<h1>" + esc(tp.title) + "</h1>" +
@@ -660,12 +675,12 @@
 
   function runShell(cfg) {
     app.innerHTML =
-      '<div class="topbar"><div class="topbar-in">' +
+      '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
       '<a class="back" href="' + cfg.backHref + '">' + esc(cfg.backLabel) + "</a>" +
       '<span class="topbar-title">' + esc(cfg.barTitle) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
-      '<div class="wrap">' + cfg.body + "</div>";
+      '<div class="wrap wrap-narrow">' + cfg.body + "</div>";
     document.title = cfg.barTitle + " — " + P.brand;
     window.scrollTo(0, 0);
   }
@@ -759,12 +774,12 @@
     var s = tally(slug, "exam", ex.theory.length);
     var base = "#/s/" + slug + "/exam";
     app.innerHTML =
-      '<div class="topbar"><div class="topbar-in">' +
+      '<div class="topbar"><div class="topbar-in topbar-in-narrow">' +
       '<a class="back" href="#/s/' + slug + '">الموضوعات</a>' +
       '<span class="topbar-title">' + esc(ex.title) + "</span>" +
       themeToggleHtml() +
       "</div></div>" +
-      '<div class="wrap">' +
+      '<div class="wrap wrap-narrow">' +
       '<div class="t-head">' +
       '<div class="step">' + esc(std.code) + " · امتحان كامل</div>" +
       "<h1>" + esc(ex.title) + "</h1>" +
