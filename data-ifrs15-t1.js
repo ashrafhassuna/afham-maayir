@@ -5,7 +5,7 @@ window.IFRS15.topics.push(
   "n": 1,
   "title": "النطاق والتعريفات",
   "hook": "مين يبقى عميل، وإمتى الاتفاق يبقى عقد، وإيه اللي بره المعيار",
-  "episode": null,
+  "episode": { "n": 1, "name": "نموذج الخمس خطوات", "video": "1m6tJz3Cr6s_qcx7_MTPY0GB43RaFoDPb" },
   "paras": [
     "IFRS 15.5",
     "IFRS 15.6",
