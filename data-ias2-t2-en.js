@@ -8,16 +8,52 @@ window.IAS2_EN.topics[3] = {
   episode: { n: 4, name: "Other costs and exclusions", video: "1MtOeGYK9Nj1R-NBw7kayDSKCiy6D6EA6" },
   paras: ["IAS 2.15", "IAS 2.16", "IAS 2.18"],
   explain: [
-    "Any other cost goes into the cost of inventory on one condition: it was incurred in bringing the inventory to its present location and condition. The Standard's example: the cost of designing a product for a specific customer, or certain non-production costs.",
-    "And four things go to expense in the period they arise: abnormal waste of materials, labour or production; storage costs, unless they are a necessary stage in production before a further production stage; administrative expenses that do not contribute to bringing inventory to its present location and condition; and selling costs.",
-    "Deferred purchase: if the arrangement contains a financing element, the difference between the cash price and the amount paid later is recorded as interest over the financing period, not as part of the cost of inventory.",
-    "One rule compresses those paragraphs: ask yourself, was this cost incurred to get the goods ready for sale, or did it happen after that, or for another reason? The first goes into cost, the second is an expense."
+    "There are costs that turn up every month and nobody knows where to put them: a design for one customer, storage, waste, interest on a late payment. Getting it wrong hurts in both directions: charge them to inventory when they do not belong and profit looks better than it is this year and blows up next year. Push them to expense when they belong in inventory and inventory looks cheaper and profit falls.",
+    "The Standard gives one test: any other cost goes into the cost of inventory on condition that it was incurred in bringing the inventory to its present location and condition. It does not have to be materials or labour; it can be the cost of designing a product for a specific customer, or certain non-production costs. What matters is that it served that bringing.",
+    "Four things go to expense whatever happens: abnormal waste (of materials, labour or production), storage unless it is a necessary stage in production before a further production stage, administrative expenses that do not contribute to bringing inventory to its present location and condition, and selling costs. All four are an expense in the period they arise, not a cost of the unit.",
+    "Storage between two manufacturing stages (fermentation, drying, chilling, maturing) is part of production, so it goes into cost. Storage of a finished product waiting to be sold is not production, so it is an expense. Ask yourself: while the goods are in that store, are they still being made, or waiting for a customer?",
+    "If you buy goods for 400,000 payable in two years where the cash price is 340,000, the 60,000 difference is not the cost of goods, it is the price of time. It is recorded as interest over the financing period, and inventory is recorded at 340,000 only.",
+    "Because charging that 60,000 to inventory turns a financing expense into an asset, makes the company look cheaper to finance than it is, and pushes the loss out to later. And where the difference is not material, or the period is short, you do not have to separate it, which is a practical expedient in the Standard.",
+    "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it charged storage of 12,000 after the product was finished, and abnormal waste of 7,000. Let us separate them one by one.",
+    "Inventory = 340,000, and the supplier is owed 340,000. The 60,000 is not in inventory, because you have not yet paid for the time.",
+    "The 60,000 is spread as interest over the two years: 30,000 a year (straight line; for more precision, the effective interest rate on the remaining balance). It is a finance expense each year, not inventory.",
+    "12,000 + 7,000 = 19,000 comes out of inventory and is an expense in the same period it arose, not when the goods are sold.",
+    "Any other cost: if it served bringing the goods to their present location and condition it goes into cost, otherwise it is an expense. Storage between stages is cost, storage after completion is an expense. Abnormal waste, administrative costs and selling costs are always an expense. And interest on a deferred purchase is a finance expense, not the cost of goods."
   ],
-  explainHeads: ["The condition for any other cost", "Four things that go to expense", "Deferred purchase and the financing element", "The rule that compresses the paragraphs"],
-  entries: [
-    { title: "Entry to take storage and waste out of inventory", rows: [{ side: "Dr", acct: "Storage expense", amt: "8,000" }, { side: "Dr", acct: "Abnormal waste", amt: "5,000" }, { side: "Cr", acct: "Inventory", amt: "13,000" }], note: "The entry is made in the period the cost was incurred, not when the goods are sold." },
-    { title: "Deferred purchase with a financing element", rows: [{ side: "Dr", acct: "Inventory (at the cash price)", amt: "100,000" }, { side: "Cr", acct: "Payables", amt: "100,000" }, { side: "Dr", acct: "Interest expense (over the financing period)", amt: "—" }, { side: "Cr", acct: "Payables", amt: "—" }], note: "Inventory is recorded at the cash price, and the difference is spread as interest over the financing period. If the difference is not material, you do not have to separate it." }
+  explainHeads: [
+    "The question that comes up every month: inventory or expense?",
+    "One test settles it: did the cost bring the goods to their present location and condition?",
+    "Four things that go to expense whatever happens",
+    "Storage: when is it a cost?",
+    "Deferred purchase: the difference is not the price of the goods",
+    "Why can it not be charged to inventory?",
+    "The example, step by step",
+    "Step 1: inventory at the cash price",
+    "Step 2: interest over the financing period",
+    "Step 3: storage and waste out of inventory",
+    "What to take away"
   ],
+  calc: {
+    title: "The example on one screen",
+    rows: [["1) Amount due in two years", "400,000"], ["2) Cash price", "340,000"], ["3) Difference = finance cost", "60,000"], ["4) Interest per year = 60,000 / 2", "30,000"], ["5) Inventory is recorded at", "340,000"], ["6) Storage after the product was finished", "12,000 expense"], ["7) Abnormal waste", "7,000 expense"], ["8) Total taken out of inventory", "19,000"]],
+    total: ["Into inventory / to expense", "340,000 / 79,000"]
+  },
+  entries: [{
+    title: "Purchase entry at the cash price",
+    rows: [
+      { side: "Dr", acct: "Inventory", amt: "340,000" },
+      { side: "Cr", acct: "Payables", amt: "340,000" }
+    ],
+    note: "Inventory is recorded at the cash price of 340,000, not at the amount you will pay in two years. The other 60,000 is not in this entry because it is not yet due."
+  }, {
+    title: "Entry taking storage and waste out of inventory",
+    rows: [
+      { side: "Dr", acct: "Storage expense", amt: "12,000" },
+      { side: "Dr", acct: "Abnormal waste", amt: "7,000" },
+      { side: "Cr", acct: "Inventory", amt: "19,000" }
+    ],
+    note: "Storage and waste come out of inventory and become an expense in the same period. The entry is made in the period the cost was incurred, not when the goods are sold. Leave them inside inventory and profit looks higher this year and lower when you sell."
+  }],
   reality: {
     problems: [
       { t: "Every expense gets charged to inventory", b: "Any administrative expense gets charged to inventory on the argument that it served the inventory. The result is inflated inventory and profit that looks better, then a blow-up in the year of sale." },
@@ -59,20 +95,43 @@ window.IAS2_EN.topics[4] = {
   episode: { n: 5, name: "Measurement techniques", video: "1OrSV0kl67Dc3HI7IKeHvkMSkS3LMdYR2" },
   paras: ["IAS 2.21", "IAS 2.22"],
   explain: [
-    "Techniques such as standard cost and the retail method are allowed as a convenience on one condition: the result approximates cost. They are not allowed as a policy choice you happen to like; they are allowed because they reach the same figure with less effort.",
-    "Standard cost takes account of the normal levels of materials and supplies, labour, efficiency and capacity utilisation. It has to be reviewed regularly, and revised where necessary in the light of current conditions.",
-    "The retail method is used in retail to measure a large volume of items that change quickly and carry a similar margin. Cost is determined by reducing the selling value by the appropriate percentage of gross margin. That percentage takes account of goods that have been marked down, and is calculated as an average for each sales department.",
-    "And the practical condition: a stale standard cost nobody reviews is an estimate, not a cost. If the variance has grown large, the problem is in the standard itself, not in the adjustment."
+    "There are two techniques used in practice to cost inventory with less effort: standard cost and the retail method. Both are allowed by the Standard on one condition: the result approximates actual cost. They are allowed because they reach the same figure faster, not because you like them. That condition is what makes them a tool rather than a trick.",
+    "If you produce the same product every month, you already know roughly how many kilos of material, how many labour hours and how much power each unit takes. You work out a standard cost from those numbers and use it instead of costing every production order from scratch. The Standard says: take account of the normal levels of materials, labour, efficiency and capacity utilisation, and review it regularly.",
+    "A standard cost set two years ago, with prices and efficiency since moved, so the variance is now 15% or 20% of cost. Then the figure is not an approximation, it is a wrong number. The Standard says review it regularly, and that is exactly what gets forgotten because nobody asks.",
+    "In retail you have thousands of items whose price changes every week, and costing each item is not practical. The method: take the goods at selling value, deduct the appropriate gross margin percentage, and what is left is cost. Example: goods with a selling value of 200,000 at a 35% margin give a cost of 130,000.",
+    "The percentage is calculated for each sales department because department margins differ, and it takes account of goods that have been marked down. Use one percentage for the whole store, or forget the marked-down goods, and the figure comes out wrong in every department.",
+    "A department holds goods with a selling value of 480,000 at a 30% margin, and it also holds marked-down goods with a selling value of 60,000 whose margin is now 10%. Let us work it out slowly.",
+    "480,000 - 60,000 = 420,000 at the original price, and 60,000 marked down. You have to separate them because the margin on each part is different.",
+    "420,000 x (1 - 30%) = 294,000 for the ordinary part. And 60,000 x (1 - 10%) = 54,000 for the marked-down part.",
+    "Total = 294,000 + 54,000 = 348,000. Had you simply applied 30% to everything, you would have got 336,000, which is 12,000 below the truth. That is exactly what the Standard guards against when it says the percentage takes account of marked-down goods.",
+    "Standard cost and the retail method are allowed provided the result approximates cost. Standard cost is compared regularly and revised in the light of conditions. The retail method uses a percentage per department and accounts for markdowns. And when the result drifts away from cost, the fault is in the method itself, not in the adjustment."
   ],
-  explainHeads: ["Standard cost and the retail method", "Standard cost", "The retail method", "The practical condition"],
+  explainHeads: [
+    "A convenience, not a policy choice",
+    "Standard cost: you already know the unit cost",
+    "The problem: a stale standard nobody reviewed",
+    "The retail method: from the shelf price back to cost",
+    "A percentage per department, and never forget markdowns",
+    "The example: a department with marked-down goods",
+    "Step 1: separate the ordinary from the marked down",
+    "Step 2: cost each part",
+    "Step 3: add them up and compare with the naive answer",
+    "What to take away"
+  ],
   calc: {
-    title: "The retail method",
-    rows: [["Goods at selling price", "200,000"], ["Less gross margin 35%", "− 70,000"]],
-    total: ["Estimated cost of inventory", "130,000"]
+    title: "The example on one screen",
+    rows: [["1) Goods at selling price (ordinary part)", "420,000"], ["2) Less 30% margin", "− 126,000"], ["3) Cost of the ordinary part", "294,000"], ["4) Marked-down goods at selling price", "60,000"], ["5) Less 10% margin", "− 6,000"], ["6) Cost of the marked-down part", "54,000"], ["7) Total cost", "348,000"], ["8) One 30% rate on everything (12,000 too low)", "336,000"]],
+    total: ["Cost of inventory under the retail method", "348,000"]
   },
-  entries: [
-    { title: "Entry for a receipt at standard cost", rows: [{ side: "Dr", acct: "Inventory (at standard)", amt: "120,000" }, { side: "Dr", acct: "Standard cost variance", amt: "4,000" }, { side: "Cr", acct: "Goods received not invoiced", amt: "124,000" }], note: "The 4,000 difference is closed to profit or loss at the end of the period. If the difference grows every month, the problem is in the standard itself." }
-  ],
+  entries: [{
+    title: "Receipt entry at standard cost",
+    rows: [
+      { side: "Dr", acct: "Inventory (at standard)", amt: "120,000" },
+      { side: "Dr", acct: "Standard cost variance", amt: "4,000" },
+      { side: "Cr", acct: "Goods received not invoiced", amt: "124,000" }
+    ],
+    note: "First line: inventory at standard cost of 120,000. Second line: the 4,000 gap between standard and actual, which is closed to profit or loss at the end of the period and not carried in inventory. Third line: what was actually received, 124,000. If the gap grows every month, the standard itself is wrong and has to be reviewed."
+  }],
   reality: {
     problems: [
       { t: "A stale standard nobody reviewed", b: "A standard cost set years ago, with prices and efficiency long since moved, so the variance is now 15% or 20% of cost. The Standard says review regularly, and that gets ignored because nobody asks." },
@@ -110,20 +169,44 @@ window.IAS2_EN.topics[5] = {
   episode: { n: 6, name: "Cost formulas", video: "1UY-qK7rmq7SD58gT25bu-e2AY9zhMtph" },
   paras: ["IAS 2.23", "IAS 2.25", "IAS 2.27"],
   explain: [
-    "Items that are not ordinarily interchangeable, and goods or services produced and segregated for a specific project, must have their cost determined by identifying the individual items. That is not a choice, it is mandatory.",
-    "Everything else: FIFO or weighted average. LIFO is prohibited. A company must use the same cost formula for all inventory of a similar nature and use. For inventory of a different nature or use, a different formula can be justified.",
-    "FIFO means the items bought or produced first are the ones sold first, so what is left at the end carries the most recent prices. Weighted average means the cost of an item is determined from the weighted average of the cost of similar items at the beginning of the period and the cost of those acquired during it.",
-    "The average can be calculated on a periodic basis (end of period) or on each new receipt, depending on the company's circumstances. The difference is not cosmetic: a moving average moves with every purchase, while a periodic one is calculated once."
+    "You bought 300 units at 120, then 400 units at 140, then sold 500. The question: what did those 500 units cost? There is no single right answer in nature. There are two permitted methods and one prohibited one. And the choice is not a matter of taste, it is an accounting policy you write down and apply consistently.",
+    "If an item is not interchangeable (a machine to a bespoke specification, a specific property unit, goods made for one project), you must identify its cost individually: specific identification. That is mandatory, not a choice, and it needs real records (serial or lot numbers), otherwise you cannot apply it.",
+    "Everything else: FIFO or weighted average. FIFO means what arrived first is sold first, so what is left in inventory carries the most recent prices. Weighted average means the unit cost is the average of everything you hold (opening plus what came in during the period). LIFO is prohibited by the Standard, even though it lowers tax when prices rise.",
+    "The same cost formula applies to all inventory of a similar nature and use. Raw materials for two different production lines can justify two formulas, while a single line of trading goods needs one. And the justification belongs in the accounting policy, not in a verbal explanation to the auditor.",
+    "There are two kinds of average: periodic, calculated once at the end of the period, and moving, calculated with every receipt. Periodic is simpler, moving is more accurate when prices move fast and volumes are large. Whatever you choose has to stay fixed, and changing it is treated as a change of policy, not a correction of a mistake.",
+    "The same movement: 300 units at 120, a purchase of 400 units at 140, and a sale of 500 units. Let us cost it both ways and see where the difference comes from.",
+    "300 x 120 = 36,000, and 400 x 140 = 56,000. Total 92,000 over 700 units. That figure does not change with the method; what changes is how it is split between what was sold and what is left.",
+    "Sold 500: the first 300 from the opening balance (36,000) plus 200 from the new purchase (200 x 140 = 28,000) = 64,000 cost of sales. Remaining 200 units x 140 = 28,000.",
+    "Average = 92,000 / 700 = 131.43 per unit. Cost of sales 500 x 131.43 = 65,714, and the balance 200 x 131.43 = 26,286.",
+    "The difference is 1,714. FIFO gives a lower cost of sales (so a higher profit) and a balance at the most recent prices, while the average spreads the difference. The total under both is 92,000, and the whole difference sits in the split.",
+    "Items that are not interchangeable: specific identification. Everything else: FIFO or average, with LIFO prohibited. The same formula for inventory of a similar nature and use. Your choice changes gross profit and the balance, not the total. That is why changing it is treated as a change of policy."
   ],
-  explainHeads: ["Items that are not interchangeable", "FIFO or average, and LIFO is out", "What FIFO and average mean", "Periodic or on every receipt"],
+  explainHeads: [
+    "The problem: the same item bought at different prices",
+    "Items with no substitute: identify them individually",
+    "Everything else: FIFO or average, and LIFO is out",
+    "The rule of consistent use",
+    "Average: periodic or moving?",
+    "The example: the same movement under both methods",
+    "Step 1: total available",
+    "Step 2: FIFO",
+    "Step 3: weighted average",
+    "Step 4: the difference and what it does",
+    "What to take away"
+  ],
   calc: {
-    title: "The same movement under both methods: 300 units at 120 plus a purchase of 400 at 140, and a sale of 500",
-    rows: [["Total available = 300×120 + 400×140", "92,000 over 700 units"], ["FIFO: cost of sales = 300×120 + 200×140", "64,000"], ["FIFO: closing inventory = 200×140", "28,000"], ["Average = 92,000 ÷ 700", "131.43 per unit"], ["Average: cost of sales = 500 × 131.43", "65,714"], ["Average: closing inventory = 200 × 131.43", "26,286"]],
-    total: ["Difference in cost of sales between the two methods", "1,714"]
+    title: "The example on one screen",
+    rows: [["1) Opening inventory", "300 x 120 = 36,000"], ["2) Purchases", "400 x 140 = 56,000"], ["3) Total available", "92,000 over 700 units"], ["4) FIFO: cost of sales", "64,000"], ["5) FIFO: closing inventory", "28,000"], ["6) Average per unit = 92,000 / 700", "131.43"], ["7) Average: cost of sales", "65,714"], ["8) Average: closing inventory", "26,286"], ["9) Difference in cost of sales", "1,714"]],
+    total: ["The total under both methods", "92,000"]
   },
-  entries: [
-    { title: "Cost of sales entry (FIFO)", rows: [{ side: "Dr", acct: "Cost of sales", amt: "64,000" }, { side: "Cr", acct: "Inventory", amt: "64,000" }], note: "Under the average the entry would be 65,714. The total under both is 92,000; what changes is the split between the expense and the balance." }
-  ],
+  entries: [{
+    title: "Cost of sales entry (FIFO)",
+    rows: [
+      { side: "Dr", acct: "Cost of sales", amt: "64,000" },
+      { side: "Cr", acct: "Inventory", amt: "64,000" }
+    ],
+    note: "Under the average the entry would be 65,714. Note that the total under both is 92,000, and what changes is the split between the expense and the balance. The 1,714 is not money lost, it is where the figure sits in the statement: a higher profit this year with a higher balance, or the other way round."
+  }],
   reality: {
     problems: [
       { t: "LIFO in the books", b: "Companies use LIFO because it lowers tax when prices rise. The Standard prohibits it, and the statements end up non-compliant. The fix is not an adjustment, it is a change of policy with retrospective treatment." },
