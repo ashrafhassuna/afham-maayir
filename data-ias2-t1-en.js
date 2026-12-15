@@ -114,20 +114,51 @@ window.IAS2_EN.topics[2] = {
   episode: { n: 3, name: "Cost of conversion", video: "15-sMqF2-QStZv5IMG5GuS0MvzRqjzwGL" },
   paras: ["IAS 2.12", "IAS 2.13"],
   explain: [
-    "Cost of conversion = the direct costs tied to units of production, such as direct labour, plus a systematic allocation of the fixed and variable production overheads incurred in turning materials into finished goods.",
-    "Fixed production overheads are the indirect costs that stay broadly fixed whatever the volume of production: depreciation and maintenance of factory buildings, equipment and right-of-use assets used in production, and the cost of factory management. Variable overheads are the ones that move directly, or almost directly, with volume: indirect materials and indirect labour.",
-    "Fixed overheads are allocated on the basis of the normal capacity of the production facilities, not actual production. Normal capacity is the production expected to be achieved on average over a number of periods or seasons under normal circumstances, allowing for capacity lost to planned maintenance.",
-    "And if production falls, the cost per unit does not go up. The unallocated difference is an expense of the period. If production is abnormally high, the fixed cost per unit falls, so that inventory is not measured above cost. Variable overheads are allocated on the basis of actual use."
+    "You buy materials, machines and people work on them, and a product comes out. Every pound you spend in that story falls into one of two kinds: a cost you can pin on a particular unit, and a cost you cannot. The whole topic is the difference between the two, and then how to share the second kind out over the units.",
+    "If you can say 'this unit consumed that', the cost is direct. A table takes 5 kilos of wood at 100, and a worker spends two hours on it at 30 an hour, so 60, giving 160 of direct cost. Direct cost moves exactly with output: 10 tables is 1,600 and 20 tables is 3,200. No rate, no allocation, no judgement.",
+    "Factory rent, machine depreciation, the production supervisor's salary, maintenance, factory lighting and power. You pay them every month as one lump, and you cannot say how much of the rent belongs to table number 312. And if the factory sits idle for a week, you still pay them. The Standard calls them production overheads, and they are where the trouble starts.",
+    "The table sitting in the warehouse has to carry its share of the factory rent, otherwise inventory ends up cheaper than it really cost. But you cannot charge a whole month's costs onto this month's units by feel, and you cannot push it all to expense and say it is not your problem. You need a rule that gives an amount per unit, and that rule is the absorption rate.",
+    "A bus with 50 seats. Maximum capacity is 50: every seat filled, no breaks, no maintenance, a number on paper. Normal capacity is what you actually fill on average over periods, after allowing for planned maintenance, holidays and normal stoppages, say 40. Actual production is what you really carried this month, say 32. Idle capacity, or unused capacity, is the gap between normal and actual, 8 seats you paid for and did not use. When the Standard says normal capacity, it means the 40, the number the fixed cost is spread over.",
+    "Fixed absorption rate = fixed production overheads / normal capacity. Not / actual production, and that is the most important line in the whole topic. In the example: 200,000 of fixed cost for the year / 2,500 units of normal capacity = 80 on every unit.",
+    "Fixed production overheads for the year are 200,000: factory rent, machine depreciation, the supervisor's salary, maintenance. They are paid whether you produce or not, which is why they are called fixed.",
+    "Normal capacity is 2,500 units a year, after deducting planned maintenance and normal stoppages. This is the number you divide by, not actual production.",
+    "Fixed absorption rate = 200,000 / 2,500 = 80 per unit. Forget actual production for a moment; so far we are only working out the rate.",
+    "You actually produced 2,000 units, so the part of the fixed cost absorbed into inventory = 2,000 x 80 = 160,000.",
+    "Variable overheads are 32 per unit, and they are charged on actual production because they only arise when you produce: 2,000 x 32 = 64,000. Total going into inventory = 160,000 + 64,000 = 224,000, which is 112 per unit.",
+    "Of the 200,000 only 160,000 was absorbed, so 40,000 is left. That 40,000 belongs to the 500 units (2,500 - 2,000) you did not produce. It does not go into inventory; it goes to expense of the period, and that is what makes the loss visible instead of hiding inside the stock.",
+    "If you divided 200,000 by actual production of 2,000, the rate would come out at 100. Then the less you produce the more expensive each unit becomes, inventory is measured above its cost, and the loss disappears into the stock. The Standard wants the opposite: the rate stays stable, and the part you did not use shows up as a loss in the same year.",
+    "Direct cost follows the unit. Indirect cost is a fixed monthly lump that gets spread with a rate. The rate is calculated on normal capacity. What you produced carries its share, and what you did not produce goes to expense. Variable overheads are charged on actual production because they only appear with output. That is the same rule as in paragraph 13."
   ],
-  explainHeads: ["What makes up the cost of conversion", "Fixed and variable overheads", "Allocation on normal capacity", "When production falls or rises"],
+  explainHeads: [
+    "Start here: what actually happens in a factory",
+    "Kind one: a direct cost that sticks to the unit",
+    "Kind two: an indirect cost that is there whether you produce or not",
+    "The problem: inventory has to carry its share, so how?",
+    "Four words about capacity, using a bus",
+    "The fixed absorption rate: one division",
+    "Step 1: the fixed cost you have",
+    "Step 2: normal capacity",
+    "Step 3: the rate",
+    "Step 4: what was actually absorbed",
+    "Step 5: the variable part",
+    "Step 6: what is left over (idle capacity)",
+    "Why divide by normal capacity and not actual?",
+    "What to take away"
+  ],
   calc: {
-    title: "The example: normal capacity 2,500 units, actual production 2,000",
-    rows: [["Fixed rate = 200,000 ÷ 2,500", "80"], ["Fixed absorbed = 2,000 × 80", "160,000"], ["Variable absorbed = 2,000 × 32", "64,000"], ["Total absorbed into inventory", "224,000"], ["Unabsorbed fixed = 200,000 − 160,000", "40,000"]],
-    total: ["Of which period expense (idle capacity)", "40,000"]
+    title: "The example on one screen",
+    rows: [["1) Fixed production overheads for the year", "200,000"], ["2) Normal capacity", "2,500 units"], ["3) Fixed rate = 200,000 / 2,500", "80 per unit"], ["4) Actual production", "2,000 units"], ["5) Fixed absorbed = 2,000 x 80", "160,000"], ["6) Variable absorbed = 2,000 x 32", "64,000"], ["7) Total into inventory", "224,000"], ["8) Cost per unit = 224,000 / 2,000", "112"], ["9) Fixed not absorbed (idle capacity) = 200,000 - 160,000", "40,000"]],
+    total: ["Into inventory / to expense", "224,000 / 40,000"]
   },
-  entries: [
-    { title: "Entry to absorb production overheads", rows: [{ side: "Dr", acct: "Inventory", amt: "224,000" }, { side: "Dr", acct: "Unallocated overhead (idle capacity)", amt: "40,000" }, { side: "Cr", acct: "Manufacturing overheads incurred", amt: "264,000" }], note: "Total production overheads were 264,000: 224,000 went into inventory, and 40,000 went to expense because production was below normal capacity." }
-  ],
+  entries: [{
+    title: "Absorbing the production overheads (same example)",
+    rows: [
+      { side: "Dr", acct: "Inventory", amt: "224,000" },
+      { side: "Dr", acct: "Unallocated overhead (idle capacity)", amt: "40,000" },
+      { side: "Cr", acct: "Manufacturing overheads incurred", amt: "264,000" }
+    ],
+    note: "First line: inventory's share of the fixed and variable cost (160,000 + 64,000). Second line: the 40,000 of idle capacity, a period expense. Third line: what was actually spent = 200,000 fixed + 64,000 variable = 264,000. Debits equal credits, and inventory did not take all of the 200,000."
+  }],
   reality: {
     problems: [
       { t: "Absorbing on actual production", b: "The most common mistake: absorbing all the fixed costs into the units you actually produced. When production falls, the unit cost takes off, inventory is inflated, and the loss disappears from profit or loss and hides in the balance sheet." },
