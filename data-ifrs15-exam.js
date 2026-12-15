@@ -397,7 +397,14 @@ window.IFRS15.exam = {
             }
           ]
         }
-      ]
+      ,
+        {
+          "title": "تكلفة المبيعات",
+          "rows": [
+            { "side": "Dr", "acct": "Cost of sales — تكلفة المبيعات", "amt": "400,000" },
+            { "side": "Cr", "acct": "Contract cost — تكلفة العقد", "amt": "400,000" }
+          ]
+        }]
     },
     {
       "n": 24,

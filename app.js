@@ -101,6 +101,7 @@
     quiz_cont: { ar: "كمّل الأسئلة", en: "Continue questions" },
     quiz_review: { ar: "راجع الأسئلة", en: "Review questions" },
     quiz_sub: { ar: "{n} أسئلة على الموضوع، وسؤال عملي في الآخر", en: "{n} questions on this topic, plus one practical question" },
+    quiz_sub_theory: { ar: "{n} أسئلة على الموضوع", en: "{n} questions on this topic" },
     q_counter: { ar: "سؤال {i} من {total}", en: "Question {i} of {total}" },
     q_counter_pr: { ar: "سؤال عملي {i} من {total}", en: "Practical question {i} of {total}" },
     quiz_bar: { ar: "أسئلة {title}", en: "Questions" },
@@ -800,8 +801,10 @@
     var s = tally(slug, "t" + tp.n, qs.length);
     var href = "#/s/" + slug + "/t/" + tp.n + "/q";
     var label = s.ans === 0 ? L("quiz_start") : (s.ans < s.total ? L("quiz_cont") : L("quiz_review"));
+    var hasPractical = !!(tp.quiz.practical && tp.quiz.practical.q);
+    var sub = hasPractical ? L("quiz_sub", { n: n(s.total) }) : L("quiz_sub_theory", { n: n(s.total) });
     return '<div class="card quiz-cta">' +
-      progressBlock(s, L("quiz_sub", { n: n(s.total) })) +
+      progressBlock(s, sub) +
       '<a class="btn block" href="' + href + '">' + esc(label) + "</a>" +
       "</div>";
   }
@@ -831,11 +834,16 @@
     secs.push({ id: "explain", chip: L("sec_explain_chip"), title: L("sec_explain"),
       body: '<div class="ex-wrap">' + explainCards(tp) +
         (tp.calc ? '<div class="card">' + calcHtml(tp.calc) + "</div>" : "") + "</div>" });
-    secs.push({ id: "entry", chip: L("sec_entry"), title: L("sec_entry"),
-      body: (tp.entries && tp.entries.length)
-        ? '<div class="card">' + entriesHtml(tp.entries) + "</div>"
-        : '<div class="card"><p class="prof-lead">' + L("entry_empty") + "</p>" +
+    var hasEntries = !!(tp.entries && tp.entries.length);
+    var hasPract = !!(tp.quiz.practical && tp.quiz.practical.q);
+    if (hasEntries) {
+      secs.push({ id: "entry", chip: L("sec_entry"), title: L("sec_entry"),
+        body: '<div class="card">' + entriesHtml(tp.entries) + "</div>" });
+    } else if (hasPract) {
+      secs.push({ id: "entry", chip: L("sec_entry"), title: L("sec_entry"),
+        body: '<div class="card"><p class="prof-lead">' + L("entry_empty") + "</p>" +
           '<a class="btn ghost" href="#/s/' + slug + "/t/" + tp.n + "/q/" + tp.quiz.theory.length + '">' + L("practical_q") + "</a></div>" });
+    }
     secs.push({ id: "video", chip: L("sec_video"), title: L("sec_video"), body: videoHtml(tp) });
     secs.push({ id: "reality", chip: L("sec_reality_chip"), title: L("sec_reality"),
       body: realityCardHtml(tp.reality) });

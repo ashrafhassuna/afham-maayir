@@ -46,7 +46,7 @@ window.IAS2_EN.exam = {
     {
       n: 23, title: "Cost formulas: FIFO and weighted average", ref: "IAS 2.25 / 2.27",
       q: "The same product: opening inventory of 300 units at 120 each, a purchase of 400 units at 140 each, and a sale of 500 units. Required: work out the cost of sales and the closing inventory under FIFO and under the weighted average method, and compare them.",
-      steps: ["Total available = 300 × 120 = 36,000 plus 400 × 140 = 56,000 = 92,000 over 700 units", "FIFO: cost of sales = 300 × 120 + 200 × 140 = 36,000 + 28,000 = 64,000", "FIFO: closing inventory = 200 × 140 = 28,000", "Average = 92,000 ÷ 700 = 131.43 per unit", "Average: cost of sales = 500 × 131.43 = 65,714 (rounded)", "Average: closing inventory = 200 × 131.43 = 26,286 (rounded)", "The difference in cost of sales between the two methods is 1,714, and the total under both is 92,000"],
+      steps: ["Total available = 300 × 120 + 400 × 140 = 36,000 + 56,000 = 92,000 over 700 units", "FIFO: cost of sales = 300 × 120 + 200 × 140 = 36,000 + 28,000 = 64,000", "FIFO: closing inventory = 200 × 140 = 28,000", "Average = 92,000 ÷ 700 = 131.43 per unit", "Average: cost of sales = 500 × 131.43 = 65,714 (rounded)", "Average: closing inventory = 200 × 131.43 = 26,286 (rounded)", "The difference in cost of sales between the two methods is 1,714, and the total under both is 92,000"],
       entries: [
         { title: "Cost of sales entry (FIFO)", rows: [{ side: "Dr", acct: "Cost of sales", amt: "64,000" }, { side: "Cr", acct: "Inventory", amt: "64,000" }] }
       ]

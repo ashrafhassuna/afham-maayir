@@ -331,7 +331,8 @@ window.IFRS15.topics.push(
           "amt": "800,000"
         }
       ]
-    }
+    },
+    { title: "تكلفة المبيعات المرتبطة بالإيراد المعترف به", rows: [{ side: "Dr", acct: "Cost of sales — تكلفة المبيعات", amt: "400,000" }, { side: "Cr", acct: "Contract cost — تكلفة العقد", amt: "400,000" }] }
   ],
   "reality": {
     "problems": [

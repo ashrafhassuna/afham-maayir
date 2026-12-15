@@ -67,7 +67,8 @@ window.IFRS15_EN.topics[5] = {
   },
   entries: [
     { title: "Recognising revenue over time", rows: [{ side: "Dr", acct: "Contract asset", amt: "1,000,000" }, { side: "Cr", acct: "Contract revenue", amt: "1,000,000" }] },
-    { title: "When the invoice is issued", rows: [{ side: "Dr", acct: "Receivables", amt: "800,000" }, { side: "Cr", acct: "Contract asset", amt: "800,000" }] }
+    { title: "When the invoice is issued", rows: [{ side: "Dr", acct: "Receivables", amt: "800,000" }, { side: "Cr", acct: "Contract asset", amt: "800,000" }] },
+    { title: "Cost of sales attached to the revenue recognised", rows: [{ side: "Dr", acct: "Cost of sales", amt: "400,000" }, { side: "Cr", acct: "Contract cost", amt: "400,000" }] }
   ],
   reality: {
     problems: [

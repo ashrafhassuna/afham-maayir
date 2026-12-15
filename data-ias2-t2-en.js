@@ -15,9 +15,10 @@ window.IAS2_EN.topics[3] = {
     "If you buy goods for 400,000 payable in two years where the cash price is 340,000, the 60,000 difference is not the cost of goods, it is the price of time. It is recorded as interest over the financing period, and inventory is recorded at 340,000 only.",
     "Because charging that 60,000 to inventory turns a financing expense into an asset, makes the company look cheaper to finance than it is, and pushes the loss out to later. And where the difference is not material, or the period is short, you do not have to separate it, which is a practical expedient in the Standard.",
     "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it incurred storage of 12,000 after the product was finished, and abnormal waste of 7,000. Let us separate them one by one.",
-    "Inventory = 340,000, and the supplier is owed 340,000. The 60,000 is not in inventory, because you have not yet paid for the time.",
-    "The 60,000 is spread as interest over the two years: 30,000 a year (straight line; for more precision, the effective interest rate on the remaining balance). It is a finance expense each year, not inventory.",
+    "Inventory = 340,000, and the supplier is owed 340,000 on the purchase date. The 60,000 is not in inventory, because you have not yet paid for the time: 30,000 of interest accrues each year, and the payable reaches 400,000 at the end of the two years.",
+    "The 60,000 is spread as interest over the two years: 30,000 a year (straight line; for more precision, the effective interest rate on the remaining balance). It is a finance expense each year through an accrual entry, not inventory, and the payable rises by 30,000 a year until it reaches 400,000.",
     "12,000 + 7,000 = 19,000, and with the 60,000 finance cost the total expense is 79,000. The table closes on 340,000 inventory and 79,000 expense, and the 79,000 is not one item: 60,000 finance cost over the two years, and 12,000 storage plus 7,000 waste that the Standard keeps out of inventory. The entry is where the split happens, which is why inventory stays at 340,000.",
+    "IAS 23: where the inventory itself is a qualifying asset (it takes a long time to get ready for sale or use), borrowing costs are capitalised into its cost. That is a separate rule from the deferred purchase in IAS 2.18, which stays interest over the financing period.",
     "Any other cost: if it served bringing the goods to their present location and condition it goes into cost, otherwise it is an expense. Storage between stages is cost, storage after completion is an expense. Abnormal waste, administrative costs and selling costs are always an expense. And interest on a deferred purchase is a finance expense, not the cost of goods."
   ],
   explainHeads: [
@@ -31,21 +32,28 @@ window.IAS2_EN.topics[3] = {
     "Step 1: inventory at the cash price",
     "Step 2: interest over the financing period",
     "Step 3: the 79,000 is not one thing",
+    "IAS 23: when inventory is a qualifying asset",
     "What to take away"
   ],
   calc: {
     title: "The example on one screen",
-    rows: [["1) Amount due in two years", "400,000"], ["2) Cash price", "340,000"], ["3) Difference = finance cost", "60,000"], ["4) Interest per year = 60,000 / 2", "30,000"], ["5) Inventory is recorded at", "340,000"], ["6) Storage expensed as incurred", "12,000"], ["7) Waste expensed as incurred", "7,000"], ["8) Storage and waste = 12,000 + 7,000", "19,000"], ["9) Charged by the supplier = 340,000 + 60,000", "400,000"], ["10) Total expense = 60,000 + 19,000", "79,000"]],
-    total: ["Into inventory / to expense", "340,000 / 79,000"]
+    rows: [["1) Amount due in two years", "400,000"], ["2) Cash price", "340,000"], ["3) Difference = finance cost", "60,000"], ["4) Finance cost of one year = 60,000 / 2", "30,000"], ["5) Inventory is recorded at", "340,000"], ["6) Storage expensed as incurred", "12,000"], ["7) Waste expensed as incurred", "7,000"], ["8) Storage and waste = 12,000 + 7,000", "19,000"], ["9) Payable at the end of two years = 340,000 + 60,000", "400,000"], ["10) Expense of the period = 30,000 + 12,000 + 7,000", "49,000"], ["11) Cumulative expense over two years = 60,000 + 19,000", "79,000"]],
+    total: ["Inventory on the balance sheet / cumulative expense over two years", "340,000 / 79,000"]
   },
   entries: [{
     title: "Purchase entry",
     rows: [
       { side: "Dr", acct: "Inventory", amt: "340,000" },
-      { side: "Dr", acct: "Finance cost", amt: "60,000" },
-      { side: "Cr", acct: "Payables", amt: "400,000" }
+      { side: "Cr", acct: "Payables", amt: "340,000" }
     ],
-    note: "The supplier carries the full 400,000, and the 60,000 finance cost is recognised over the two years (30,000 a year), not in inventory."
+    note: "The supplier carries 340,000 at the cash price on the purchase date, and there is no finance cost on inventory on that day."
+  }, {
+    title: "Interest accrual (end of each year)",
+    rows: [
+      { side: "Dr", acct: "Finance cost", amt: "30,000" },
+      { side: "Cr", acct: "Payables", amt: "30,000" }
+    ],
+    note: "This entry repeats at the end of each of the two years, so the payable reaches 400,000 at the end of year two. The interest is a finance expense over the financing period, not inventory."
   }, {
     title: "Storage and abnormal waste in the same period",
     rows: [
@@ -79,12 +87,13 @@ window.IAS2_EN.topics[3] = {
     ],
     practical: {
       q: "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it incurred storage of 12,000 after the product was finished, and abnormal waste of 7,000. Required: how do you record the purchase, what happens to the storage and the waste, and the entries.",
-      steps: ["Inventory is recorded at the cash price = 340,000", "The difference = 400,000 − 340,000 = 60,000 is interest over the financing period (two years)", "Storage of 12,000 is an expense in its period and never enters inventory", "Abnormal waste of 7,000 is an expense in its period and never enters inventory", "Total expense = 60,000 + 12,000 + 7,000 = 79,000, and inventory stays at 340,000"],
+      steps: ["Inventory is recorded at the cash price = 340,000", "The difference = 400,000 − 340,000 = 60,000 is interest over the financing period (two years)", "The interest accrues through an entry of 30,000 each year, so the payable reaches 400,000 at the end of the two years", "Storage of 12,000 is an expense in its period and never enters inventory", "Abnormal waste of 7,000 is an expense in its period and never enters inventory", "Expense of the period = 30,000 + 12,000 + 7,000 = 49,000, and cumulative expense over two years = 60,000 + 12,000 + 7,000 = 79,000, and inventory stays at 340,000"],
       entries: [
-        { title: "Purchase entry", rows: [{ side: "Dr", acct: "Inventory", amt: "340,000" }, { side: "Dr", acct: "Finance cost", amt: "60,000" }, { side: "Cr", acct: "Payables", amt: "400,000" }] },
+        { title: "Purchase entry", rows: [{ side: "Dr", acct: "Inventory", amt: "340,000" }, { side: "Cr", acct: "Payables", amt: "340,000" }] },
+        { title: "Interest accrual (each year)", rows: [{ side: "Dr", acct: "Finance cost", amt: "30,000" }, { side: "Cr", acct: "Payables", amt: "30,000" }] },
         { title: "Storage and abnormal waste entry", rows: [{ side: "Dr", acct: "Storage expense", amt: "12,000" }, { side: "Dr", acct: "Abnormal waste", amt: "7,000" }, { side: "Cr", acct: "Cash (or payables)", amt: "19,000" }] }
       ],
-      note: "The supplier carries the full 400,000, of which 340,000 is inventory and 60,000 finance cost over the two years. The storage and waste of 19,000 are expensed in their period, so total expense is 60,000 + 12,000 + 7,000 = 79,000 and inventory stays at 340,000."
+      note: "The supplier carries 340,000 at purchase and reaches 400,000 after two years through accrued interest. The storage and waste of 19,000 are expensed in their period, so the expense of the period is 49,000 and the cumulative expense over two years is 79,000, with inventory staying at 340,000."
     }
   }
 };

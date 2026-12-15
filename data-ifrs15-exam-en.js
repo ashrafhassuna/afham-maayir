@@ -51,7 +51,8 @@ window.IFRS15_EN.exam = {
       steps: ["Progress = 400,000 ÷ 1,000,000 = 40%", "Revenue recognised = 40% × 2,500,000 = 1,000,000", "Invoiced 800,000, so the contract asset = 1,000,000 − 800,000 = 200,000", "If the invoiced amount had been higher than the revenue, the difference would be a contract liability"],
       entries: [
         { title: "Recognising revenue", rows: [{ side: "Dr", acct: "Contract asset", amt: "1,000,000" }, { side: "Cr", acct: "Contract revenue", amt: "1,000,000" }] },
-        { title: "The invoice", rows: [{ side: "Dr", acct: "Receivables", amt: "800,000" }, { side: "Cr", acct: "Contract asset", amt: "800,000" }] }
+        { title: "The invoice", rows: [{ side: "Dr", acct: "Receivables", amt: "800,000" }, { side: "Cr", acct: "Contract asset", amt: "800,000" }] },
+        { title: "Cost of sales", rows: [{ side: "Dr", acct: "Cost of sales", amt: "400,000" }, { side: "Cr", acct: "Contract cost", amt: "400,000" }] }
       ]
     },
     {
