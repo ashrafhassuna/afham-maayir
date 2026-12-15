@@ -8,21 +8,49 @@ window.IAS2_EN.topics[6] = {
   episode: { n: 7, name: "Net realisable value, write-down and reversal", video: "1l-dgC1lyZbvPhqkYF-XTpoetwTe_KOzZ" },
   paras: ["IAS 2.28", "IAS 2.29", "IAS 2.33"],
   explain: [
-    "Cost may fail to be recoverable for four reasons: the inventory has been damaged, it has become wholly or partly obsolete, its price has fallen, or the costs of completion or of sale have increased. The logic is one: an asset is not carried at more than the amount it will realise.",
-    "The write-down is done item by item. In some cases similar or related items may be grouped: the same product line, the same end use or purpose, produced and marketed in the same geographical area, and not able to be measured separately. But writing down by a broad classification such as finished goods, or by an entire operating segment, is not allowed.",
-    "Every period gets a fresh assessment. If the reason for the write-down has gone, or there is clear evidence that NRV has risen because economic conditions changed, the write-down is reversed. But the reversal is limited to the original write-down and capped at cost: the new carrying amount is the lower of cost and the revised NRV.",
-    "So a write-down is not a final decision, and it is not the correction of a mistake. It is a measurement at a date, and it is revisited when conditions change."
+    "Goods in the warehouse carried at 120, but the market has fallen, or the goods have become obsolete, or part of them is damaged, or the costs of completion and sale have gone up. In those cases cost no longer represents what you will actually get, and the Standard says it in one line: an asset is not carried at more than the amount it will realise.",
+    "Four reasons cost may not be recoverable: the goods are damaged, they have become wholly or partly obsolete, their price has fallen, or the costs of completion or sale have increased. Any one of the four is enough to trigger a fresh assessment.",
+    "The write-down is done item by item, not as one company wide decision. You may group similar or related items (the same product line, the same end use, the same geographical area, and not able to be measured separately). But writing down by a broad classification such as finished goods, or by an entire segment, is not allowed, because then you write down sound items and leave damaged ones at cost.",
+    "1,000 units costing 120,000 (120 each). The expected selling price is 150, the cost of completion 25 and the cost of sale 15. In the next period the cost of completion becomes 20 and the cost of sale 12, and the price is still 150. Let us walk it slowly.",
+    "150 - 25 - 15 = 110 per unit, so 110,000. Cost of 120,000 is higher, so the 10 per unit is a write-down, meaning 10,000.",
+    "A write-down loss of 10,000 debited, inventory of 10,000 credited. The carrying amount falls from 120,000 to 110,000, and the loss appears in the period the reason appeared.",
+    "150 - 20 - 12 = 118 per unit, so 118,000. The carrying amount is 110,000, so there is 8,000 that could come back.",
+    "Two ceilings govern the reversal: it cannot exceed the original write-down (10,000), and it cannot take the carrying amount above cost (120,000). Here 8,000 is below both, so the full amount is allowed and the balance goes to 118,000. And if NRV became 130, the reversal would be capped at 10,000 and the balance would go back to 120,000, not 130,000.",
+    "Because the original loss was an expense, so reversing it reduces that same expense. Record it as revenue and gross profit changes twice: once when you wrote it down and once when you reversed it, and the reader cannot tell a price recovery from higher sales.",
+    "The write-down is assessed every period, item by item, with grouping allowed for similar items but never by a broad classification. The write-down is an expense in its own period, and the reversal reduces the expense subject to two ceilings: the original write-down and cost. A write-down is not a final decision and not the correction of a mistake; it is a measurement at a date that moves when conditions move."
   ],
-  explainHeads: ["Four reasons cost is not recoverable", "Item by item", "The reversal and its ceiling", "A write-down is not final"],
+  explainHeads: [
+    "When does cost become a number that is not real?",
+    "Four reasons cost may not be recoverable",
+    "Write-down item by item, not at company level",
+    "The example: the same item in two periods",
+    "Step 1: NRV in the first period",
+    "Step 2: the write-down entry",
+    "Step 3: next period, NRV has improved",
+    "Step 4: two ceilings govern the reversal",
+    "Why is the reversal not revenue?",
+    "What to take away"
+  ],
   calc: {
-    title: "Write-down and reversal on the same item",
-    rows: [["Cost per unit", "120"], ["First NRV = 150 − 25 − 15", "110"], ["Write-down = 120 − 110", "10 per unit (10,000 over 1,000 units)"], ["New NRV = 150 − 20 − 12", "118"], ["Reversal = 118 − 110", "8 per unit (8,000)"]],
-    total: ["If NRV became 130: the reversal is capped at 10,000 and the balance goes back to 120,000", "The cost ceiling"]
+    title: "The example on one screen",
+    rows: [["1) Cost per unit", "120"], ["2) First NRV = 150 - 25 - 15", "110"], ["3) Write-down per unit = 120 - 110", "10"], ["4) Write-down on 1,000 units", "10,000"], ["5) New NRV = 150 - 20 - 12", "118"], ["6) Reversal = 8 × 1,000 units", "8,000"], ["7) Ceiling: the original write-down", "10,000"], ["8) Ceiling: cost", "120,000"]],
+    total: ["Balance after the reversal", "118,000"]
   },
-  entries: [
-    { title: "Write-down entry", rows: [{ side: "Dr", acct: "Inventory write-down loss", amt: "10,000" }, { side: "Cr", acct: "Inventory", amt: "10,000" }] },
-    { title: "Reversal entry", rows: [{ side: "Dr", acct: "Inventory", amt: "8,000" }, { side: "Cr", acct: "Write-down reversed", amt: "8,000" }], note: "The balance after the reversal is 118,000, still below the cost of 120,000." }
-  ],
+  entries: [{
+    title: "Write-down entry",
+    rows: [
+      { side: "Dr", acct: "Inventory write-down loss", amt: "10,000" },
+      { side: "Cr", acct: "Inventory", amt: "10,000" }
+    ],
+    note: "The loss is debited and inventory credited, and the carrying amount falls from 120,000 to 110,000. The entry is made in the period the reason appeared, not when the sale happens."
+  }, {
+    title: "Reversal entry",
+    rows: [
+      { side: "Dr", acct: "Inventory", amt: "8,000" },
+      { side: "Cr", acct: "Write-down reversed", amt: "8,000" }
+    ],
+    note: "The reversal goes into inventory and reduces the expense, it is not revenue. The balance after the entry is 118,000, still below cost of 120,000, and it has not passed the original write-down ceiling of 10,000."
+  }],
   reality: {
     problems: [
       { t: "Writing down at the category level", b: "One decision across all finished goods, or across a whole segment. The Standard prohibits it, and the result is sound items written down while damaged items stay at cost." },
@@ -65,16 +93,51 @@ window.IAS2_EN.topics[7] = {
   episode: { n: 8, name: "Recognition as an expense", video: "18_cIotKagIpUPGLtR9rQkFKBxJb3LkJz" },
   paras: ["IAS 2.34", "IAS 2.35"],
   explain: [
-    "When inventory is sold, its carrying amount is recognised as an expense in the same period as the revenue related to the sale. That is the matching principle, and profit is not recognised before the cost.",
-    "A write-down to net realisable value, and inventory losses, are recognised as an expense in the period the write-down or loss occurs, not in the period the goods are sold.",
-    "A reversal of a write-down caused by an increase in NRV is recognised as a reduction of the amount of inventory recognised as an expense, in the period the reversal occurs. Not as revenue.",
-    "There is a special case: some inventory is allocated to other assets, such as inventory used as a component in property or equipment the company is building for itself. That inventory is recognised as an expense over the useful life of the asset, not all at once at the time of transfer."
+    "The principle is simple: when you sell, the cost of the goods leaves in the same period as the revenue related to the sale. Not before, and not after.",
+    "If the revenue lands in January and the cost in February, January looks like a month with no cost and February looks like a loss. The statement misleads twice, and the manager concludes January was a great month.",
+    "A write-down to net realisable value, and inventory losses, are recognised as an expense in the period the write-down or loss occurs, not in the period the goods are sold. The reason is that the asset lost value in that period, and the goods still sitting in the warehouse are not the ones that absorbed the loss.",
+    "A reversal of a write-down is recognised as a reduction of the amount of inventory recognised as an expense, in the period the reversal occurs, not as revenue. The loss was an expense, so reversing it reduces that same expense.",
+    "There is a special case: inventory allocated as part of an asset the company is building for itself, such as a component in a machine it is constructing. That inventory is expensed over the useful life of the asset, not all at once at the time of transfer.",
+    "Why? Because it has become part of an asset that will serve for years. Expense it at once and the first year is loss making while the four years after it are artificially profitable, and the machine looks free from then on.",
+    "The carrying amount of the inventory after the write-down is 110,000, and 1,000 units were sold at 150 each. Let us see where each figure lands.",
+    "1,000 x 150 = 150,000. Receivables debited, revenue credited, in the period the customer took control.",
+    "The carrying amount of 110,000 is what leaves inventory into cost of sales, not 120,000. The 10,000 was already expensed in the period of the write-down, and expensing it again here would charge it twice.",
+    "Gross profit = 150,000 - 110,000 = 40,000. The 10,000 write-down shows on its own line in the statement (not inside cost of sales) so the reader can see it, and the 8,000 reversal reduces the expense in the period it happens.",
+    "Cost leaves with revenue in the same period. The write-down is an expense in its own period, and the reversal reduces the expense rather than creating revenue. Inventory converted into a component of an asset is expensed over the life of that asset. That ordering is what makes the profit figure in the statement mean something."
   ],
-  explainHeads: ["On sale: the matching principle", "Write-downs and losses as an expense", "A reversal reduces the expense", "Inventory allocated to other assets"],
-  entries: [
-    { title: "Sale entry", rows: [{ side: "Dr", acct: "Cost of sales", amt: "110,000" }, { side: "Cr", acct: "Inventory", amt: "110,000" }], note: "After the write-down, the carrying amount of 110,000 is what leaves. Revenue of 150,000 is recorded in the same period, and gross profit is 40,000." },
-    { title: "Write-down entry (if it happens in the same period)", rows: [{ side: "Dr", acct: "Inventory write-down loss", amt: "10,000" }, { side: "Cr", acct: "Inventory", amt: "10,000" }], note: "Recorded on its own line, not inside cost of sales, so the reader can see it." }
+  explainHeads: [
+    "When you sell, cost leaves with revenue",
+    "Why does the ordering matter?",
+    "Write-downs and losses: an expense in their own period",
+    "The reversal: a reduction of the expense",
+    "The special case: inventory converted into an asset",
+    "Why over the life of the asset?",
+    "The example: selling 1,000 units",
+    "Step 1: the revenue",
+    "Step 2: cost of sales",
+    "Step 3: the profit and where each figure sits",
+    "What to take away"
   ],
+  calc: {
+    title: "The example on one screen",
+    rows: [["1) Revenue = 1,000 x 150", "150,000"], ["2) Carrying amount after the write-down", "110,000"], ["3) Cost of sales", "110,000"], ["4) Gross profit = 150,000 - 110,000", "40,000"], ["5) The write-down (its own period)", "10,000, a separate expense"], ["6) The reversal", "8,000, a reduction of the expense"]],
+    total: ["Gross profit after the sale", "40,000"]
+  },
+  entries: [{
+    title: "Revenue entry",
+    rows: [
+      { side: "Dr", acct: "Receivables", amt: "150,000" },
+      { side: "Cr", acct: "Revenue", amt: "150,000" }
+    ],
+    note: "Revenue is recorded in the period the customer took control of the goods, not in the period of the invoice or the collection."
+  }, {
+    title: "Cost of sales entry",
+    rows: [
+      { side: "Dr", acct: "Cost of sales", amt: "110,000" },
+      { side: "Cr", acct: "Inventory", amt: "110,000" }
+    ],
+    note: "The carrying amount of 110,000 (after the write-down) is what leaves, not 120,000. Had the write-down been buried inside cost of sales instead of showing on its own, the figure would have been 120,000 and gross profit 30,000 instead of 40,000, and the 10,000 would have disappeared inside the expense."
+  }],
   reality: {
     problems: [
       { t: "The reversal sitting in revenue", b: "A reversal of a write-down gets put with revenue and gross profit looks better. The Standard says a reduction of the expense, and the difference changes the comparatives between years." },
@@ -117,12 +180,34 @@ window.IAS2_EN.topics[8] = {
   episode: { n: 9, name: "Disclosure", video: "1M1qxvHQkFlsz_P5pVbELjFjxGhVslSU3" },
   paras: ["IAS 2.36", "IAS 2.37", "IAS 2.38"],
   explain: [
-    "The Standard requires eight disclosures: the accounting policy adopted in measuring inventory, including the cost formula used; the total carrying amount and the carrying amount by classifications appropriate to the company; the carrying amount of inventory carried at fair value less costs to sell; the amount of inventory recognised as an expense during the period; the amount of any write-down recognised as an expense; the amount of any reversal of a write-down recognised as a reduction of the expense; the circumstances or events that led to the reversal; and the carrying amount of inventory pledged as security for liabilities.",
-    "The classifications help the reader: the common ones are merchandise, production supplies, materials, work in progress and finished goods. The company picks the ones that fit its business.",
-    "The amount of inventory recognised as an expense during the period, usually called cost of sales, is made up of the costs that were part of the measurement of inventory and were sold, plus unallocated production overheads, plus abnormal waste. The company's circumstances may call for adding other amounts such as distribution costs.",
-    "In short: a figure on its own is not a disclosure. A disclosure is the figure together with its movement and the reasons for it."
+    "Plenty of statements disclose inventory as a single figure. The reader cannot tell what it is made of, why it moved, whether there was a write-down, or whether any of it is pledged. The Standard is blunt: a figure on its own is not a disclosure. A disclosure is the figure together with its movement and the reasons for it.",
+    "The Standard requires eight disclosures: the accounting policy for measuring inventory including the cost formula, the total carrying amount and the carrying amount by classifications appropriate to the company, the carrying amount carried at fair value less costs to sell, the amount recognised as an expense, the amount of any write-down, the amount of any reversal, the circumstances or events that led to the reversal, and the carrying amount pledged as security for liabilities.",
+    "The common classifications are merchandise, production supplies, materials, work in progress and finished goods. The Standard does not impose those five word for word; it requires classifications appropriate to the company. A manufacturer of a single product may use materials, work in progress and finished goods, while a trading company uses merchandise and packing materials.",
+    "The amount recognised as an expense during the period, usually called cost of sales, is not only what was sold. It includes the costs that were part of inventory and were sold, plus unallocated production overheads, plus abnormal waste. The company's circumstances may call for adding distribution costs.",
+    "The two that get missed in practice: the amount of the reversal, and the circumstances that led to it. Without them the reader cannot check the figure, or tell a price recovery from a cost reduction.",
+    "And if inventory is pledged as security for a loan, its amount has to be disclosed. That figure is not a field in any system, it comes out of the financing contracts, and if nobody collects it the disclosure is incomplete.",
+    "A manufacturer holds raw materials of 200,000, work in progress of 150,000, finished goods of 320,000, and inventory of 100,000 pledged as security. Write-downs during the year were 15,000, and a reversal of 6,000 arose because the price of one item improved.",
+    "State the cost formula (FIFO or average) and present the balance by classification: 200,000, 150,000 and 320,000, a total of 670,000.",
+    "Then the movement: the amount recognised as an expense during the period (cost of sales), the 15,000 write-down, the 6,000 reversal and the circumstances behind it, and the 100,000 pledged.",
+    "The figure, the classifications, the movement, the reasons, and what is pledged. Miss any one of them and the reader cannot judge the quality of the balance, and the disclosure is decoration rather than information."
   ],
-  explainHeads: ["Eight disclosures", "Classifications that help the reader", "Cost of sales and what is in it", "A figure on its own is not a disclosure"],
+  explainHeads: [
+    "A figure on its own is not a disclosure",
+    "The eight disclosures the Standard requires",
+    "Classifications: pick the ones that describe your business",
+    "Cost of sales: not only what was sold",
+    "The two that always get forgotten",
+    "The pledged balance",
+    "The example: a manufacturer",
+    "Step 1: the policy and the classifications",
+    "Step 2: the movement and the reasons",
+    "What to take away"
+  ],
+  calc: {
+    title: "The balance by classification on one screen",
+    rows: [["1) Raw materials", "200,000"], ["2) Work in progress", "150,000"], ["3) Finished goods", "320,000"], ["4) Total carrying amount", "670,000"], ["5) Write-down during the year", "15,000 expense"], ["6) Reversal of the write-down", "6,000 reduction of the expense"], ["7) Pledged as security", "100,000 disclosure"]],
+    total: ["Total carrying amount disclosed", "670,000"]
+  },
   reality: {
     problems: [
       { t: "The total balance and nothing else", b: "Plenty of statements disclose a single inventory figure with no classifications and no write-down or reversal. The reader cannot see the movement in the asset or the quality of the balance." },
