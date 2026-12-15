@@ -14,10 +14,10 @@ window.IAS2_EN.topics[3] = {
     "Storage between two manufacturing stages (fermentation, drying, chilling, maturing) is part of production, so it goes into cost. Storage of a finished product waiting to be sold is not production, so it is an expense. Ask yourself: while the goods are in that store, are they still being made, or waiting for a customer?",
     "If you buy goods for 400,000 payable in two years where the cash price is 340,000, the 60,000 difference is not the cost of goods, it is the price of time. It is recorded as interest over the financing period, and inventory is recorded at 340,000 only.",
     "Because charging that 60,000 to inventory turns a financing expense into an asset, makes the company look cheaper to finance than it is, and pushes the loss out to later. And where the difference is not material, or the period is short, you do not have to separate it, which is a practical expedient in the Standard.",
-    "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it charged storage of 12,000 after the product was finished, and abnormal waste of 7,000. Let us separate them one by one.",
+    "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it incurred storage of 12,000 after the product was finished, and abnormal waste of 7,000. Let us separate them one by one.",
     "Inventory = 340,000, and the supplier is owed 340,000. The 60,000 is not in inventory, because you have not yet paid for the time.",
     "The 60,000 is spread as interest over the two years: 30,000 a year (straight line; for more precision, the effective interest rate on the remaining balance). It is a finance expense each year, not inventory.",
-    "12,000 + 7,000 = 19,000 comes out of inventory and is an expense in the same period it arose, not when the goods are sold.",
+    "12,000 + 7,000 = 19,000, and with the 60,000 finance cost the total expense is 79,000. The table closes on 340,000 inventory and 79,000 expense, and the 79,000 is not one item: 60,000 finance cost over the two years, and 12,000 storage plus 7,000 waste that the Standard keeps out of inventory. The entry is where the split happens, which is why inventory stays at 340,000.",
     "Any other cost: if it served bringing the goods to their present location and condition it goes into cost, otherwise it is an expense. Storage between stages is cost, storage after completion is an expense. Abnormal waste, administrative costs and selling costs are always an expense. And interest on a deferred purchase is a finance expense, not the cost of goods."
   ],
   explainHeads: [
@@ -30,29 +30,30 @@ window.IAS2_EN.topics[3] = {
     "The example, step by step",
     "Step 1: inventory at the cash price",
     "Step 2: interest over the financing period",
-    "Step 3: storage and waste out of inventory",
+    "Step 3: the 79,000 is not one thing",
     "What to take away"
   ],
   calc: {
     title: "The example on one screen",
-    rows: [["1) Amount due in two years", "400,000"], ["2) Cash price", "340,000"], ["3) Difference = finance cost", "60,000"], ["4) Interest per year = 60,000 / 2", "30,000"], ["5) Inventory is recorded at", "340,000"], ["6) Storage after the product was finished", "12,000 expense"], ["7) Abnormal waste", "7,000 expense"], ["8) Total taken out of inventory", "19,000"]],
+    rows: [["1) Amount due in two years", "400,000"], ["2) Cash price", "340,000"], ["3) Difference = finance cost", "60,000"], ["4) Interest per year = 60,000 / 2", "30,000"], ["5) Inventory is recorded at", "340,000"], ["6) Storage expensed as incurred", "12,000"], ["7) Waste expensed as incurred", "7,000"], ["8) Storage and waste = 12,000 + 7,000", "19,000"], ["9) Charged by the supplier = 340,000 + 60,000", "400,000"], ["10) Total expense = 60,000 + 19,000", "79,000"]],
     total: ["Into inventory / to expense", "340,000 / 79,000"]
   },
   entries: [{
-    title: "Purchase entry at the cash price",
+    title: "Purchase entry",
     rows: [
       { side: "Dr", acct: "Inventory", amt: "340,000" },
-      { side: "Cr", acct: "Payables", amt: "340,000" }
+      { side: "Dr", acct: "Finance cost", amt: "60,000" },
+      { side: "Cr", acct: "Payables", amt: "400,000" }
     ],
-    note: "Inventory is recorded at the cash price of 340,000, not at the amount you will pay in two years. The other 60,000 is not in this entry because it is not yet due."
+    note: "The supplier carries the full 400,000, and the 60,000 finance cost is recognised over the two years (30,000 a year), not in inventory."
   }, {
-    title: "Entry taking storage and waste out of inventory",
+    title: "Storage and abnormal waste in the same period",
     rows: [
       { side: "Dr", acct: "Storage expense", amt: "12,000" },
       { side: "Dr", acct: "Abnormal waste", amt: "7,000" },
-      { side: "Cr", acct: "Inventory", amt: "19,000" }
+      { side: "Cr", acct: "Cash (or payables)", amt: "19,000" }
     ],
-    note: "Storage and waste come out of inventory and become an expense in the same period. The entry is made in the period the cost was incurred, not when the goods are sold. Leave them inside inventory and profit looks higher this year and lower when you sell."
+    note: "Storage and waste are expensed in their period and never enter inventory, so inventory stays at 340,000. If they are charged by the goods supplier, the credit goes to payables instead of cash."
   }],
   reality: {
     problems: [
@@ -77,13 +78,13 @@ window.IAS2_EN.topics[3] = {
       { q: "The cost of designing a product for a specific customer, incurred before production and specific to that product:", opts: ["Is an expense in the period it arises", "Goes into the cost of inventory because it brings the product to its present condition", "Is spread over 5 years", "Is charged directly to the customer"], a: 1, why: "The Standard gives the cost of designing a product for a specific customer as an example of costs that may be charged to inventory, because they bring the inventory to its present condition.", ref: "IAS 2.15" }
     ],
     practical: {
-      q: "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it charged storage of 12,000 after the product was finished, and abnormal waste of 7,000. Required: how do you record the purchase, what happens to the storage and the waste, and the entries.",
-      steps: ["Inventory is recorded at the cash price = 340,000", "The difference = 400,000 − 340,000 = 60,000 is interest over the financing period (two years)", "Storage of 12,000 is an expense (the product is finished and waiting to be sold)", "Abnormal waste of 7,000 is an expense", "Total coming out of inventory = 19,000"],
+      q: "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it incurred storage of 12,000 after the product was finished, and abnormal waste of 7,000. Required: how do you record the purchase, what happens to the storage and the waste, and the entries.",
+      steps: ["Inventory is recorded at the cash price = 340,000", "The difference = 400,000 − 340,000 = 60,000 is interest over the financing period (two years)", "Storage of 12,000 is an expense in its period and never enters inventory", "Abnormal waste of 7,000 is an expense in its period and never enters inventory", "Total expense = 60,000 + 12,000 + 7,000 = 79,000, and inventory stays at 340,000"],
       entries: [
-        { title: "Purchase entry", rows: [{ side: "Dr", acct: "Inventory", amt: "340,000" }, { side: "Cr", acct: "Payables", amt: "340,000" }] },
-        { title: "Entry to take storage and waste out of inventory", rows: [{ side: "Dr", acct: "Storage expense", amt: "12,000" }, { side: "Dr", acct: "Abnormal waste", amt: "7,000" }, { side: "Cr", acct: "Inventory", amt: "19,000" }] }
+        { title: "Purchase entry", rows: [{ side: "Dr", acct: "Inventory", amt: "340,000" }, { side: "Dr", acct: "Finance cost", amt: "60,000" }, { side: "Cr", acct: "Payables", amt: "400,000" }] },
+        { title: "Storage and abnormal waste entry", rows: [{ side: "Dr", acct: "Storage expense", amt: "12,000" }, { side: "Dr", acct: "Abnormal waste", amt: "7,000" }, { side: "Cr", acct: "Cash (or payables)", amt: "19,000" }] }
       ],
-      note: "The 60,000 is spread as interest over the two years, and does not go into the cost of inventory."
+      note: "The supplier carries the full 400,000, of which 340,000 is inventory and 60,000 finance cost over the two years. The storage and waste of 19,000 are expensed in their period, so total expense is 60,000 + 12,000 + 7,000 = 79,000 and inventory stays at 340,000."
     }
   }
 };
