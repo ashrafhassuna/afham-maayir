@@ -10,7 +10,7 @@ window.IAS2_EN.topics[3] = {
     title: "The answer in short",
     lines: [
       "Inventory takes the cash price only.",
-      "Any cost outside the cost of conversion is expensed.",
+      "Any cost that does not bring the goods to their present location and condition is expensed.",
       "The 60,000 is finance cost spread over two years.",
       "Storage after production and abnormal waste are expensed.",
       "Result: inventory 340,000, and 79,000 of expense over two years."
