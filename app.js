@@ -811,6 +811,17 @@
 
   /* الشرح العملي: كل فكرة في كارت لوحدها بعنوان قصير من كلام الفقرة نفسها.
      العنوان الفاضي (null) معناه الفقرة تفضل مع الكارت اللي قبلها، عشان ما نعملش سكشن سطر واحد. */
+  /* كارت الإجابة السريعة: أول حاجة تحت عنوان الموضوع، بيجاوب على الموضوع
+     في سطور قبل أي شرح. المحتوى من ملف البيانات، مفيش نص ثابت هنا. */
+  function answerCard(tp) {
+    if (!tp.answer || !tp.answer.lines || !tp.answer.lines.length) return "";
+    return '<div class="card answer-card">' +
+      (tp.answer.title ? '<div class="card-label">' + esc(tp.answer.title) + "</div>" : "") +
+      '<ul class="answer-list">' + tp.answer.lines.map(function (l) {
+        return "<li>" + t(l) + "</li>";
+      }).join("") + "</ul></div>";
+  }
+
   function explainCards(tp) {
     var heads = tp.explainHeads || [];
     var groups = [];
@@ -893,6 +904,7 @@
       '<div class="hook">' + esc(tp.hook) + "</div>" +
       "</div>" +
       toc +
+      answerCard(tp) +
       secs.map(function (s, i) { return secBlock(s.id, pad2(i + 1), s.title, s.body); }).join("") +
       next +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +

@@ -2,146 +2,328 @@
 window.IAS2_EN = window.IAS2_EN || { topics: [], exam: null };
 
 window.IAS2_EN.topics[3] = {
-  id: "t4", n: 4,
+  id: "t4",
+  n: 4,
   title: "Other costs and exclusions",
   hook: "Any other cost: does it go into cost, or to expense?",
-  episode: { n: 4, name: "Other costs and exclusions", video: "1MtOeGYK9Nj1R-NBw7kayDSKCiy6D6EA6" },
+  answer: {
+    title: "The answer in short",
+    lines: [
+      "Inventory takes the cash price only.",
+      "Any cost outside the cost of conversion is expensed.",
+      "The 60,000 is finance cost spread over two years.",
+      "Storage after production and abnormal waste are expensed.",
+      "Result: inventory 340,000, and 79,000 of expense over two years."
+    ]
+  },
+  episode: {
+    n: 4,
+    name: "Other costs and exclusions",
+    video: "1MtOeGYK9Nj1R-NBw7kayDSKCiy6D6EA6"
+  },
   paras: ["IAS 2.15", "IAS 2.16", "IAS 2.18"],
-  explain: [
-    "There are costs that turn up every month and nobody knows where to put them: a design for one customer, storage, waste, interest on a late payment. Getting it wrong hurts in both directions: charge them to inventory when they do not belong and profit looks better than it is this year and blows up next year. Push them to expense when they belong in inventory and inventory looks cheaper and profit falls.",
-    "The Standard gives one test: any other cost goes into the cost of inventory on condition that it was incurred in bringing the inventory to its present location and condition. It does not have to be materials or labour; it can be the cost of designing a product for a specific customer, or certain non-production costs. What matters is that it served that bringing.",
-    "Four things go to expense whatever happens: abnormal waste (of materials, labour or production), storage unless it is a necessary stage in production before a further production stage, administrative expenses that do not contribute to bringing inventory to its present location and condition, and selling costs. All four are an expense in the period they arise, not a cost of the unit.",
-    "Storage between two manufacturing stages (fermentation, drying, chilling, maturing) is part of production, so it goes into cost. Storage of a finished product waiting to be sold is not production, so it is an expense. Ask yourself: while the goods are in that store, are they still being made, or waiting for a customer?",
-    "If you buy goods for 400,000 payable in two years where the cash price is 340,000, the 60,000 difference is not the cost of goods, it is the price of time. It is recorded as interest over the financing period, and inventory is recorded at 340,000 only.",
-    "Because charging that 60,000 to inventory turns a financing expense into an asset, makes the company look cheaper to finance than it is, and pushes the loss out to later. And where the difference is not material, or the period is short, you do not have to separate it, which is a practical expedient in the Standard.",
-    "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it incurred storage of 12,000 after the product was finished, and abnormal waste of 7,000. Let us separate them one by one.",
-    "Inventory = 340,000, and the supplier is owed 400,000 from the purchase date because that is what you owe, while the 60,000 sits as prepaid purchase interest (a prepaid expense), so the net liability in the statement of financial position is 340,000.",
-    "The 60,000 is spread as interest over the two years: 30,000 a year (straight line; for more precision, the effective interest rate on the remaining balance). Each month: Dr Finance cost 2,500 / Cr Prepaid purchase interest 2,500, which is 30,000 a year and 60,000 over two years, so the prepaid is fully released and the net liability reaches 400,000 by the end of year two, never touching inventory.",
-    "12,000 + 7,000 = 19,000. The expense of one year is 30,000 finance cost plus 19,000 = 49,000, and the cumulative expense over the two years is 60,000 + 19,000 = 79,000. The table closes on 340,000 inventory and 79,000 over the two years, and the 79,000 is not one item: 60,000 finance cost over the two years, and 12,000 storage plus 7,000 waste that the Standard keeps out of inventory. The entry is where the split happens, which is why inventory stays at 340,000.",
-    "Every transaction has three moments: the purchase or the incurrence, the accrual, and the settlement. What sits in the statement of financial position is what is still owed at that date, not the total that will eventually be paid. See it in the entries below. Some textbooks show the same 60,000 as a discount deducted from the payable instead of a prepaid expense; both reach the same net liability of 340,000 and the same 60,000 of finance cost over two years, and we show the prepaid because it makes the deferred expense visible.",
-    "IAS 23: where the inventory itself is a qualifying asset (it takes a long time to get ready for sale or use), borrowing costs are capitalised into its cost. That is a separate rule from the deferred purchase in IAS 2.18, which stays interest over the financing period.",
-    "Any other cost: if it served bringing the goods to their present location and condition it goes into cost, otherwise it is an expense. Storage between stages is cost, storage after completion is an expense. Abnormal waste, administrative costs and selling costs are always an expense. And interest on a deferred purchase is a finance expense, not the cost of goods."
-  ],
   explainHeads: [
-    "The question that comes up every month: inventory or expense?",
-    "One test settles it: did the cost bring the goods to their present location and condition?",
+    "Cost or expense?",
     "Four things that go to expense whatever happens",
-    "Storage: when is it a cost?",
-    "Deferred purchase: the difference is not the price of the goods",
-    "Why can it not be charged to inventory?",
+    "Deferred purchase: the difference is not the cost of goods",
     "The example, step by step",
-    "Step 1: inventory at the cash price",
-    "Step 2: interest over the financing period",
-    "Step 3: the 79,000 is not one thing",
+    "The 79,000 is not one line",
     "Three moments in any transaction",
-    "IAS 23: when inventory is a qualifying asset",
-    "What to take away"
+    "IAS 23: when inventory is a qualifying asset"
+  ],
+  explain: [
+    "Costs turn up every month and nobody knows where to put them: a design for one customer, storage, waste, interest on a late payment. Getting it wrong hurts in both directions: charge them to inventory when they do not belong and profit looks better than it is this year and blows up next year. The test is one: the cost goes into inventory where it was incurred in bringing the goods to their present location and condition, and it does not have to be materials or labour; it can be the cost of designing a product for a specific customer. Anything else is an expense.",
+    "Four things go to expense whatever happens: abnormal waste, storage unless it is a necessary stage in production before a further production stage, administrative expenses that do not contribute to bringing inventory to its present location and condition, and selling costs. All four are an expense in the period they arise, not a cost of the unit. Storage between two manufacturing stages (fermentation, drying, chilling, maturing) is part of production so it goes into cost, while storage of a finished product waiting to be sold is an expense.",
+    "If you buy goods for 400,000 payable in two years where the cash price is 340,000, the 60,000 difference is not the cost of goods, it is the price of time. Inventory is recorded at 340,000, and the 60,000 is interest over the financing period spread across the two years. And why can it not sit in inventory? Because you would be turning a financing expense into an asset, the company would look cheaper to finance than it is, and the loss would show up late. Where the difference is not material, or the period is short, you do not have to separate it.",
+    "A company bought goods for 400,000 payable in two years where the cash price is 340,000, incurred storage of 12,000 after the product was finished, and abnormal waste of 7,000. Inventory = 340,000, and the liability on day one is 340,000 because that is what you owe. Interest accrues at 30,000 at the end of each year, so the liability grows: 340,000 + 30,000 = 370,000 after one year, and 370,000 + 30,000 = 400,000 after two, and then you pay 400,000 and clear it.",
+    "12,000 + 7,000 = 19,000. Expense for one year = 30,000 of interest + 19,000 = 49,000, and total expense over two years = 60,000 + 19,000 = 79,000. That 79,000 is not one line: 60,000 of finance cost over two years, and 12,000 of storage and 7,000 of waste that the Standard took out of inventory. That is why inventory stays at 340,000.",
+    "Every transaction has three moments: purchase, accrual, settlement. What sits in the statement of financial position is what you still owe at that date, not the total you will pay in the end. The entries below show all three on the same example.",
+    "Where the inventory itself is a qualifying asset (it takes a long time to get ready for sale or use), borrowing costs are capitalised into its cost. That is a separate rule from the deferred purchase in IAS 2.18, which stays interest over the financing period."
   ],
   calc: {
     title: "The example on one screen",
-    rows: [["1) Amount due in two years", "400,000"], ["2) Cash price", "340,000"], ["3) Difference = finance cost", "60,000"], ["4) Finance cost of one year = 60,000 / 2", "30,000"], ["5) Finance cost per month = 30,000 / 12", "2,500"], ["6) Inventory is recorded at", "340,000"], ["7) Payable to the supplier (gross)", "400,000"], ["8) Prepaid purchase interest at inception", "60,000"], ["9) Net liability at inception = 400,000 − 60,000", "340,000"], ["10) Prepaid purchase interest after one year", "30,000"], ["11) Net liability after one year = 400,000 − 30,000", "370,000"], ["12) Prepaid purchase interest after two years", "0"], ["13) Net liability after two years", "400,000"], ["14) Storage expensed as incurred", "12,000"], ["15) Waste expensed as incurred", "7,000"], ["16) Storage and waste = 12,000 + 7,000", "19,000"], ["17) Expense of the period = 30,000 + 12,000 + 7,000", "49,000"], ["18) Cumulative expense over two years = 60,000 + 19,000", "79,000"]],
-    total: ["Inventory on the balance sheet / cumulative expense over two years", "340,000 / 79,000"]
+    rows: [
+      ["1) Amount payable after two years", "400,000"],
+      ["2) Cash price", "340,000"],
+      ["3) Difference = finance cost over two years", "60,000"],
+      ["4) Interest for one year = 60,000 / 2", "30,000"],
+      ["5) Storage after production", "12,000"],
+      ["6) Abnormal waste", "7,000"],
+      ["7) Expense for the period = 30,000 + 12,000 + 7,000", "49,000"]
+    ],
+    total: ["Inventory / total expense over two years", "340,000 / 79,000"]
   },
-  entries: [{
-    title: "Deferred purchase entry (gross)",
-    rows: [
-      { side: "Dr", acct: "Inventory", amt: "340,000" },
-      { side: "Dr", acct: "Prepaid purchase interest", amt: "60,000" },
-      { side: "Cr", acct: "Payables", amt: "400,000" }
-    ],
-    note: "The supplier is owed 400,000 because that is what you owe. The 60,000 is not inventory and not an expense today, it is prepaid purchase interest (a prepaid expense), so the net liability in the statement of financial position is 340,000 at purchase."
-  }, {
-    title: "Release of the prepaid interest (each month)",
-    rows: [
-      { side: "Dr", acct: "Finance cost", amt: "2,500" },
-      { side: "Cr", acct: "Prepaid purchase interest", amt: "2,500" }
-    ],
-    note: "It repeats for 24 months, which is 30,000 a year. The release is monthly so the expense matches the revenue of each month; the period follows the company's policy, and monthly is what matches the interest to the month."
-  }, {
-    title: "Settlement entry",
-    rows: [
-      { side: "Dr", acct: "Payables", amt: "400,000" },
-      { side: "Cr", acct: "Cash", amt: "400,000" }
-    ],
-    note: "At the end of the two years you pay what you owe in full: the liability closes and cash falls by 400,000."
-  }, {
-    title: "Storage and abnormal waste in the same period",
-    rows: [
-      { side: "Dr", acct: "Storage expense", amt: "12,000" },
-      { side: "Dr", acct: "Abnormal waste", amt: "7,000" },
-      { side: "Cr", acct: "Cash (or payables)", amt: "19,000" }
-    ],
-    note: "Storage and waste are expensed in their period and never enter inventory, so inventory stays at 340,000. If they are charged by the goods supplier, the credit goes to payables instead of cash."
-  }],
-  concept: [{
-    title: "Moment 1: cash purchase",
-    rows: [
-      { side: "Dr", acct: "Inventory", amt: "340,000" },
-      { side: "Cr", acct: "Cash", amt: "340,000" }
-    ],
-    note: "Inventory comes in and cash goes out, with no liability left on the company."
-  }, {
-    title: "Moments 1 and 2: deferred purchase",
-    rows: [
-      { side: "Dr", acct: "Inventory", amt: "340,000" },
-      { side: "Dr", acct: "Prepaid purchase interest", amt: "60,000" },
-      { side: "Cr", acct: "Payables", amt: "400,000" }
-    ],
-    note: "The supplier is owed 400,000, and the 60,000 prepaid brings the net liability to 340,000. It is released monthly: Dr Finance cost 2,500 / Cr Prepaid purchase interest 2,500, until the net liability reaches 400,000."
-  }, {
-    title: "Moment 3: settlement",
-    rows: [
-      { side: "Dr", acct: "Payables", amt: "400,000" },
-      { side: "Cr", acct: "Cash", amt: "400,000" }
-    ],
-    note: "The liability closes and cash falls by the amount agreed."
-  }, {
-    title: "Any expense: when it is incurred",
-    rows: [
-      { side: "Dr", acct: "Storage expense", amt: "12,000" },
-      { side: "Cr", acct: "Payables", amt: "12,000" }
-    ],
-    note: "The expense is recognised as soon as it is incurred, and the liability is recorded at the same moment."
-  }, {
-    title: "Any expense: when it is paid",
-    rows: [
-      { side: "Dr", acct: "Payables", amt: "12,000" },
-      { side: "Cr", acct: "Cash", amt: "12,000" }
-    ],
-    note: "When you pay, the liability closes and cash falls, and the expense is not recorded a second time."
-  }],
+  entries: [
+    {
+      title: "Deferred purchase entry",
+      rows: [
+        {
+          side: "Dr",
+          acct: "Inventory",
+          amt: "340,000"
+        },
+        {
+          side: "Cr",
+          acct: "Payables",
+          amt: "340,000"
+        }
+      ]
+    },
+    {
+      title: "Interest at the end of each year",
+      rows: [
+        {
+          side: "Dr",
+          acct: "Finance cost",
+          amt: "30,000"
+        },
+        {
+          side: "Cr",
+          acct: "Payables",
+          amt: "30,000"
+        }
+      ]
+    },
+    {
+      title: "Settlement after two years",
+      rows: [
+        {
+          side: "Dr",
+          acct: "Payables",
+          amt: "400,000"
+        },
+        {
+          side: "Cr",
+          acct: "Cash",
+          amt: "400,000"
+        }
+      ]
+    },
+    {
+      title: "Storage and waste in the same period",
+      rows: [
+        {
+          side: "Dr",
+          acct: "Storage expense",
+          amt: "12,000"
+        },
+        {
+          side: "Dr",
+          acct: "Abnormal waste",
+          amt: "7,000"
+        },
+        {
+          side: "Cr",
+          acct: "Cash (or payables)",
+          amt: "19,000"
+        }
+      ]
+    }
+  ],
+  concept: [
+    {
+      title: "Moment 1: purchase",
+      rows: [
+        {
+          side: "Dr",
+          acct: "Inventory",
+          amt: "340,000"
+        },
+        {
+          side: "Cr",
+          acct: "Payables",
+          amt: "340,000"
+        }
+      ],
+      note: "Inventory came in at 340,000 and the liability is 340,000. The 60,000 is not part of the price of the goods."
+    },
+    {
+      title: "Moment 2: interest accrues",
+      rows: [
+        {
+          side: "Dr",
+          acct: "Finance cost",
+          amt: "30,000"
+        },
+        {
+          side: "Cr",
+          acct: "Payables",
+          amt: "30,000"
+        }
+      ],
+      note: "Recorded at the end of each of the two years, so the liability grows to 400,000."
+    },
+    {
+      title: "Moment 3: settlement",
+      rows: [
+        {
+          side: "Dr",
+          acct: "Payables",
+          amt: "400,000"
+        },
+        {
+          side: "Cr",
+          acct: "Cash",
+          amt: "400,000"
+        }
+      ],
+      note: "The liability clears and cash falls by 400,000, and the whole 60,000 has become finance cost over the two years."
+    }
+  ],
   reality: {
     problems: [
-      { t: "Every expense gets charged to inventory", b: "Any administrative expense gets charged to inventory on the argument that it served the inventory. The result is inflated inventory and profit that looks better, then a blow-up in the year of sale." },
-      { t: "Storage always inside cost", b: "Warehouse rent, storage staff and insurance on the goods get charged to inventory. The Standard excludes them unless they are a necessary stage in production before a further production stage." },
-      { t: "Interest on deferred terms inside cost", b: "If you buy on deferred terms at a higher price than the cash price, the difference goes into the cost of inventory. That turns a financing expense into an asset, and the company looks cheaper to finance than it is." }
+      {
+        t: "Every expense gets charged to inventory",
+        b: "Any administrative expense gets charged to inventory on the argument that it served the inventory. The result is inflated inventory and profit that looks better, then a blow-up in the year of sale."
+      },
+      {
+        t: "Storage always inside cost",
+        b: "Warehouse rent, storage staff and insurance on the goods get charged to inventory. The Standard excludes them unless they are a necessary stage in production before a further production stage."
+      },
+      {
+        t: "Interest on deferred terms inside cost",
+        b: "If you buy on deferred terms at a higher price than the cash price, the difference goes into the cost of inventory. That turns a financing expense into an asset, and the company looks cheaper to finance than it is."
+      }
     ],
     judgements: [
-      { t: "Storage as a production stage, or storage of finished goods?", b: "Storage between two manufacturing stages (fermentation, drying, chilling, maturing) goes into cost because it is part of production. Storage of a finished product waiting to be sold is an expense. The production process map decides it." },
-      { t: "Administrative expenses that serve inventory", b: "Not every administrative expense is excluded. If the expense genuinely contributes to bringing inventory to its present location and condition, it goes into cost. If it does not contribute, it is an expense. The test is actual contribution, not the name of the account." },
-      { t: "Is there a financing element?", b: "If the gap between the deferred price and the cash price is not material, or the deferral is short, you do not have to separate it. If the period is long and the difference is large, you must separate it at an appropriate rate of interest. That is a judgement that needs documenting." }
+      {
+        t: "Storage as a production stage, or storage of finished goods?",
+        b: "Storage between two manufacturing stages (fermentation, drying, chilling, maturing) goes into cost because it is part of production. Storage of a finished product waiting to be sold is an expense. The production process map decides it."
+      },
+      {
+        t: "Administrative expenses that serve inventory",
+        b: "Not every administrative expense is excluded. If the expense genuinely contributes to bringing inventory to its present location and condition, it goes into cost. If it does not contribute, it is an expense. The test is actual contribution, not the name of the account."
+      },
+      {
+        t: "Is there a financing element?",
+        b: "If the gap between the deferred price and the cash price is not material, or the deferral is short, you do not have to separate it. If the period is long and the difference is large, you must separate it at an appropriate rate of interest. That is a judgement that needs documenting."
+      }
     ],
     mismatches: [
-      { t: "Odoo does not separate the financing element", b: "A distant due date on a purchase bill records the whole difference in the purchase price. You need a manual interest entry over the financing period, otherwise inventory is inflated and the expense disappears." }
+      {
+        t: "Odoo does not separate the financing element",
+        b: "A distant due date on a purchase bill records the whole difference in the purchase price. You need a manual interest entry over the financing period, otherwise inventory is inflated and the expense disappears."
+      }
     ],
     odoo: "Nothing stops you charging storage or waste to inventory; it takes a manual entry or an allocation to an expense account. Deferred purchase comes from Purchase → Bills with a due date, and the interest is a manual entry."
   },
   quiz: {
     theory: [
-      { q: "Which of these is recorded as an expense in the period it arises?", opts: ["Customs on goods purchased", "Transport of the goods to the warehouse", "Storage costs not necessary for production", "Direct materials"], a: 2, why: "Storage is recorded as an expense unless it is a necessary stage in production before a further production stage.", ref: "IAS 2.16" },
-      { q: "If a purchase is on deferred terms and carries a financing element, the difference between the cash price and the amount paid later:", opts: ["Is added to the cost of inventory", "Is recorded as interest over the financing period", "Is deferred as income", "Is not recorded"], a: 1, why: "The financing element is recorded as interest over the financing period, not as part of the cost of inventory.", ref: "IAS 2.18" },
-      { q: "The cost of designing a product for a specific customer, incurred before production and specific to that product:", opts: ["Is an expense in the period it arises", "Goes into the cost of inventory because it brings the product to its present condition", "Is spread over 5 years", "Is charged directly to the customer"], a: 1, why: "The Standard gives the cost of designing a product for a specific customer as an example of costs that may be charged to inventory, because they bring the inventory to its present condition.", ref: "IAS 2.15" }
+      {
+        q: "Which of these is recorded as an expense in the period it arises?",
+        opts: [
+          "Customs on goods purchased",
+          "Transport of the goods to the warehouse",
+          "Storage costs not necessary for production",
+          "Direct materials"
+        ],
+        a: 2,
+        why: "Storage is recorded as an expense unless it is a necessary stage in production before a further production stage.",
+        ref: "IAS 2.16"
+      },
+      {
+        q: "If a purchase is on deferred terms and carries a financing element, the difference between the cash price and the amount paid later:",
+        opts: [
+          "Is added to the cost of inventory",
+          "Is recorded as interest over the financing period",
+          "Is deferred as income",
+          "Is not recorded"
+        ],
+        a: 1,
+        why: "The financing element is recorded as interest over the financing period, not as part of the cost of inventory.",
+        ref: "IAS 2.18"
+      },
+      {
+        q: "The cost of designing a product for a specific customer, incurred before production and specific to that product:",
+        opts: [
+          "Is an expense in the period it arises",
+          "Goes into the cost of inventory because it brings the product to its present condition",
+          "Is spread over 5 years",
+          "Is charged directly to the customer"
+        ],
+        a: 1,
+        why: "The Standard gives the cost of designing a product for a specific customer as an example of costs that may be charged to inventory, because they bring the inventory to its present condition.",
+        ref: "IAS 2.15"
+      }
     ],
     practical: {
-      q: "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it incurred storage of 12,000 after the product was finished, and abnormal waste of 7,000. Required: how do you record the purchase, what happens to the storage and the waste, and the entries.",
-      steps: ["Inventory is recorded at the cash price = 340,000, with the payable at 400,000 and 60,000 prepaid interest", "The difference = 400,000 − 340,000 = 60,000 is interest over the financing period (two years)", "The prepaid interest is released at 2,500 a month (30,000 a year), so it is fully gone and the net liability reaches 400,000 at the end of the two years", "Storage of 12,000 is an expense in its period and never enters inventory", "Abnormal waste of 7,000 is an expense in its period and never enters inventory", "Expense of the period = 30,000 + 12,000 + 7,000 = 49,000, and cumulative expense over two years = 60,000 + 12,000 + 7,000 = 79,000, and inventory stays at 340,000"],
-      entries: [
-        { title: "Deferred purchase entry", rows: [{ side: "Dr", acct: "Inventory", amt: "340,000" }, { side: "Dr", acct: "Prepaid purchase interest", amt: "60,000" }, { side: "Cr", acct: "Payables", amt: "400,000" }] },
-        { title: "Release of the prepaid interest (each month)", rows: [{ side: "Dr", acct: "Finance cost", amt: "2,500" }, { side: "Cr", acct: "Prepaid purchase interest", amt: "2,500" }] },
-        { title: "Settlement entry", rows: [{ side: "Dr", acct: "Payables", amt: "400,000" }, { side: "Cr", acct: "Cash", amt: "400,000" }] },
-        { title: "Storage and abnormal waste entry", rows: [{ side: "Dr", acct: "Storage expense", amt: "12,000" }, { side: "Dr", acct: "Abnormal waste", amt: "7,000" }, { side: "Cr", acct: "Cash (or payables)", amt: "19,000" }] }
+      q: "A company bought goods for 400,000 payable in two years, where the cash price is 340,000. In the same period it incurred storage of 12,000 after the product was finished and abnormal waste of 7,000. Required: how to record the purchase, what part of the storage and waste goes into inventory, and the entries.",
+      steps: [
+        "Inventory is recorded at the cash price = 340,000, and the liability on day one is 340,000.",
+        "The difference = 400,000 - 340,000 = 60,000 is interest over the financing period (two years).",
+        "Interest accrues at 30,000 at the end of each year, so the liability grows: 340,000 + 30,000 = 370,000 after one year, and 370,000 + 30,000 = 400,000 after two.",
+        "Storage of 12,000 is an expense in its period and does not go into inventory.",
+        "Abnormal waste of 7,000 is an expense in its period and does not go into inventory.",
+        "Expense for the period = 30,000 + 12,000 + 7,000 = 49,000, and total expense over two years = 60,000 + 12,000 + 7,000 = 79,000, while inventory stays at 340,000."
       ],
-      note: "The supplier is owed 400,000 at purchase, the 60,000 prepaid interest brings the net liability to 340,000, and it is released at 2,500 a month until it is gone and the net liability reaches 400,000. The storage and waste of 19,000 are expensed in their period, so the expense of the period is 49,000 and the cumulative expense over two years is 79,000, with inventory staying at 340,000."
+      entries: [
+        {
+          title: "Deferred purchase entry",
+          rows: [
+            {
+              side: "Dr",
+              acct: "Inventory",
+              amt: "340,000"
+            },
+            {
+              side: "Cr",
+              acct: "Payables",
+              amt: "340,000"
+            }
+          ]
+        },
+        {
+          title: "Interest at the end of each year",
+          rows: [
+            {
+              side: "Dr",
+              acct: "Finance cost",
+              amt: "30,000"
+            },
+            {
+              side: "Cr",
+              acct: "Payables",
+              amt: "30,000"
+            }
+          ]
+        },
+        {
+          title: "Settlement after two years",
+          rows: [
+            {
+              side: "Dr",
+              acct: "Payables",
+              amt: "400,000"
+            },
+            {
+              side: "Cr",
+              acct: "Cash",
+              amt: "400,000"
+            }
+          ]
+        },
+        {
+          title: "Storage and waste in the same period",
+          rows: [
+            {
+              side: "Dr",
+              acct: "Storage expense",
+              amt: "12,000"
+            },
+            {
+              side: "Dr",
+              acct: "Abnormal waste",
+              amt: "7,000"
+            },
+            {
+              side: "Cr",
+              acct: "Cash (or payables)",
+              amt: "19,000"
+            }
+          ]
+        }
+      ],
+      note: "The 79,000 is not one line: 60,000 of finance cost over two years, and 12,000 of storage and 7,000 of waste that the Standard took out of inventory, while inventory stays at 340,000."
     }
   }
 };

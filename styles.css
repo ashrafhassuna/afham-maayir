@@ -506,6 +506,39 @@ a.brand-mark:hover { color: var(--accent); text-decoration: none; }
 }
 .card-label::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
 
+/* كارت الإجابة السريعة: أول كارت في الموضوع، بيقرأ كإجابة مش كشرح */
+.answer-card {
+  border-color: var(--accent-line-mid);
+  background: var(--accent-soft);
+}
+.answer-card .card-label {
+  color: var(--accent);
+  margin-bottom: var(--s2);
+}
+.answer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.answer-list li {
+  position: relative;
+  padding-inline-start: var(--s4);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.answer-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .sub-label {
   display: flex;
   align-items: center;
