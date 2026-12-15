@@ -44,6 +44,49 @@ window.IFRS15_EN.topics[6] = {
       { q: "Fixed salaries of the sales team:", opts: ["Are an asset amortised over the contract term", "Are an expense of the period because they are not incremental", "Are capitalised if the contract is long", "Are deducted from revenue"], a: 1, why: "An incremental cost is one that would not have been incurred had the contract not been obtained. Fixed salaries are incurred either way, so they are an expense.", ref: "IFRS 15.92" },
       { q: "Costs of fulfilling a contract are recognised as an asset if:", opts: ["They relate to a contract, generate resources for future use, and are expected to be recovered", "Any cost you spend on the contract", "They exceed 10% of the contract value", "The customer approved them"], a: 0, why: "All three conditions together, and provided the cost is not within the scope of another standard such as IAS 2, IAS 16 or IAS 38.", ref: "IFRS 15.95" }
     ]
+  ,
+    practical: {
+      "q": "A commission of 360,000 on a two year contract was paid at signature. How is it recorded, and how is it amortised?",
+      "steps": [
+        "The commission of 360,000 is a cost of obtaining the contract, recorded as an asset and not an expense.",
+        "Monthly amortisation = 360,000 / 24 = 15,000.",
+        "Amortisation for the first year = 15,000 × 12 = 180,000.",
+        "Asset balance at the end of the first year = 360,000 - 180,000 = 180,000."
+      ],
+      "entries": [
+        {
+          "title": "Recording the commission on obtaining the contract",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Contract cost asset",
+              "amt": "360,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Cash",
+              "amt": "360,000"
+            }
+          ]
+        },
+        {
+          "title": "Monthly amortisation",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Cost of sales",
+              "amt": "15,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Contract cost asset",
+              "amt": "15,000"
+            }
+          ]
+        }
+      ],
+      "note": "Where the contract is a year or less, an expedient lets you expense it immediately, provided you apply that consistently to similar contracts."
+    }
   }
 };
 
@@ -87,6 +130,54 @@ window.IFRS15_EN.topics[7] = {
       { q: "The basic difference between a contract asset and a receivable:", opts: ["There is no difference", "A receivable is an unconditional right, while a contract asset is conditional on something other than the passage of time", "A contract asset is never measured", "A receivable is recorded in income"], a: 1, why: "An unconditional right is one where the passage of time alone makes it due (a receivable); anything else is a contract asset.", ref: "IFRS 15.107" },
       { q: "A contract asset is assessed for impairment:", opts: ["There is no assessment", "Under IFRS 9", "Under IAS 2", "Only under IAS 36"], a: 1, why: "The Standard requires a contract asset to be assessed for impairment under IFRS 9, with measurement, presentation and disclosure on the same basis as a financial asset.", ref: "IFRS 15.107" }
     ]
+  ,
+    practical: {
+      "q": "A contract of 900,000: an advance of 200,000 was received, and 40% of the work was performed before the year end. What is recorded in the statements?",
+      "steps": [
+        "The advance of 200,000 is a contract liability until the service is performed.",
+        "Revenue recognised = 900,000 × 40% = 360,000.",
+        "After offsetting the liability = 360,000 - 200,000 = 160,000 contract asset.",
+        "The liability clears, and the remainder is presented as a contract asset, not as a receivable."
+      ],
+      "entries": [
+        {
+          "title": "Recording the advance received",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Cash",
+              "amt": "200,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Contract liability",
+              "amt": "200,000"
+            }
+          ]
+        },
+        {
+          "title": "Recording the revenue",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Contract liability",
+              "amt": "200,000"
+            },
+            {
+              "side": "Dr",
+              "acct": "Contract asset",
+              "amt": "160,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Revenue",
+              "amt": "360,000"
+            }
+          ]
+        }
+      ],
+      "note": "A contract asset is not a receivable: the conditions for invoicing are not yet met. Once the invoice is issued it becomes a receivable."
+    }
   }
 };
 
@@ -126,5 +217,38 @@ window.IFRS15_EN.topics[8] = {
       { q: "Revenue from contracts with customers is disclosed:", opts: ["Combined with other income", "Separately from any other source of revenue", "Net of expenses", "In the notes only"], a: 1, why: "The Standard requires revenue from contracts with customers to be disclosed separately from other sources of revenue, and impairment losses on receivables and contract assets separately as well.", ref: "IFRS 15.113" },
       { q: "The disclosure of remaining performance obligations includes:", opts: ["The aggregate transaction price allocated to unperformed obligations and when it is expected to be recognised", "The value of inventory", "The number of employees", "Selling expenses"], a: 0, why: "The disclosure includes the aggregate amount remaining and an explanation of when it will be recognised, either in quantitative time bands or as qualitative information.", ref: "IFRS 15.120" }
     ]
+  ,
+    practical: {
+      "q": "A contract of 1,500,000: 600,000 of it was performed before the year end, invoices of 450,000 were issued against it, and there is a contract liability of 250,000 from advances. What do you disclose, and for how much?",
+      "steps": [
+        "Revenue recognised = 600,000, and what has not been invoiced yet = 600,000 - 450,000 = 150,000 contract asset.",
+        "Remaining performance obligation = 1,500,000 - 600,000 = 900,000.",
+        "The contract is presented net at contract level: a contract asset of 150,000 against a liability of 250,000 on the same contract.",
+        "Net contract position = 250,000 - 150,000 = 100,000 liability."
+      ],
+      "entries": [
+        {
+          "title": "Recording revenue before the invoice is issued",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Receivable",
+              "amt": "450,000"
+            },
+            {
+              "side": "Dr",
+              "acct": "Contract asset",
+              "amt": "150,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Revenue",
+              "amt": "600,000"
+            }
+          ]
+        }
+      ],
+      "note": "The disclosure covers the revenue breakdown, the contract balances and their movement, the remaining obligation of 900,000 with when it is expected to be recognised, and the judgements that involve estimates. In the statement of financial position it is presented net for each contract: a liability of 100,000."
+    }
   }
 };

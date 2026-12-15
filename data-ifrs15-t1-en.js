@@ -37,6 +37,39 @@ window.IFRS15_EN.topics[0] = {
       { q: "A party that shares the risks and benefits of developing an asset with the company: is it a customer?", opts: ["Yes, any party that contracts and receives money is a customer", "No, because it does not obtain the output of ordinary activities", "Yes, if the contract is in writing", "No, unless it paid a deposit"], a: 1, why: "A customer contracts to obtain goods or services that are the output of ordinary activities. A party sharing risks and benefits is not a customer.", ref: "IFRS 15.6" },
       { q: "An oral contract with a customer created enforceable rights and obligations. How is it treated?", opts: ["No revenue until it is written and signed", "It is treated as a contract and the Standard applies to it", "It is always recorded as deferred revenue", "It is recorded only if there is a deposit"], a: 1, why: "Contracts may be written, oral, or implied by customary business practices, and what matters is legal enforceability.", ref: "IFRS 15.10" }
     ]
+  ,
+    practical: {
+      "q": "A company leases equipment to a third party for an annual rent of 240,000, provides maintenance services to the same customer for 360,000 a year, and takes 100,000 as its share of the profit of a joint arrangement with a property developer. What is recorded as revenue under IFRS 15, and what falls outside it?",
+      "steps": [
+        "The equipment rent of 240,000 is not revenue under IFRS 15: leases fall under IFRS 16, and the amount is recorded as lease income.",
+        "The maintenance services of 360,000 are the revenue this Standard governs.",
+        "The profit share of 100,000 is not revenue: that party is not a customer, because it shares the risks and benefits.",
+        "Total collected from the customer = 240,000 + 360,000 = 600,000, of which 360,000 is revenue under this Standard."
+      ],
+      "entries": [
+        {
+          "title": "Recording the amount due from the customer",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Receivable",
+              "amt": "600,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Service revenue",
+              "amt": "360,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Lease income",
+              "amt": "240,000"
+            }
+          ]
+        }
+      ],
+      "note": "The profit share of 100,000 goes to the investment in the joint arrangement, not to revenue. The lease has its own standard and the maintenance has its own."
+    }
   }
 };
 
@@ -77,6 +110,55 @@ window.IFRS15_EN.topics[1] = {
       { q: "A contract met the five conditions. When do you reassess them?", opts: ["At the end of every financial period", "Only if there is evidence of a significant change in the facts", "Every month", "Never"], a: 1, why: "The assessment is made at the start of the contract and is only revisited where there is evidence of a significant change, such as a deterioration in the customer's ability to pay.", ref: "IFRS 15.13" },
       { q: "A modification added a distinct good at its stand-alone selling price. How is it treated?", opts: ["As a separate contract", "As terminating the old contract and starting a new one", "As a cumulative adjustment to revenue", "No accounting adjustment"], a: 0, why: "Where the modification adds distinct goods or services at a price that reflects stand-alone selling price, it is treated as a separate contract. Otherwise it is a termination and new start, or a cumulative adjustment depending on whether the remainder is distinct.", ref: "IFRS 15.20" }
     ]
+  ,
+    practical: {
+      "q": "A customer agreed a work order of 600,000, but neither party had signed or committed to it, and paid 150,000 in January. The contract was signed in March and the work was delivered in full that same month. In June the customer added distinct goods of 200,000 at their stand-alone selling price. What is recorded in January, and what is recorded in March?",
+      "steps": [
+        "The 150,000 paid in January is not revenue: before signature neither party was committed, so the conditions in IFRS 15.10 were not met and the amount is recorded as a liability.",
+        "After signature in March the contract is 600,000: the 150,000 liability is released, and the remaining 450,000 becomes a receivable.",
+        "Revenue recognised = 150,000 + 450,000 = 600,000.",
+        "The June modification of 200,000 for distinct goods at stand-alone price is a separate contract, recorded on its own.",
+        "Total revenue across the two contracts = 600,000 + 200,000 = 800,000."
+      ],
+      "entries": [
+        {
+          "title": "Recording the payment before the contract is signed",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Cash",
+              "amt": "150,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Contract liability",
+              "amt": "150,000"
+            }
+          ]
+        },
+        {
+          "title": "Recording revenue after performance",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Contract liability",
+              "amt": "150,000"
+            },
+            {
+              "side": "Dr",
+              "acct": "Receivable",
+              "amt": "450,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Revenue",
+              "amt": "600,000"
+            }
+          ]
+        }
+      ],
+      "note": "If the customer's ability to pay deteriorates after signature, you reassess probable collection for the remaining goods only, not the whole contract from the start."
+    }
   }
 };
 
@@ -117,5 +199,33 @@ window.IFRS15_EN.topics[2] = {
       { q: "Set-up activities such as preparing the customer's file before the service starts:", opts: ["Are a separate performance obligation with revenue of their own", "Are not a performance obligation because they do not transfer a service at the time they are performed", "Are always deferred revenue", "Are a deferred expense"], a: 1, why: "Activities that do not transfer a good or service to the customer are not performance obligations, such as administrative set-up work.", ref: "IFRS 15.25" },
       { q: "A good or service is distinct when:", opts: ["The customer can benefit from it on its own or with available resources, and the promise to transfer it is separately identifiable in the context of the contract", "It appears on the price list", "It is delivered on a fixed date", "It is profitable"], a: 0, why: "Both conditions together: capable of being distinct (the customer can benefit from it) and distinct within the context of the contract.", ref: "IFRS 15.27" }
     ]
+  ,
+    practical: {
+      "q": "A contract of 1,000,000 covers 100 units at 5,000 each, installation at 200,000, and two years of maintenance at 300,000, and each of them is distinct. How many performance obligations are there, and how much revenue is recognised once the units and the installation are delivered?",
+      "steps": [
+        "Value of the units = 100 × 5,000 = 500,000.",
+        "Total contract = 500,000 + 200,000 + 300,000 = 1,000,000.",
+        "Three performance obligations: the units (a series of similar items delivered on the same pattern = one obligation), the installation, and the maintenance.",
+        "Revenue once the units and the installation are delivered = 500,000 + 200,000 = 700,000, and the maintenance of 300,000 over the two years."
+      ],
+      "entries": [
+        {
+          "title": "Revenue after the units and the installation are delivered",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Contract asset",
+              "amt": "700,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Revenue",
+              "amt": "700,000"
+            }
+          ]
+        }
+      ],
+      "note": "If the installation significantly modified the unit, it would merge with it into one obligation and revenue would wait until the installation was finished."
+    }
   }
 };

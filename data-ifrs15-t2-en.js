@@ -43,6 +43,35 @@ window.IFRS15_EN.topics[3] = {
       { q: "A contract has two possible outcomes: either a bonus of 100,000 or nothing. The most appropriate way to estimate variable consideration is:", opts: ["Expected value", "Most likely amount", "The arithmetic average of the two", "Always zero"], a: 1, why: "The most likely amount suits a contract with two possible outcomes, while the expected value suits a large number of similar contracts.", ref: "IFRS 15.53" },
       { q: "Variable consideration enters the transaction price:", opts: ["At its full estimated amount", "Only to the extent that it is highly probable there will be no significant reversal of cumulative revenue", "At 50% always", "Only after actual collection"], a: 1, why: "The constraint on variable consideration: it is included only to the extent it is highly probable there will be no significant reversal of cumulative revenue when the uncertainty is resolved.", ref: "IFRS 15.56" }
     ]
+  ,
+    practical: {
+      "q": "A contract of 1,000,000 carries a performance bonus of 200,000 at a 70% probability and a late-delivery penalty of 100,000 at a 30% probability. The entity has done this work for this customer before, and on that history it concludes that it is highly probable that no significant reversal of cumulative revenue will occur on the bonus. Work out the transaction price.",
+      "steps": [
+        "Expected bonus = 200,000 × 70% = 140,000.",
+        "Expected penalty = 100,000 × 30% = 30,000.",
+        "Expected value of the variable consideration = 140,000 - 30,000 = 110,000.",
+        "The constraint in IFRS 15.56 applies to that estimate: only the amount for which it is highly probable that no significant reversal will occur is included. Here the entity has concluded, on its history with this customer, that the condition is met, so the full 110,000 is included. Had it concluded otherwise, the amount included would be lower, and that judgement would have to be disclosed.",
+        "Transaction price = 1,000,000 + 110,000 = 1,110,000, and the entry is for 1,110,000."
+      ],
+      "entries": [
+        {
+          "title": "Recording revenue when the obligation is performed",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Contract asset",
+              "amt": "1,110,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Revenue",
+              "amt": "1,110,000"
+            }
+          ]
+        }
+      ],
+      "note": "Two steps in order: first the estimate of 110,000, then the constraint, which guards against a downward correction of revenue already recognised. The judgement is what decides the number, not the arithmetic, and it is reassessed each period."
+    }
   }
 };
 
@@ -91,6 +120,49 @@ window.IFRS15_EN.topics[5] = {
       { q: "Which of these makes performance over time?", opts: ["The customer consumes the benefit as performance occurs", "The invoice is issued monthly", "The contract is annual", "The customer paid a deposit"], a: 0, why: "Performance is over time where the customer receives and consumes the benefit while performance occurs, or performance creates an asset the customer controls, or the asset has no alternative use and there is an enforceable right to payment.", ref: "IFRS 15.35" },
       { q: "The indicators of transferred control at a point in time do not include:", opts: ["A present right to payment", "Legal title", "Physical possession and customer acceptance", "A sales order signed inside the system"], a: 3, why: "The indicators are the right to payment, legal title, possession, the risks and rewards of ownership, and acceptance. An internal order signature is not an indicator that control passed to the customer.", ref: "IFRS 15.38" }
     ]
+  ,
+    practical: {
+      "q": "A contract of 1,800,000, costs incurred of 300,000, and total estimated costs of 1,200,000. Recognise the revenue on the costs incurred basis and record the cost.",
+      "steps": [
+        "Percentage of completion = 300,000 / 1,200,000 = 25%.",
+        "Revenue recognised = 1,800,000 × 25% = 450,000.",
+        "Cost of sales matched to the revenue = 300,000.",
+        "Gross profit = 450,000 - 300,000 = 150,000."
+      ],
+      "entries": [
+        {
+          "title": "Revenue recognised over time",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Contract asset",
+              "amt": "450,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Revenue",
+              "amt": "450,000"
+            }
+          ]
+        },
+        {
+          "title": "Cost of sales",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Cost of sales",
+              "amt": "300,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Contract cost",
+              "amt": "300,000"
+            }
+          ]
+        }
+      ],
+      "note": "That percentage is costs incurred over the total estimate, and it is updated each period with any change in estimate, with revenue moving with it."
+    }
   }
 };
 
@@ -134,5 +206,34 @@ window.IFRS15_EN.topics[4] = {
       { q: "If the stand-alone selling price is not observable, the company:", opts: ["Allocates equally", "Estimates a price that achieves the allocation objective using the available information and maximising observable inputs", "Uses cost only", "Defers recognition"], a: 1, why: "The estimate must achieve the allocation objective, using all reasonably available information, maximising observable inputs, and applying the method consistently.", ref: "IFRS 15.78" },
       { q: "How is a discount in the contract allocated?", opts: ["Proportionally across all performance obligations, unless there is observable evidence that it relates to specific obligations", "To the most expensive obligation", "It is not allocated at all", "To the last performance obligation"], a: 0, why: "The default is a proportional allocation of the discount across all performance obligations, unless there is observable evidence that the entire discount relates to one or more but not all of the obligations.", ref: "IFRS 15.81" }
     ]
+  ,
+    practical: {
+      "q": "A contract of 1,200,000 covers three items whose stand-alone selling prices are 500,000, 700,000 and 300,000. Allocate the contract price, and record revenue for the first two items once they are delivered.",
+      "steps": [
+        "Total stand-alone selling prices = 500,000 + 700,000 + 300,000 = 1,500,000.",
+        "First item's share = 500,000 / 1,500,000 × 1,200,000 = 400,000.",
+        "Second item's share = 700,000 / 1,500,000 × 1,200,000 = 560,000.",
+        "Third item's share = 300,000 / 1,500,000 × 1,200,000 = 240,000.",
+        "Total allocated = 400,000 + 560,000 + 240,000 = 1,200,000."
+      ],
+      "entries": [
+        {
+          "title": "Revenue for the first and second items",
+          "rows": [
+            {
+              "side": "Dr",
+              "acct": "Contract asset",
+              "amt": "960,000"
+            },
+            {
+              "side": "Cr",
+              "acct": "Revenue",
+              "amt": "960,000"
+            }
+          ]
+        }
+      ],
+      "note": "The 300,000 discount was spread in proportion to selling prices, not equally, because each item takes its share of the market price."
+    }
   }
 };
