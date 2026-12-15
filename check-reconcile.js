@@ -340,6 +340,7 @@ function checkSection(section, where) {
 
   /* 1. entries balance (topic entries and the practical answer) */
   checkEntries(section.entries, "entries", where);
+  checkEntries(section.concept, "concept", where);
   if (section.quiz && section.quiz.practical) {
     const pr = section.quiz.practical;
     checkEntries(pr.entries, "entries", where + " practical");
@@ -350,7 +351,7 @@ function checkSection(section, where) {
 
   /* 3. every entry figure comes from the example */
   const exampleFigures = derivable(figuresIn(bodyText));
-  const allEntries = (section.entries || []).concat(
+  const allEntries = (section.entries || []).concat(section.concept || []).concat(
     section.quiz && section.quiz.practical ? section.quiz.practical.entries || [] : []
   );
   allEntries.forEach(function (entry) {

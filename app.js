@@ -837,8 +837,11 @@
     var hasEntries = !!(tp.entries && tp.entries.length);
     var hasPract = !!(tp.quiz.practical && tp.quiz.practical.q);
     if (hasEntries) {
+      var conceptBlocks = (tp.concept || []).map(function (b) {
+        return '<div class="card">' + entriesHtml([b]) + "</div>";
+      }).join("");
       secs.push({ id: "entry", chip: L("sec_entry"), title: L("sec_entry"),
-        body: '<div class="card">' + entriesHtml(tp.entries) + "</div>" });
+        body: '<div class="card">' + entriesHtml(tp.entries) + "</div>" + conceptBlocks });
     } else if (hasPract) {
       secs.push({ id: "entry", chip: L("sec_entry"), title: L("sec_entry"),
         body: '<div class="card"><p class="prof-lead">' + L("entry_empty") + "</p>" +

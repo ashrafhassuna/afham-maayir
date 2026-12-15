@@ -18,7 +18,7 @@ window.IAS2_EN.topics[3] = {
     "Inventory = 340,000, and the supplier is owed 340,000 on the purchase date. The 60,000 is not in inventory, because you have not yet paid for the time: 30,000 of interest accrues each year, and the payable reaches 400,000 at the end of the two years.",
     "The 60,000 is spread as interest over the two years: 30,000 a year (straight line; for more precision, the effective interest rate on the remaining balance). It is a finance expense each year through an accrual entry, not inventory, and the payable rises by 30,000 a year until it reaches 400,000.",
     "12,000 + 7,000 = 19,000. The expense of one year is 30,000 finance cost plus 19,000 = 49,000, and the cumulative expense over the two years is 60,000 + 19,000 = 79,000. The table closes on 340,000 inventory and 79,000 over the two years, and the 79,000 is not one item: 60,000 finance cost over the two years, and 12,000 storage plus 7,000 waste that the Standard keeps out of inventory. The entry is where the split happens, which is why inventory stays at 340,000.",
-    "Three moments in any transaction: the purchase or the incurrence, the accrual, and the settlement. Cash purchase: Dr Inventory 340,000 / Cr Cash 340,000. Deferred purchase: Dr Inventory 340,000 / Cr Payables 340,000, then the interest accrual each year Dr Finance cost 30,000 / Cr Payables 30,000, and finally the settlement Dr Payables 400,000 / Cr Cash 400,000. An expense follows the same logic: Dr Expense / Cr Payable when it is incurred, then Dr Payable / Cr Cash when it is paid. What sits in the statement of financial position is what is still owed at that date, not the total that will eventually be paid.",
+    "Every transaction has three moments: the purchase or the incurrence, the accrual, and the settlement. What sits in the statement of financial position is what is still owed at that date, not the total that will eventually be paid. See it in the four entries below.",
     "IAS 23: where the inventory itself is a qualifying asset (it takes a long time to get ready for sale or use), borrowing costs are capitalised into its cost. That is a separate rule from the deferred purchase in IAS 2.18, which stays interest over the financing period.",
     "Any other cost: if it served bringing the goods to their present location and condition it goes into cost, otherwise it is an expense. Storage between stages is cost, storage after completion is an expense. Abnormal waste, administrative costs and selling costs are always an expense. And interest on a deferred purchase is a finance expense, not the cost of goods."
   ],
@@ -64,6 +64,42 @@ window.IAS2_EN.topics[3] = {
       { side: "Cr", acct: "Cash (or payables)", amt: "19,000" }
     ],
     note: "Storage and waste are expensed in their period and never enter inventory, so inventory stays at 340,000. If they are charged by the goods supplier, the credit goes to payables instead of cash."
+  }],
+  concept: [{
+    title: "Moment 1: cash purchase",
+    rows: [
+      { side: "Dr", acct: "Inventory", amt: "340,000" },
+      { side: "Cr", acct: "Cash", amt: "340,000" }
+    ],
+    note: "Inventory comes in and cash goes out, with no liability left on the company."
+  }, {
+    title: "Moments 1 and 2: deferred purchase",
+    rows: [
+      { side: "Dr", acct: "Inventory", amt: "340,000" },
+      { side: "Cr", acct: "Payables", amt: "340,000" }
+    ],
+    note: "The liability is 340,000 on the purchase date, then the interest accrues each year: Dr Finance cost 30,000 / Cr Payables 30,000, until the supplier is owed 400,000."
+  }, {
+    title: "Moment 3: settlement",
+    rows: [
+      { side: "Dr", acct: "Payables", amt: "400,000" },
+      { side: "Cr", acct: "Cash", amt: "400,000" }
+    ],
+    note: "The liability closes and cash falls by the amount agreed."
+  }, {
+    title: "Any expense: when it is incurred",
+    rows: [
+      { side: "Dr", acct: "Storage expense", amt: "12,000" },
+      { side: "Cr", acct: "Payables", amt: "12,000" }
+    ],
+    note: "The expense is recognised as soon as it is incurred, and the liability is recorded at the same moment."
+  }, {
+    title: "Any expense: when it is paid",
+    rows: [
+      { side: "Dr", acct: "Payables", amt: "12,000" },
+      { side: "Cr", acct: "Cash", amt: "12,000" }
+    ],
+    note: "When you pay, the liability closes and cash falls, and the expense is not recorded a second time."
   }],
   reality: {
     problems: [
