@@ -18,6 +18,7 @@ window.IAS2_EN.topics[3] = {
     "Inventory = 340,000, and the supplier is owed 340,000 on the purchase date. The 60,000 is not in inventory, because you have not yet paid for the time: 30,000 of interest accrues each year, and the payable reaches 400,000 at the end of the two years.",
     "The 60,000 is spread as interest over the two years: 30,000 a year (straight line; for more precision, the effective interest rate on the remaining balance). It is a finance expense each year through an accrual entry, not inventory, and the payable rises by 30,000 a year until it reaches 400,000.",
     "12,000 + 7,000 = 19,000. The expense of one year is 30,000 finance cost plus 19,000 = 49,000, and the cumulative expense over the two years is 60,000 + 19,000 = 79,000. The table closes on 340,000 inventory and 79,000 over the two years, and the 79,000 is not one item: 60,000 finance cost over the two years, and 12,000 storage plus 7,000 waste that the Standard keeps out of inventory. The entry is where the split happens, which is why inventory stays at 340,000.",
+    "Three moments in any transaction: the purchase or the incurrence, the accrual, and the settlement. Cash purchase: Dr Inventory 340,000 / Cr Cash 340,000. Deferred purchase: Dr Inventory 340,000 / Cr Payables 340,000, then the interest accrual each year Dr Finance cost 30,000 / Cr Payables 30,000, and finally the settlement Dr Payables 400,000 / Cr Cash 400,000. An expense follows the same logic: Dr Expense / Cr Payable when it is incurred, then Dr Payable / Cr Cash when it is paid. What sits in the statement of financial position is what is still owed at that date, not the total that will eventually be paid.",
     "IAS 23: where the inventory itself is a qualifying asset (it takes a long time to get ready for sale or use), borrowing costs are capitalised into its cost. That is a separate rule from the deferred purchase in IAS 2.18, which stays interest over the financing period.",
     "Any other cost: if it served bringing the goods to their present location and condition it goes into cost, otherwise it is an expense. Storage between stages is cost, storage after completion is an expense. Abnormal waste, administrative costs and selling costs are always an expense. And interest on a deferred purchase is a finance expense, not the cost of goods."
   ],
@@ -32,6 +33,7 @@ window.IAS2_EN.topics[3] = {
     "Step 1: inventory at the cash price",
     "Step 2: interest over the financing period",
     "Step 3: the 79,000 is not one thing",
+    "Three moments in any transaction",
     "IAS 23: when inventory is a qualifying asset",
     "What to take away"
   ],
