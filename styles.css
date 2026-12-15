@@ -836,7 +836,7 @@ a.brand-mark:hover { color: var(--accent); text-decoration: none; }
   border-radius: var(--r2);
   padding: var(--s3) var(--s4);
 }
-.calc-grid .k { font-size: var(--fs-sm); color: var(--dim); line-height: 1.7; }
+.calc-grid .k { font-size: var(--fs-sm); color: var(--dim); line-height: 1.7; min-width: 0; }
 .calc-grid .v {
   font-family: var(--mono);
   font-size: var(--fs-sm);
@@ -844,7 +844,9 @@ a.brand-mark:hover { color: var(--accent); text-decoration: none; }
   direction: ltr;
   unicode-bidi: isolate;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 14ch;
 }
 .calc-total { grid-column: 1 / -1; height: 1px; background: var(--line); margin: var(--s1) 0; }
 .calc-grid .k.tot { color: var(--accent); font-weight: 600; }

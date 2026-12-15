@@ -8,17 +8,46 @@ window.IAS2_EN.topics[0] = {
   episode: { n: 1, name: "Scope and definitions", video: "1xNdD6MjUkWAyN-mjyG7ihy1LvgZl2EwE" },
   paras: ["IAS 2.6", "IAS 2.9"],
   explain: [
-    "Under the Standard, inventory is not just anything you keep in a store. It is an asset of only three kinds: goods held for sale in the ordinary course of business; production still in process that is intended for sale; or materials and supplies to be consumed in production or in providing a service. If an asset falls outside those three, it is not inventory, even if it is sitting in the warehouse.",
-    "Net realisable value (NRV) is worked out like this: the estimated selling price in the ordinary course of business, less the estimated costs of completion, less the estimated costs necessary to make the sale. In other words, the amount you will actually collect after you finish production and pay the selling costs.",
-    "Fair value is something else entirely, and IFRS 13 governs it: the price you would receive to sell the asset in an orderly transaction between market participants at the measurement date. NRV is tied to the company itself and to its own costs, while fair value is tied to the market. They are not substitutes for each other.",
-    "And the measurement rule leaves no choice. Inventory is measured at the lower of cost and net realisable value, at every reporting date, not once at the end of the year."
+    "Picture yourself in the warehouse at year end, counting. Someone asks: is everything in this room inventory? No. Some of it is a fixed asset, some of it is not yours at all, and some of it really is inventory. The Standard does not ask where the thing is. It asks what it is and what it is for, and on that basis puts it in one of three buckets.",
+    "Inventory is one of three things only: goods held for sale in your ordinary business; production still in process that is meant to be sold; or materials and supplies to be consumed in production or in providing a service. Take a bakery: flour and sugar (materials), dough proving (work in progress), bread on the shelf (finished goods). All three are inventory, each at a different stage.",
+    "Machine spare parts, consumables, samples, and goods you hold on consignment that are not yours. All of them are sitting in the warehouse, and none of them is inventory. Spare parts are a fixed asset if they serve more than one period, and consignment goods are inventory for their owner, not for you. The first check in any audit is sorting the warehouse into those three buckets.",
+    "You have a phone you want to sell for 1,000. But you must repair it for 100 and pay a 50 selling commission. What stays with you is 850. That is exactly net realisable value (NRV): the estimated selling price, less the cost of completion, less the cost necessary to make the sale.",
+    "A selling price is a hope; NRV is money that arrives. The gap between them is the work still to be done and the costs still to be paid to make the sale. That is why the Standard measures at NRV and not at the price on the shelf label.",
+    "Fair value (governed by IFRS 13) is the price you would receive to sell the asset in an orderly transaction between market participants at the measurement date. It is the market price between a willing seller and a willing buyer, not your own price after your own costs. NRV is about you and your costs; fair value is about the market. They are not substitutes, and you cannot calculate one and call it the other.",
+    "Inventory is measured at the lower of cost and net realisable value. That line is the whole rule: if cost is lower, leave it; if NRV is lower, write it down. No choice, and no argument about the going concern basis.",
+    "At every reporting date, not once at the end of the year. That means quarterly and half-yearly too. The reason is simple: prices move, and a cost that was sound in March can be too high in September.",
+    "Someone says: cost 120, selling price 150, so there is a 30 profit and no need for any write-down. Wait. You still have to spend 25 to finish the product and 15 to sell it. So what reaches your pocket is 110, below the cost of 120.",
+    "NRV = expected selling price 150 - cost of completion 25 - cost of sale 15 = 110 per unit.",
+    "Cost is 120 and NRV is 110. Cost is higher, so inventory is written down to 110, and the 10 per unit is a loss in the same period. Holding 1,000 units? The write-down is 10,000, and inventory stands at 110,000 instead of 120,000.",
+    "Inventory is not everything in the warehouse, it is three kinds only. Measurement is at the lower of cost and NRV, at every reporting date. NRV is the selling price less the cost of completion and the cost of sale. Fair value is something else entirely. And when NRV falls below cost, the difference is a loss now, not when you sell."
   ],
-  explainHeads: ["What counts as inventory", "Net realisable value (NRV)", "Fair value", "The measurement rule"],
+  explainHeads: [
+    "Standing on the warehouse floor",
+    "The three buckets that count as inventory",
+    "Things that look like inventory but are not",
+    "NRV: the number that actually reaches your pocket",
+    "Why NRV and not the selling price?",
+    "Fair value: a completely different number",
+    "The rule you measure with",
+    "When does the rule apply?",
+    "The example: a product that costs 120 and sells for 150",
+    "Step 1: work out NRV",
+    "Step 2: compare with cost and write down",
+    "What to take away"
+  ],
   calc: {
-    title: "How to work out NRV per unit",
-    rows: [["Estimated selling price", "150"], ["Less costs of completion", "− 25"], ["Less costs of sale", "− 15"]],
-    total: ["NRV per unit", "110"]
+    title: "The example on one screen",
+    rows: [["1) Cost per unit", "120"], ["2) Expected selling price", "150"], ["3) Less cost of completion", "− 25"], ["4) Less cost of sale", "− 15"], ["5) NRV per unit = 150 - 25 - 15", "110"], ["6) Is cost above NRV?", "Yes, there is a write-down"], ["7) Write-down per unit = 120 - 110", "10"], ["8) Total write-down on 1,000 units", "10,000"]],
+    total: ["Inventory stands at 1,000 x 110", "110,000"]
   },
+  entries: [{
+    title: "Write-down entry (1,000 units)",
+    rows: [
+      { side: "Dr", acct: "Inventory write-down loss", amt: "10,000" },
+      { side: "Cr", acct: "Inventory", amt: "10,000" }
+    ],
+    note: "First line: the loss, recorded as an expense in the period the gap appears, not when the sale happens. Second line: the carrying amount of inventory itself comes down from 120,000 to 110,000. If the gap reverses later because the price recovers, it goes back as a reduction of the same expense, not as revenue."
+  }],
   reality: {
     problems: [
       { t: "Items in the warehouse that are not inventory", b: "Spare parts for equipment, consumables, samples, and goods you hold on consignment that are not yours. The Standard judges an asset by its nature and its purpose, not by where it is sitting. The first check in any audit is sorting what is in the warehouse: what is inventory, what is a fixed asset, and what is not yours at all." },
@@ -60,20 +89,45 @@ window.IAS2_EN.topics[1] = {
   episode: { n: 2, name: "Cost of purchase", video: "1Sm0WRH_mir3UgHlj8r7ae2_Vp0ZPJIuX" },
   paras: ["IAS 2.11"],
   explain: [
-    "Cost of purchase = the invoice price, plus customs duties, plus non-refundable taxes, plus transport, handling and any cost directly attributable to acquiring the goods. It is not the invoice price on its own.",
-    "Trade discounts, rebates and similar items are deducted from cost, not recorded as income. The discount you get from the supplier reduces what you paid for the goods, so it reduces cost.",
-    "And tax you will recover from the tax authority is not part of cost and not an expense: it sits in the tax account. Only what you will not recover goes into cost.",
-    "Example from the episode: an invoice of 100,000, a trade discount of 5,000, customs of 10,000, and transport of 5,000 paid in cash. Cost of purchase = 95,000 + 15,000 = 110,000."
+    "The supplier's invoice arrives for 100,000, and the accountant books it as the cost of the goods and closes the file. A month later the warehouse manager says: this stock cost us more than that. Who is right? Both. The invoice is the starting point, not the cost.",
+    "Customs, non-refundable taxes, transport and handling, and anything directly attributable to getting the goods in. All of it is charged to the cost of purchase. Think of buying a car from abroad: its price plus shipping plus customs is what it cost you, not the number on the paper.",
+    "Ask yourself: if the goods had never arrived, would I still have paid this? If the answer is no, it belongs to the cost of the goods. Freight, insurance on the shipment, handling and unloading, customs clearance fees, buying agent commission. And if the answer is yes (administrative salaries, warehouse rent, advertising, general travel for the purchasing team), it is an expense, not cost.",
+    "A 5% trade discount means you paid less, so the goods cost you less. You cannot record it as income or as discount received. That mistake leaves inventory higher than it is and gross profit better than reality, and the difference shows up all at once when you sell.",
+    "VAT you will recover from the tax authority is not part of cost and not an expense: it sits in the tax account until you reclaim it. Only what you will not recover goes into cost. The rule: cost is the money that will not come back to you.",
+    "Invoice 100,000, trade discount 5,000, customs 10,000, transport to the warehouse 5,000 paid in cash. Let us work it out slowly, step by step.",
+    "100,000 - 5,000 = 95,000. That is what you actually owe the supplier after the discount.",
+    "Customs 10,000 + transport 5,000 = 15,000. That is paid to someone else (customs and the carrier), it is not on the supplier's invoice, and it is still part of the cost of the goods because it is what got them in.",
+    "95,000 + 15,000 = 110,000. With 1,000 units, the unit cost is 110 and not 100. The 10 per unit across 1,000 units is 10,000 that would have vanished if you had stopped at the invoice.",
+    "Storage of 3,000 once the goods are ready, and administrative expenses of 4,000: both are expenses of the period, not inventory. Charge them and inventory is inflated, profit looks better than it is, and the loss turns up all at once later.",
+    "Cost = the invoice less discounts, plus customs and non-refundable taxes, plus transport, handling and anything directly attributable. Recoverable tax stays out. And what you would have paid even if the goods never arrived stays out of cost too."
   ],
-  explainHeads: ["What makes up the cost of purchase", "Trade discounts and rebates", "Tax you will recover", "The episode example"],
+  explainHeads: [
+    "The invoice arrived, and the story is not over",
+    "Costs you pay that belong to the goods",
+    "The question that settles directly attributable",
+    "A discount reduces cost, it is not income",
+    "Tax you will recover is not cost",
+    "The episode example, slowly",
+    "Step 1: start from the invoice and take off the discount",
+    "Step 2: add what you paid to get the goods in",
+    "Step 3: add them up",
+    "Step 4: see what does not belong in cost",
+    "What to take away"
+  ],
   calc: {
-    title: "Building the cost in the example",
-    rows: [["Invoice price", "100,000"], ["Less trade discount 5%", "− 5,000"], ["Plus non-refundable customs", "+ 10,000"], ["Plus transport to the warehouse", "+ 5,000"]],
-    total: ["Cost of purchase", "110,000"]
+    title: "The example on one screen",
+    rows: [["1) Invoice price", "100,000"], ["2) Less trade discount 5%", "− 5,000"], ["3) Net owed to the supplier", "95,000"], ["4) Plus non-refundable customs", "+ 10,000"], ["5) Plus transport to the warehouse", "+ 5,000"], ["6) Cost of purchase", "110,000"], ["7) Number of units", "1,000"], ["8) Cost per unit = 110,000 / 1,000", "110"], ["9) Storage 3,000 and administrative expenses 4,000", "Expense, not inventory"]],
+    total: ["Total cost of purchase", "110,000"]
   },
-  entries: [
-    { title: "The entry in the example", rows: [{ side: "Dr", acct: "Inventory", amt: "110,000" }, { side: "Cr", acct: "Payables", amt: "95,000" }, { side: "Cr", acct: "Cash", amt: "15,000" }], note: "Inventory was recorded at the full cost, the supplier was settled net of the discount, and the cash paid for customs and transport went into inventory instead of expense." }
-  ],
+  entries: [{
+    title: "Purchase entry (same example)",
+    rows: [
+      { side: "Dr", acct: "Inventory", amt: "110,000" },
+      { side: "Cr", acct: "Payables", amt: "95,000" },
+      { side: "Cr", acct: "Cash", amt: "15,000" }
+    ],
+    note: "First line: inventory at the full cost of 110,000 (95,000 + 15,000). Second line: the supplier is settled net of the discount at 95,000. Third line: the 15,000 paid in cash for customs and transport came out of inventory and not out of expense. Record it as an expense and inventory is understated while profit in the year of purchase looks higher than it is."
+  }],
   reality: {
     problems: [
       { t: "Trade discount recorded as income", b: "A common mistake: the discount goes to an income account or to 'discount received', so inventory is overstated and gross profit looks better than it is. The Standard is clear: a discount reduces cost." },
