@@ -120,56 +120,7 @@ window.IAS2_EN.topics[3] = {
       ]
     }
   ],
-  concept: [
-    {
-      title: "Moment 1: purchase",
-      rows: [
-        {
-          side: "Dr",
-          acct: "Inventory",
-          amt: "340,000"
-        },
-        {
-          side: "Cr",
-          acct: "Payables",
-          amt: "340,000"
-        }
-      ],
-      note: "Inventory came in at 340,000 and the liability is 340,000. The 60,000 is not part of the price of the goods."
-    },
-    {
-      title: "Moment 2: interest accrues",
-      rows: [
-        {
-          side: "Dr",
-          acct: "Finance cost",
-          amt: "30,000"
-        },
-        {
-          side: "Cr",
-          acct: "Payables",
-          amt: "30,000"
-        }
-      ],
-      note: "Recorded at the end of each of the two years, so the liability grows to 400,000."
-    },
-    {
-      title: "Moment 3: settlement",
-      rows: [
-        {
-          side: "Dr",
-          acct: "Payables",
-          amt: "400,000"
-        },
-        {
-          side: "Cr",
-          acct: "Cash",
-          amt: "400,000"
-        }
-      ],
-      note: "The liability clears and cash falls by 400,000, and the whole 60,000 has become finance cost over the two years."
-    }
-  ],
+
   reality: {
     problems: [
       {
