@@ -1,17 +1,9 @@
-# افهم معايير
+![افهم معايير — اللابتوب](docs/screens/panel-01-desktop-home.png)
 
-شرح معايير المحاسبة الدولية ببساطة: النص الرسمي، شرح عملي بالأرقام، أسئلة، وامتحان كامل.
+![افهم معايير — الشرح](docs/screens/panel-02-desktop-topic.png)
 
-**IAS 2 · المخزون** و **IFRS 15 · الإيراد** — عربي وإنجليزي · موبايل الأول · وضع ليلي ونهاري
+![افهم معايير — الموبايل](docs/screens/panel-03-phone-home.png)
 
-### [ashrafhassuna.github.io/afham-maayir](https://ashrafhassuna.github.io/afham-maayir/)
+![افهم معايير — الموبايل](docs/screens/panel-04-phone-topic.png)
 
-![قايمة المعايير على اللابتوب](docs/screens/01-home.png)
-
-![الشرح العملي في كروت](docs/screens/02-topic.png)
-
-![الرئيسية على الموبايل](docs/screens/03-phone-home.png)
-
-![موضوع على الموبايل](docs/screens/04-phone-topic.png)
-
-الموقع ملفات ثابتة — مفيش build. افتح `index.html` أو استخدم الرابط فوق.
+https://ashrafhassuna.github.io/afham-maayir/
