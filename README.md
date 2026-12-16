@@ -10,8 +10,8 @@
 
 ![الشرح العملي في كروت](docs/screens/02-topic.png)
 
-![الرئيسية على الموبايل](docs/screens/03-mobile-home.png)
+![الرئيسية على الموبايل](docs/screens/03-phone-home.png)
 
-![موضوع على الموبايل](docs/screens/04-mobile-topic.png)
+![موضوع على الموبايل](docs/screens/04-phone-topic.png)
 
 الموقع ملفات ثابتة — مفيش build. افتح `index.html` أو استخدم الرابط فوق.
