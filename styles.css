@@ -515,6 +515,8 @@ a.brand-mark:hover { color: var(--accent); text-decoration: none; }
   color: var(--accent);
   margin-bottom: var(--s2);
 }
+/* كارت الإجابة عنوانه مش محتاج الخط الممدود اللي بيطلعه باقي الكروت */
+.answer-card .card-label::after { display: none; }
 .answer-list {
   list-style: none;
   margin: 0;
@@ -1410,6 +1412,18 @@ a.brand-mark:hover { color: var(--accent); text-decoration: none; }
 @media (max-width: 640px) {
   .topbar-title .tt-full { display: none; }
   .topbar-title .tt-short { display: inline; }
+}
+
+/* شريط التابات على الموبايل: التابات كلها تبان في سطرين بدل ما تتزحلق
+   أفقيًا — التاب اللي محتاج سحب عشان تلاقيه كإنه مش موجود. */
+@media (max-width: 719px) {
+  .toc-in {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: var(--s1);
+  }
+  /* الشريط بقى أطول، فالقسم اللي بنقفز له لازم يستنى مسافة أكبر */
+  .sec { scroll-margin-top: calc(var(--topbar-h) + var(--s8) + var(--s6)); }
 }
 
 @media (max-width: 400px) {

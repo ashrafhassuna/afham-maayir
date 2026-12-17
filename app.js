@@ -874,11 +874,14 @@
     var secs = topicSections(slug, tp);
 
     /* زرار الأسئلة مثبت في أول الشريط عشان يفضل ظاهر على الموبايل */
+    /* ترتيب التابات زي ترتيب الصفحة نفسه من اليمين للشمال: النص الرسمي،
+       الشرح، القيد، الحلقة، الأخطاء الشائعة، والأسئلة في الآخر. */
     var toc = '<div class="toc"><div class="toc-in">' +
-      '<a class="toc-chip go" href="#/s/' + slug + "/t/" + tp.n + '/q">' + L("q_chip") + "</a>" +
       secs.filter(function (s) { return s.id !== "quiz"; }).map(function (s) {
         return '<button class="toc-chip" type="button" data-jump="' + s.id + '">' + esc(s.chip) + "</button>";
-      }).join("") + "</div></div>";
+      }).join("") +
+      '<a class="toc-chip go" href="#/s/' + slug + "/t/" + tp.n + '/q">' + L("q_chip") + "</a>" +
+      "</div></div>";
 
     var idx = all.indexOf(tp);
     var next = "";
@@ -1188,7 +1191,13 @@
     if (jump) {
       var sec = document.getElementById("sec-" + jump.getAttribute("data-jump"));
       if (sec) {
-        var y = sec.getBoundingClientRect().top + window.scrollY - 104;
+        var off = 104;
+        var barEl = app.querySelector(".toc");
+        if (barEl) {
+          var tbEl = app.querySelector(".topbar");
+          off = (tbEl ? tbEl.getBoundingClientRect().height : 52) + barEl.getBoundingClientRect().height + 12;
+        }
+        var y = sec.getBoundingClientRect().top + window.scrollY - off;
         window.scrollTo({ top: y < 0 ? 0 : y, behavior: "smooth" });
         var chips = app.querySelectorAll(".toc-chip");
         for (var ci = 0; ci < chips.length; ci++) chips[ci].classList.remove("on");
