@@ -861,7 +861,9 @@
   function topicSections(slug, tp) {
     var secs = [];
     secs.push({ id: "explain", chip: L("sec_explain_chip"), title: L("sec_explain"),
-      body: '<div class="ex-wrap">' + explainCards(tp) + calcsHtml(tp) + "</div>" });
+      /* كارت «الإجابة في سطور» بيقفل الشرح، مش بيفتحه: القارئ بيوصله بعد ما يمشي
+         على أقسام المعيار كلها، فيبقى تلخيص مش مقدمة. */
+      body: '<div class="ex-wrap">' + explainCards(tp) + calcsHtml(tp) + answerCard(tp) + "</div>" });
     var hasEntries = !!(tp.entries && tp.entries.length);
     var hasPract = practList(tp).length > 0;
     if (hasEntries) {
@@ -925,7 +927,6 @@
       '<div class="hook">' + esc(tp.hook) + "</div>" +
       "</div>" +
       toc +
-      answerCard(tp) +
       secs.map(function (s, i) { return secBlock(s.id, pad2(i + 1), s.title, s.body); }).join("") +
       next +
       (content.exam ? '<a class="exam-card" href="#/s/' + slug + '/exam">' +
