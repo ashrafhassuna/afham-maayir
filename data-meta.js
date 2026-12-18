@@ -50,7 +50,7 @@ window.PLATFORM = {
       navEn: "Inventories",
       en: "Inventories",
       status: "ready",
-      episodes: 9,
+      episodes: 6,
       blurb: "من تعريف المخزون لحد الإفصاح: التكلفة، التحويل، صافي القيمة البيعية، معادلات التكلفة، والاعتراف كمصروف."
     },
     {
