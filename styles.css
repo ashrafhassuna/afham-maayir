@@ -849,6 +849,28 @@ a.brand-mark:hover { color: var(--accent); text-decoration: none; }
 /* كروت الشرح: نفس المسافة اللي بين كروت المواضيع (var(--s3)) */
 .ex-wrap { display: flex; flex-direction: column; gap: var(--s3); }
 
+/* فاصل قسم جوه شرح الموضوع: اسم القسم زي ما المعيار سماه (النطاق، التعريفات،
+   قياس المخزون، الاعتراف كمصروف، الإفصاح). بيظهر في الموضوعات اللي فيها أقسام بس. */
+.ex-section {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) 0 0;
+}
+.ex-section:first-child { margin-top: 0; }
+.ex-section::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+.ex-section-t {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--txt);
+  letter-spacing: 0;
+}
+
 /* عنوان الفكرة الواحدة في الشرح العملي */
 .ex-head {
   font-size: var(--fs-h3);

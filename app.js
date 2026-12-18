@@ -777,14 +777,14 @@
   }
 
   function videoHtml(tp) {
-    if (!tp.episode || !tp.episode.video) {
-      return '<div class="card"><div class="card-label">' + L("sec_video") + "</div>" +
-        '<p class="prof-lead">' + L("video_missing", { title: esc(tp.title) }) + "</p></div>";
-    }
-    return '<a class="video-btn" href="' + videoUrl(tp.episode.video) + '" target="_blank" rel="noopener">' +
-      '<span class="play">▶</span>' +
-      "<span><span class=\"v-txt\">" + L("video_watch", { n: tp.episode.n, name: esc(tp.episode.name) }) + "</span>" +
-      '<span class="v-sub">' + L("video_sub") + "</span></span></a>";
+    var list = asList(tp.episode).filter(function (e) { return e && e.video; });
+    if (!list.length) return "";
+    return list.map(function (e) {
+      return '<a class="video-btn" href="' + videoUrl(e.video) + '" target="_blank" rel="noopener">' +
+        '<span class="play">▶</span>' +
+        "<span><span class=\"v-txt\">" + L("video_watch", { n: e.n, name: esc(e.name) }) + "</span>" +
+        '<span class="v-sub">' + L("video_sub") + "</span></span></a>";
+    }).join("");
   }
 
   function realityCardHtml(r) {
@@ -801,7 +801,7 @@
     var s = tally(slug, "t" + tp.n, qs.length);
     var href = "#/s/" + slug + "/t/" + tp.n + "/q";
     var label = s.ans === 0 ? L("quiz_start") : (s.ans < s.total ? L("quiz_cont") : L("quiz_review"));
-    var hasPractical = !!(tp.quiz.practical && tp.quiz.practical.q);
+    var hasPractical = practList(tp).length > 0;
     var sub = hasPractical ? L("quiz_sub", { n: n(s.total) }) : L("quiz_sub_theory", { n: n(s.total) });
     return '<div class="card quiz-cta">' +
       progressBlock(s, sub) +
@@ -824,29 +824,46 @@
 
   function explainCards(tp) {
     var heads = tp.explainHeads || [];
+    var secNames = tp.explainSections || [];
     var groups = [];
     tp.explain.forEach(function (p, i) {
       var h = heads[i] || null;
-      if (!h && groups.length) { groups[groups.length - 1].paras.push(p); return; }
-      groups.push({ head: h, paras: [p] });
+      var sn = secNames[i] || null;
+      if (!h && groups.length && !sn) { groups[groups.length - 1].paras.push(p); return; }
+      groups.push({ head: h, paras: [p], sec: sn });
     });
     return groups.map(function (g) {
-      return '<div class="card explain ex-sec">' +
+      return (g.sec ? '<div class="ex-section"><span class="ex-section-t">' + esc(g.sec) + "</span></div>" : "") +
+        '<div class="card explain ex-sec">' +
         (g.head ? '<div class="ex-head">' + esc(g.head) + "</div>" : "") +
         g.paras.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("") +
         "</div>";
     }).join("");
   }
 
+  /* الأمثلة والقيود والفيديوهات والأسئلة العملية: كل واحدة ممكن تبقى واحدة أو أكتر،
+     لأن الموضوع اللي فيه أقسام جواه (زي «قياس المخزون») بيجمع أمثلة وقواعد أكتر من واحدة. */
+  function asList(v) {
+    if (!v) return [];
+    return Array.isArray(v) ? v : [v];
+  }
+
+  function calcsHtml(tp) {
+    return asList(tp.calc).map(function (c) {
+      return '<div class="card">' + calcHtml(c) + "</div>";
+    }).join("");
+  }
+
+  function practList(tp) {
+    return asList(tp.quiz && tp.quiz.practical).filter(function (p) { return p && p.q; });
+  }
+
   function topicSections(slug, tp) {
     var secs = [];
-    secs.push({ id: "paras", chip: L("sec_paras"), title: L("sec_paras"),
-      body: tp.paras.map(paraHtml).join("") });
     secs.push({ id: "explain", chip: L("sec_explain_chip"), title: L("sec_explain"),
-      body: '<div class="ex-wrap">' + explainCards(tp) +
-        (tp.calc ? '<div class="card">' + calcHtml(tp.calc) + "</div>" : "") + "</div>" });
+      body: '<div class="ex-wrap">' + explainCards(tp) + calcsHtml(tp) + "</div>" });
     var hasEntries = !!(tp.entries && tp.entries.length);
-    var hasPract = !!(tp.quiz.practical && tp.quiz.practical.q);
+    var hasPract = practList(tp).length > 0;
     if (hasEntries) {
       var conceptBlocks = (tp.concept || []).map(function (b) {
         return '<div class="card">' + entriesHtml([b]) + "</div>";
@@ -858,7 +875,8 @@
         body: '<div class="card"><p class="prof-lead">' + L("entry_empty") + "</p>" +
           '<a class="btn ghost" href="#/s/' + slug + "/t/" + tp.n + "/q/" + tp.quiz.theory.length + '">' + L("practical_q") + "</a></div>" });
     }
-    secs.push({ id: "video", chip: L("sec_video"), title: L("sec_video"), body: videoHtml(tp) });
+    var vids = videoHtml(tp);
+    if (vids) secs.push({ id: "video", chip: L("sec_video"), title: L("sec_video"), body: vids });
     secs.push({ id: "reality", chip: L("sec_reality_chip"), title: L("sec_reality"),
       body: realityCardHtml(tp.reality) });
     secs.push({ id: "quiz", chip: L("sec_quiz"), title: L("sec_quiz"), body: quizCtaHtml(slug, tp) });
@@ -1009,8 +1027,9 @@
     var base = "#/s/" + slug + "/t/" + tp.n + "/q";
     var backHref = "#/s/" + slug + "/t/" + tp.n;
     var barTitle = L("quiz_bar", { title: tp.title });
-    var hasPractical = !!tp.quiz.practical;
-    var steps = total + (hasPractical ? 1 : 0);
+    var practs = practList(tp);
+    var hasPractical = practs.length > 0;
+    var steps = total + practs.length;
 
     if (raw === "summary") {
       renderRunSummary({ slug: slug, scope: scope, total: total, base: base,
@@ -1044,10 +1063,13 @@
             ? '<div class="qnav"><span class="btn-spacer"></span><a class="btn" href="' + base + '/summary">' + L("btn_result") + "</a></div>"
             : runNav(base, i, total, L("btn_result")));
     } else {
-      counter = L("practical_q");
-      body = '<div class="card">' + practicalHtml(tp.quiz.practical) + "</div>";
-      nav = '<div class="qnav"><a class="btn ghost" href="' + base + "/" + (total - 1) + '">' + L("btn_prev") + "</a>" +
-        '<a class="btn" href="' + base + '/summary">' + L("btn_result") + "</a></div>";
+      var pi = i - total;
+      counter = practs.length > 1 ? L("practical_q") + " " + n(pi + 1) + "/" + n(practs.length) : L("practical_q");
+      body = '<div class="card">' + practicalHtml(practs[pi]) + "</div>";
+      nav = '<div class="qnav"><a class="btn ghost" href="' + base + "/" + (i - 1) + '">' + L("btn_prev") + "</a>" +
+        (pi + 1 < practs.length
+          ? '<a class="btn" href="' + base + "/" + (i + 1) + '">' + L("btn_next") + "</a>"
+          : '<a class="btn" href="' + base + '/summary">' + L("btn_result") + "</a>") + "</div>";
     }
 
     runShell({

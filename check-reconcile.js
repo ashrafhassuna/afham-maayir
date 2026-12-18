@@ -321,38 +321,58 @@ function checkEntries(entries, label, where) {
   });
 }
 
+function practicalList(section) {
+  const p = section && section.quiz ? section.quiz.practical : null;
+  if (!p) return [];
+  const list = Array.isArray(p) ? p : [p];
+  return list.filter(function (x) { return x && typeof x === "object"; });
+}
+
+function calcList(section) {
+  const c = section ? section.calc : null;
+  if (!c) return [];
+  const list = Array.isArray(c) ? c : [c];
+  return list.filter(function (x) { return x && typeof x === "object"; });
+}
+
 function checkSection(section, where) {
   const body = strings(section, [], ["entries"]);
   const bodyText = body.join(" \n ");
   const proseText = strings(section, [], ["rows"]).join(" \n ");
 
   /* 2. arithmetic claims in the table and in the steps */
-  if (section.calc && Array.isArray(section.calc.rows)) {
-    section.calc.rows.forEach(function (row, i) {
+  calcList(section).forEach(function (calc, ci) {
+    if (!calc || !Array.isArray(calc.rows)) return;
+    const cwhere = where + " table" + (calcList(section).length > 1 ? " " + (ci + 1) : "");
+    calc.rows.forEach(function (row, i) {
       const label = String(row[0] || "");
       const valueNums = figuresIn(String(row[1] || ""));
-      checkArithmetic(label, valueNums.length ? valueNums[0] : null, where + " table row " + (i + 1));
+      checkArithmetic(label, valueNums.length ? valueNums[0] : null, cwhere + " row " + (i + 1));
     });
-  }
+  });
   (section.steps || []).forEach(function (step, i) {
     checkArithmetic(String(step), null, where + " step " + (i + 1));
   });
 
-  /* 1. entries balance (topic entries and the practical answer) */
+  /* 1. entries balance (topic entries and the practical answers).
+     A topic may carry one practical question or a list of them (a topic that
+     gathers several of the standard's sections carries several), so both shapes
+     are walked: never skip a practical just because it is not the single shape. */
+  const practs = practicalList(section);
   checkEntries(section.entries, "entries", where);
   checkEntries(section.concept, "concept", where);
-  if (section.quiz && section.quiz.practical) {
-    const pr = section.quiz.practical;
-    checkEntries(pr.entries, "entries", where + " practical");
+  practs.forEach(function (pr, pi) {
+    const tag = where + " practical" + (practs.length > 1 ? " " + (pi + 1) : "");
+    checkEntries(pr.entries, "entries", tag);
     (pr.steps || []).forEach(function (step, i) {
-      checkArithmetic(String(step), null, where + " practical step " + (i + 1));
+      checkArithmetic(String(step), null, tag + " step " + (i + 1));
     });
-  }
+  });
 
   /* 3. every entry figure comes from the example */
   const exampleFigures = derivable(figuresIn(bodyText));
   const allEntries = (section.entries || []).concat(section.concept || []).concat(
-    section.quiz && section.quiz.practical ? section.quiz.practical.entries || [] : []
+    practs.reduce(function (acc, pr) { return acc.concat(pr.entries || []); }, [])
   );
   allEntries.forEach(function (entry) {
     ((entry && entry.rows) || []).forEach(function (row) {
@@ -366,20 +386,22 @@ function checkSection(section, where) {
   });
 
   /* 4. the table's total line is made of figures the topic already has */
-  if (section.calc && section.calc.total) {
-    const totalNums = figuresIn(String(section.calc.total[1] || ""));
+  calcList(section).forEach(function (calc, ci) {
+    if (!calc || !calc.total) return;
+    const cwhere = where + " table" + (calcList(section).length > 1 ? " " + (ci + 1) : "");
+    const totalNums = figuresIn(String(calc.total[1] || ""));
     const rowFigures = new Set();
-    (section.calc.rows || []).forEach(function (row) {
+    (calc.rows || []).forEach(function (row) {
       figuresIn(String(row[0] || "")).forEach(function (v) { rowFigures.add(v); });
       figuresIn(String(row[1] || "")).forEach(function (v) { rowFigures.add(v); });
     });
     totalNums.forEach(function (v) {
       checksRun++;
       if (!rowFigures.has(v) && !exampleFigures.has(v)) {
-        fail(where, "total line figure " + v + " appears nowhere in the topic");
+        fail(cwhere, "total line figure " + v + " appears nowhere in the topic");
       }
     });
-  }
+  });
 }
 
 function sectionsOf(content, standardKey) {
