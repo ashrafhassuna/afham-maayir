@@ -50,7 +50,7 @@ window.PLATFORM = {
       navEn: "Inventories",
       en: "Inventories",
       status: "ready",
-      episodes: 9,
+      episodes: 6,
       blurb: "من تعريف المخزون لحد الإفصاح: التكلفة، التحويل، صافي القيمة البيعية، معادلات التكلفة، والاعتراف كمصروف."
     },
     {
@@ -70,7 +70,7 @@ window.PLATFORM = {
       navEn: "Revenue",
       en: "Revenue from Contracts with Customers",
       status: "ready",
-      episodes: 9,
+      episodes: 6,
       blurb: "خطوات الاعتراف الخمسة، التزامات الأداء، توزيع سعر المعاملة، وتوقيت الاعتراف."
     },
     {
@@ -81,7 +81,7 @@ window.PLATFORM = {
       navEn: "Presentation",
       en: "Presentation and Disclosure in Financial Statements",
       status: "ready",
-      episodes: 0,
+      episodes: 9,
       blurb: "خمس تصنيفات وثلاث نتائج جزئية في قائمة الأرباح والخسائر، ومقاييس الإدارة، والقوائم الباقية."
     },
     {
