@@ -1,4 +1,4 @@
-/* IFRS 18 — English mirror of data-ifrs18-t2.js */
+/* IFRS18 — English mirror of data-ifrs18-t2.js */
 window.IFRS18_EN = window.IFRS18_EN || { topics: [], exam: null };
 
 window.IFRS18_EN.topics[3] = {
@@ -53,34 +53,69 @@ window.IFRS18_EN.topics[3] = {
     "t": "\"Aggregated\" means \"abbreviated\"",
     "b": "Aggregation is not abbreviation. An item of a different nature is not merged with others even when small, because the information is lost."
    }
-  ],
-  "odoo": "In Odoo, account grouping comes from the chart of accounts and report groups. Avoid a large \"miscellaneous\" group so the notes stay clear."
+  ]
  },
  "quiz": {
   "theory": [
    {
+    "q": "A company lumps every non-production cost into a large \"other expenses\" line. That is:",
+    "opts": [
+     "Always permitted",
+     "Prohibited when it obscures a material item",
+     "Required",
+     "Permitted below 10%"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.41",
+    "why": "Aggregation that obscures a material item is prohibited; a material amount is broken out."
+   },
+   {
     "q": "Offsetting an asset against a liability:",
     "opts": [
-     "Is always permitted",
-     "Is prohibited unless a standard requires or permits it",
-     "Is permitted with the same counterparty",
-     "Is permitted in consolidated statements only"
+     "Permitted",
+     "Prohibited unless a standard requires or permits it",
+     "Permitted with the same counterparty",
+     "Permitted in consolidated statements"
     ],
     "a": 1,
     "ref": "IFRS 18.44",
-    "why": "Offsetting is prohibited unless another standard requires or permits it, which is rare."
+    "why": "Offsetting is prohibited unless a standard requires or permits it."
    },
    {
-    "q": "Presenting inventory net of its write-down allowance:",
+    "q": "Inventory shown net of its write-down allowance:",
     "opts": [
-     "Is prohibited offsetting",
-     "Is net measurement of the asset and is permitted",
-     "Must be presented gross",
-     "Is not allowed under IFRS"
+     "Prohibited offsetting",
+     "Net measurement of the asset, and permitted",
+     "Must be gross",
+     "Not allowed under IFRS"
     ],
     "a": 1,
     "ref": "IFRS 18.45",
-    "why": "The standard says measuring assets net of valuation allowances is not offsetting."
+    "why": "The standard says net measurement of an asset is not offsetting."
+   },
+   {
+    "q": "Two items of different nature, small in total. Aggregation:",
+    "opts": [
+     "Permitted because small",
+     "Prohibited because the nature differs",
+     "Required",
+     "Management choice"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.41",
+    "why": "Aggregation is for items sharing a nature or function; different items are separated."
+   },
+   {
+    "q": "A legal right of set-off and an intention to settle net:",
+    "opts": [
+     "Still prohibited",
+     "Offsetting may be permitted where a standard allows it",
+     "Must be gross",
+     "Disclose only"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.44",
+    "why": "The exception applies with a legal right and intention to settle net, where a standard permits it."
    }
   ]
  }
@@ -146,25 +181,12 @@ window.IFRS18_EN.topics[4] = {
     "t": "The old operating profit equals the new one",
     "b": "Not necessarily. The definition is now fixed, so the number can differ from what the company reported before."
    }
-  ],
-  "odoo": "In Odoo, each account's report group decides where it lands in the statement. Review the chart of accounts before the first P&L in the new shape."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "How many categories in the statement of profit or loss?",
-    "opts": [
-     "Three",
-     "Four",
-     "Five",
-     "Six"
-    ],
-    "a": 2,
-    "ref": "IFRS 18.47",
-    "why": "Operating, investing, financing, income taxes, and discontinued operations."
-   },
-   {
-    "q": "Interest expense on a company's borrowings goes to:",
+    "q": "Interest expense on a manufacturer's borrowings goes to:",
     "opts": [
      "Operating",
      "Investing",
@@ -173,7 +195,55 @@ window.IFRS18_EN.topics[4] = {
     ],
     "a": 2,
     "ref": "IFRS 18.59",
-    "why": "Interest on liabilities is financing, unless financing is the entity's main business activity."
+    "why": "Interest on liabilities is financing, unless financing is a main business activity."
+   },
+   {
+    "q": "A bank measures its interest. It goes to:",
+    "opts": [
+     "Financing",
+     "Operating, because it is a main business activity",
+     "Investing",
+     "Outside the statement"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.49",
+    "why": "Entities with financing as a main business activity classify that interest in operating."
+   },
+   {
+    "q": "How many mandatory subtotals?",
+    "opts": [
+     "2",
+     "3",
+     "4",
+     "None"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.69",
+    "why": "Operating profit, profit before financing and income taxes, and profit."
+   },
+   {
+    "q": "An unusual item, such as fire compensation:",
+    "opts": [
+     "Removed from the statement",
+     "Presented in its category, and may be disclosed",
+     "Presented in equity",
+     "Allocated"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.46",
+    "why": "There are no exceptional items outside the statement; the item stays in its category."
+   },
+   {
+    "q": "Operating profit equals:",
+    "opts": [
+     "All revenue less all expenses",
+     "Every item in the operating category",
+     "Profit before tax",
+     "Revenue less cost of sales"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.70",
+    "why": "Operating profit comprises all income and expenses classified in the operating category."
    }
   ]
  },
@@ -273,34 +343,69 @@ window.IFRS18_EN.topics[5] = {
     "t": "\"Total comprehensive income\" means \"profit\"",
     "b": "Profit is part of it. Total comprehensive income = profit + other comprehensive income."
    }
-  ],
-  "odoo": "In Odoo, OCI items such as translation differences appear in a separate report. Make sure they are presented alongside profit in one statement before issuing."
+  ]
  },
  "quiz": {
   "theory": [
    {
+    "q": "A pension remeasurement is presented:",
+    "opts": [
+     "In profit or loss",
+     "In OCI, in the category that will not be reclassified",
+     "Directly in equity",
+     "In the notes"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.88",
+    "why": "Pension remeasurements are never reclassified to profit."
+   },
+   {
     "q": "Total comprehensive income equals:",
     "opts": [
-     "Profit only",
+     "Profit",
      "Profit plus other comprehensive income",
-     "Revenue minus expenses",
+     "Revenue less expenses",
      "Net assets"
     ],
     "a": 1,
     "ref": "IFRS 18.86",
-    "why": "Total comprehensive income is the total of profit or loss and other comprehensive income."
+    "why": "It is the total of profit or loss and other comprehensive income."
    },
    {
-    "q": "Items of other comprehensive income are classified:",
+    "q": "Translation differences that will be reclassified when conditions are met go to:",
     "opts": [
-     "Into two categories: will be reclassified, and will not",
-     "Into three by activity",
-     "With no classification",
-     "As management decides"
+     "The \"will be reclassified\" category",
+     "The \"will not be reclassified\" category",
+     "Profit or loss",
+     "Equity directly"
     ],
     "a": 0,
     "ref": "IFRS 18.88",
-    "why": "Two mandatory categories based on whether the item will be reclassified to profit or loss."
+    "why": "The split is mandatory and based on whether the item will be reclassified."
+   },
+   {
+    "q": "Allocating total comprehensive income to non-controlling interests:",
+    "opts": [
+     "Not required",
+     "Required, as with profit",
+     "Notes only",
+     "Equity"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.87",
+    "why": "The standard requires allocation of total comprehensive income to NCI and owners."
+   },
+   {
+    "q": "A reclassification adjustment is presented:",
+    "opts": [
+     "With the item it relates to",
+     "In a separate line at the end",
+     "In the notes only",
+     "Not presented"
+    ],
+    "a": 0,
+    "ref": "IFRS 18.90",
+    "why": "It is presented with the related component so it is not counted twice."
    }
   ]
  }

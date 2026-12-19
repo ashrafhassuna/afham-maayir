@@ -50,17 +50,7 @@ window.PLATFORM = {
       navEn: "Inventories",
       en: "Inventories",
       status: "ready",
-      episodes: 6,
       blurb: "من تعريف المخزون لحد الإفصاح: التكلفة، التحويل، صافي القيمة البيعية، معادلات التكلفة، والاعتراف كمصروف."
-    },
-    {
-      slug: "ias16",
-      code: "IAS 16",
-      ar: "الأصول الثابتة",
-      en: "Property, Plant and Equipment",
-      status: "soon",
-      order: 2,
-      blurb: "الاعتراف والتكلفة الأولية، الإهلاك، إعادة التقييم، ووقف الاعتراف."
     },
     {
       slug: "ifrs15",
@@ -70,7 +60,6 @@ window.PLATFORM = {
       navEn: "Revenue",
       en: "Revenue from Contracts with Customers",
       status: "ready",
-      episodes: 6,
       blurb: "خطوات الاعتراف الخمسة، التزامات الأداء، توزيع سعر المعاملة، وتوقيت الاعتراف."
     },
     {
@@ -81,26 +70,7 @@ window.PLATFORM = {
       navEn: "Presentation",
       en: "Presentation and Disclosure in Financial Statements",
       status: "ready",
-      episodes: 9,
       blurb: "خمس تصنيفات وثلاث نتائج جزئية في قائمة الأرباح والخسائر، ومقاييس الإدارة، والقوائم الباقية."
-    },
-    {
-      slug: "ias37",
-      code: "IAS 37",
-      ar: "المخصصات والالتزامات المحتملة والأصول المحتملة",
-      en: "Provisions, Contingent Liabilities and Contingent Assets",
-      status: "soon",
-      order: 4,
-      blurb: "متى يبقى الالتزام مخصص، القياس بأفضل تقدير، والالتزامات المحتملة."
-    },
-    {
-      slug: "ifrs9",
-      code: "IFRS 9",
-      ar: "الأدوات المالية",
-      en: "Financial Instruments",
-      status: "soon",
-      order: 5,
-      blurb: "التصنيف والقياس، خسائر الائتمان المتوقعة، والتحوط."
     }
   ]
 };

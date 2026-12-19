@@ -1,4 +1,4 @@
-/* IAS 2 — English mirror of data-ias2-t3.js */
+/* IAS2 — English mirror of data-ias2-t3.js */
 window.IAS2_EN = window.IAS2_EN || { topics: [], exam: null };
 
 window.IAS2_EN.topics[4] = {
@@ -13,11 +13,6 @@ window.IAS2_EN.topics[4] = {
    "A write-down to NRV, shrinkage and abnormal waste are expensed in their own period.",
    "A reversal of a write-down reduces the expense; it is not revenue."
   ]
- },
- "episode": {
-  "n": 8,
-  "name": "Recognition as an expense",
-  "video": "18_cIotKagIpUPGLtR9rQkFKBxJb3LkJz"
  },
  "paras": [
   "IAS 2.34",
@@ -149,51 +144,69 @@ window.IAS2_EN.topics[4] = {
     "b": "Not only what was sold. ¶38 adds unallocated production overheads and abnormal waste. The decision needs the accounts sorted before the month is closed."
    }
   ],
-  "mismatches": [
-   {
-    "t": "The wrong Odoo setting creates a timing difference",
-    "b": "Product Categories → Costing Method together with the Anglo-Saxon choice (cost at invoice) or Continental (cost at delivery). A choice that does not match how the company actually works puts the cost in one period and the revenue in another."
-   }
-  ],
-  "odoo": "Inventory → Configuration → Product Categories: Anglo-Saxon at invoice, Continental at delivery. Cost of sales from Accounting → Reporting → Profit & Loss together with the inventory valuation report."
+  "mismatches": []
  },
  "quiz": {
   "theory": [
    {
-    "q": "The amount of a reversal of a write-down is recognised in profit or loss as:",
+    "q": "A company uses the standard cost method. It is permitted provided:",
     "opts": [
-     "Revenue",
-     "A reduction of the expense",
-     "Other comprehensive income",
-     "A reserve"
+     "The result approximates actual cost",
+     "Management approves",
+     "It is updated every 5 years",
+     "It is not permitted"
     ],
-    "a": 1,
-    "why": "The reversal is recognised as a reduction of the amount of inventory recognised as an expense in the same period, not as revenue.",
-    "ref": "IAS 2.34"
+    "a": 0,
+    "ref": "IAS 2.21",
+    "why": "Techniques such as standard cost are permitted for convenience only if the results approximate cost."
    },
    {
-    "q": "Inventory transferred to become a component of a fixed asset the company is building is expensed:",
+    "q": "The retail method computes cost from:",
     "opts": [
-     "Once, at the time of transfer",
-     "Over the useful life of the asset",
-     "Not at all",
-     "Over a fixed 5 years"
+     "Unit counts",
+     "The ratio of cost to selling price",
+     "The latest purchase price",
+     "Weighted average"
     ],
     "a": 1,
-    "why": "Inventory allocated to another asset is recognised as an expense over the useful life of that asset.",
-    "ref": "IAS 2.35"
+    "ref": "IAS 2.22",
+    "why": "The retail method reduces selling price by the cost ratio, which suits retail with many lines."
    },
    {
-    "q": "The carrying amount of inventory that has been sold is recognised as an expense:",
+    "q": "Standard costs have drifted well away from actual. What is required?",
     "opts": [
-     "In the period the goods were produced",
-     "In the same period as the revenue related to the sale is recognised",
-     "In the period the cash is collected",
-     "At the end of the financial year"
+     "Leave them",
+     "Review and revise, otherwise they no longer approximate cost",
+     "Switch to FIFO",
+     "Put the difference in equity"
     ],
     "a": 1,
-    "why": "When inventory is sold, its carrying amount is recognised as an expense in the same period as the revenue related to the sale.",
-    "ref": "IAS 2.34"
+    "ref": "IAS 2.21",
+    "why": "Standard costs are reviewed regularly and revised in the light of current conditions."
+   },
+   {
+    "q": "In the retail method, if selling prices were cut heavily at year end, the ratio:",
+    "opts": [
+     "Stays as it is",
+     "Is adjusted to reflect the markdown",
+     "Becomes NRV",
+     "Is not used"
+    ],
+    "a": 1,
+    "ref": "IAS 2.22",
+    "why": "The ratio is adjusted for significant markdowns, otherwise cost comes out above reality."
+   },
+   {
+    "q": "The real difference between a measurement technique and a cost formula:",
+    "opts": [
+     "None",
+     "A technique is a way to arrive at cost; a formula is a way to assign cost to units",
+     "Techniques are for services",
+     "Techniques are mandatory"
+    ],
+    "a": 1,
+    "ref": "IAS 2.21",
+    "why": "Techniques (standard cost, retail) approximate cost; formulas (FIFO, average) assign it to units."
    }
   ],
   "practical": {
@@ -255,11 +268,6 @@ window.IAS2_EN.topics[5] = {
    "The amount recognised as expense during the period, including write-downs and reversals."
   ]
  },
- "episode": {
-  "n": 9,
-  "name": "Disclosure",
-  "video": "1M1qxvHQkFlsz_P5pVbELjFjxGhVslSU3"
- },
  "paras": [
   "IAS 2.36",
   "IAS 2.37",
@@ -301,10 +309,6 @@ window.IAS2_EN.topics[5] = {
     "b": "¶36 (f) and (g) are the two most often missed in practice: the amount of the reversal and the circumstances that led to it. Without them the figure cannot be checked."
    },
    {
-    "t": "The pledged balance is not in the system",
-    "b": "Odoo has no field for inventory pledged as security. The figure has to be collected from the financing contracts, and if nobody collects it the disclosure is incomplete."
-   },
-   {
     "t": "The cost formula is never named",
     "b": "The policy is written in general terms without naming FIFO or average. That disclosure is required, not optional."
    }
@@ -323,51 +327,69 @@ window.IAS2_EN.topics[5] = {
     "b": "Item (c) applies only to inventory carried at fair value less costs to sell, such as commodity traders. If you do not hold that kind, you disclose that it is nil or not applicable, as appropriate."
    }
   ],
-  "mismatches": [
-   {
-    "t": "The reports exist, the link does not",
-    "b": "Odoo gives a Valuation report, a Stock report and a profit and loss report, but it does not give the disclosure assembled. Joining those reports is manual work at year end, and when it is skipped the disclosure comes out incomplete."
-   }
-  ],
-  "odoo": "Inventory → Reporting (Valuation / Stock) for the classifications and the movement. Accounting → Reporting → Profit & Loss for cost of sales. The pledged balance does not exist in the system."
+  "mismatches": []
  },
  "quiz": {
   "theory": [
    {
-    "q": "Which of these is not one of the required disclosures?",
+    "q": "Bought 100 units at 10 and 100 at 14; sold 120. Cost of sales under FIFO?",
     "opts": [
-     "The accounting policy for measuring inventory and the cost formula",
-     "The carrying amount by classification",
-     "The market value of inventory",
-     "The carrying amount pledged as security for liabilities"
+     "1,440",
+     "1,240",
+     "1,200",
+     "1,480"
+    ],
+    "a": 1,
+    "ref": "IAS 2.25",
+    "why": "FIFO: 100 × 10 + 20 × 14 = 1,240; the remaining 80 units at 14 are 1,120 of inventory."
+   },
+   {
+    "q": "Same data, weighted average. Cost of sales?",
+    "opts": [
+     "1,240",
+     "1,440",
+     "1,200",
+     "1,320"
+    ],
+    "a": 1,
+    "ref": "IAS 2.25",
+    "why": "Average = (1,000 + 1,400) ÷ 200 = 12, so cost of sales is 120 × 12 = 1,440."
+   },
+   {
+    "q": "Is LIFO permitted under IAS 2?",
+    "opts": [
+     "Permitted",
+     "Prohibited",
+     "Permitted with disclosure",
+     "Permitted for interchangeable goods only"
+    ],
+    "a": 1,
+    "ref": "IAS 2.25",
+    "why": "LIFO is prohibited. FIFO and weighted average are permitted."
+   },
+   {
+    "q": "An item with no substitute, built for one specific project, uses:",
+    "opts": [
+     "FIFO",
+     "Weighted average",
+     "Specific identification",
+     "Any of them"
     ],
     "a": 2,
-    "why": "The required disclosures include the policy, the classifications, the carrying amount at fair value less costs to sell, the expense, the write-down and any reversal with the reasons for it, and amounts pledged. Market value is not among them.",
-    "ref": "IAS 2.36"
+    "ref": "IAS 2.25",
+    "why": "Items that are not ordinarily interchangeable are assigned by specific identification."
    },
    {
-    "q": "Which two are most often missed in practice?",
+    "q": "A company moves from FIFO to weighted average. That is:",
     "opts": [
-     "The policy and the classifications",
-     "The amount of the reversal and the circumstances that led to it",
-     "The total balance and the expense",
-     "The cost formula and the pledged balance"
+     "Prohibited",
+     "A change in accounting policy, applied retrospectively and disclosed",
+     "Permitted without disclosure",
+     "Applied prospectively only"
     ],
     "a": 1,
-    "why": "¶36 (f), the amount of the reversal, and (g), the circumstances that led to it, are among the most frequently missed disclosures.",
-    "ref": "IAS 2.36"
-   },
-   {
-    "q": "The common classifications of inventory in ¶37 are:",
-    "opts": [
-     "Raw and finished only",
-     "Merchandise, production supplies, materials, work in progress and finished goods",
-     "Local and imported",
-     "Fast moving and slow moving"
-    ],
-    "a": 1,
-    "why": "The common classifications are merchandise, production supplies, materials, work in progress and finished goods.",
-    "ref": "IAS 2.37"
+    "ref": "IAS 2.36",
+    "why": "Changing the cost formula is a change in accounting policy, applied retrospectively and disclosed."
    }
   ],
   "practical": {
@@ -380,7 +402,7 @@ window.IAS2_EN.topics[5] = {
     "The reversal of 6,000 and the circumstances that led to it, and the pledged balance of 100,000",
     "Usually forgotten: the amount of the reversal (f) and the circumstances behind it (g), and the pledged balance (h)"
    ],
-   "note": "The pledged balance is not a field in Odoo, so it has to be collected from the financing contracts before the statements are closed."
+   "note": "The pledged balance has to be collected from the financing contracts before the statements are closed."
   }
  }
 };

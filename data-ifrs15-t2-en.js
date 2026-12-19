@@ -1,4 +1,4 @@
-/* IFRS 15 — English mirror of data-ifrs15-t2.js */
+/* IFRS15 — English mirror of data-ifrs15-t2.js */
 window.IFRS15_EN = window.IFRS15_EN || { topics: [], exam: null };
 
 window.IFRS15_EN.topics[2] = {
@@ -338,218 +338,16 @@ window.IFRS15_EN.topics[2] = {
     "b": "Where one obligation has no observable price at all, you can deduct the observable stand-alone prices of the other obligations from the transaction price, and the remainder is the price of that obligation."
    }
   ],
-  "mismatches": [
-   {
-    "t": "Odoo produces an order, not a contract",
-    "b": "A sales order in Odoo is an execution document. Where the work happens in stages with payments, the real contract is the agreement that sets the obligations, and the order is only a tool for executing it."
-   },
-   {
-    "t": "Odoo lines are not performance obligations",
-    "b": "Odoo sales order lines represent the products to be invoiced, not necessarily accounting performance obligations. A performance obligation may be several lines, or one line delivered in stages."
-   },
-   {
-    "t": "Odoo recognises on delivery",
-    "b": "A Service product with the Delivered policy recognises once, on delivery. For services provided over a period, use percentage of completion or time based spreading so that all the revenue is not recorded on one day."
-   },
-   {
-    "t": "Odoo deducts it or expenses it",
-    "b": "If the discount is recorded as a journal item against revenue, that is right. If it is recorded on a marketing expense account, it has to be reclassified as a reduction of revenue."
-   },
-   {
-    "t": "Odoo allocates by line",
-    "b": "Sales order lines determine invoicing, not accounting allocation. Where one performance obligation is delivered in stages, or one obligation covers several lines, the allocation has to follow the performance obligations."
-   }
-  ],
-  "odoo": "Contract modifications in Odoo are handled by an amendment on the sales order. If the modification changes scope or price, you have to reflect the right accounting treatment: a separate contract, a termination and a new start, or a cumulative adjustment. · In Odoo, a Service product with the Delivered policy recognises revenue on delivery, while Prepaid/Fixed spreads it over a period. But the right split has to follow the performance obligations you identified, not the product setting alone. · Projects in Odoo support percentage of completion from costs or from hours. Linking invoice lines to project stages stops revenue being recorded before the work is done. · Variable incentives and discounts are recorded in Odoo as a price list or a discount on the order line. Where the incentive is paid to the customer after the sale, record it as a credit note on the same revenue account so that it stays a reduction of revenue and not an expense. · If you use projects in Odoo, you can link performance obligations to project stages and let revenue recognition follow progress rather than invoicing."
+  "mismatches": []
  },
  "quiz": {
   "theory": [
    {
-    "q": "The five conditions for a contract under IFRS 15 do not include:",
+    "q": "A developer sells a specific apartment with no alternative use and a right to payment for work done. Revenue is recognised:",
     "opts": [
-     "The parties approve and are committed",
-     "Each party's rights are identified",
-     "The payment terms are identified",
-     "The contract is signed on official paper"
-    ],
-    "a": 3,
-    "why": "The conditions are approval and commitment, identified rights, identified payment terms, commercial substance, and probable collection. A paper signature is not one of them.",
-    "ref": "IFRS 15.9"
-   },
-   {
-    "q": "A contract met the five conditions. When do you reassess them?",
-    "opts": [
-     "At the end of every financial period",
-     "Only if there is evidence of a significant change in the facts",
-     "Every month",
-     "Never"
-    ],
-    "a": 1,
-    "why": "The assessment is made at the start of the contract and is only revisited where there is evidence of a significant change, such as a deterioration in the customer's ability to pay.",
-    "ref": "IFRS 15.13"
-   },
-   {
-    "q": "A modification added a distinct good at its stand-alone selling price. How is it treated?",
-    "opts": [
-     "As a separate contract",
-     "As terminating the old contract and starting a new one",
-     "As a cumulative adjustment to revenue",
-     "No accounting adjustment"
-    ],
-    "a": 0,
-    "why": "Where the modification adds distinct goods or services at a price that reflects stand-alone selling price, it is treated as a separate contract. Otherwise it is a termination and new start, or a cumulative adjustment depending on whether the remainder is distinct.",
-    "ref": "IFRS 15.20"
-   },
-   {
-    "q": "When is a performance obligation identified?",
-    "opts": [
-     "At the end of the financial year",
-     "At the start of the contract, when assessing the promises to the customer",
-     "When the invoice is issued",
-     "When the cash is collected"
-    ],
-    "a": 1,
-    "why": "At the start of the contract you assess the promises in the contract and identify each promise to transfer a distinct good or service, or a series of similar ones, as a performance obligation.",
-    "ref": "IFRS 15.22"
-   },
-   {
-    "q": "Set-up activities such as preparing the customer's file before the service starts:",
-    "opts": [
-     "Are a separate performance obligation with revenue of their own",
-     "Are not a performance obligation because they do not transfer a service at the time they are performed",
-     "Are always deferred revenue",
-     "Are a deferred expense"
-    ],
-    "a": 1,
-    "why": "Activities that do not transfer a good or service to the customer are not performance obligations, such as administrative set-up work.",
-    "ref": "IFRS 15.25"
-   },
-   {
-    "q": "A good or service is distinct when:",
-    "opts": [
-     "The customer can benefit from it on its own or with available resources, and the promise to transfer it is separately identifiable in the context of the contract",
-     "It appears on the price list",
-     "It is delivered on a fixed date",
-     "It is profitable"
-    ],
-    "a": 0,
-    "why": "Both conditions together: capable of being distinct (the customer can benefit from it) and distinct within the context of the contract.",
-    "ref": "IFRS 15.27"
-   },
-   {
-    "q": "When is revenue recognised?",
-    "opts": [
-     "When the contract is signed",
-     "When the invoice is issued",
-     "When, or as, control of the good or service transfers to the customer",
-     "When the cash is collected"
-    ],
-    "a": 2,
-    "why": "The revenue standard rests on the transfer of control, and an asset transfers when the customer obtains control of it.",
-    "ref": "IFRS 15.31"
-   },
-   {
-    "q": "Which of these makes performance over time?",
-    "opts": [
-     "The customer consumes the benefit as performance occurs",
-     "The invoice is issued monthly",
-     "The contract is annual",
-     "The customer paid a deposit"
-    ],
-    "a": 0,
-    "why": "Performance is over time where the customer receives and consumes the benefit while performance occurs, or performance creates an asset the customer controls, or the asset has no alternative use and there is an enforceable right to payment.",
-    "ref": "IFRS 15.35"
-   },
-   {
-    "q": "The indicators of transferred control at a point in time do not include:",
-    "opts": [
-     "A present right to payment",
-     "Legal title",
-     "Physical possession and customer acceptance",
-     "A sales order signed inside the system"
-    ],
-    "a": 3,
-    "why": "The indicators are the right to payment, legal title, possession, the risks and rewards of ownership, and acceptance. An internal order signature is not an indicator that control passed to the customer.",
-    "ref": "IFRS 15.38"
-   },
-   {
-    "q": "The transaction price is:",
-    "opts": [
-     "The invoice value",
-     "The amount expected to be entitled to in exchange for transferring goods or services, excluding amounts collected for a third party",
-     "The list price",
-     "The amount collected in cash"
-    ],
-    "a": 1,
-    "why": "The transaction price is the consideration expected to be entitled to, excluding amounts collected on behalf of a third party such as certain sales taxes.",
-    "ref": "IFRS 15.47"
-   },
-   {
-    "q": "A contract has two possible outcomes: either a bonus of 100,000 or nothing. The most appropriate way to estimate variable consideration is:",
-    "opts": [
-     "Expected value",
-     "Most likely amount",
-     "The arithmetic average of the two",
-     "Always zero"
-    ],
-    "a": 1,
-    "why": "The most likely amount suits a contract with two possible outcomes, while the expected value suits a large number of similar contracts.",
-    "ref": "IFRS 15.53"
-   },
-   {
-    "q": "Variable consideration enters the transaction price:",
-    "opts": [
-     "At its full estimated amount",
-     "Only to the extent that it is highly probable there will be no significant reversal of cumulative revenue",
-     "At 50% always",
-     "Only after actual collection"
-    ],
-    "a": 1,
-    "why": "The constraint on variable consideration: it is included only to the extent it is highly probable there will be no significant reversal of cumulative revenue when the uncertainty is resolved.",
-    "ref": "IFRS 15.56"
-   },
-   {
-    "q": "The basic allocation of the transaction price is on the basis of:",
-    "opts": [
-     "Relative cost",
-     "The relative stand-alone selling price of each performance obligation",
-     "Equal allocation",
-     "The price list at the invoice date"
-    ],
-    "a": 1,
-    "why": "Allocation is on the relative stand-alone selling price, determined at the start of the contract.",
-    "ref": "IFRS 15.76"
-   },
-   {
-    "q": "If the stand-alone selling price is not observable, the company:",
-    "opts": [
-     "Allocates equally",
-     "Estimates a price that achieves the allocation objective using the available information and maximising observable inputs",
-     "Uses cost only",
-     "Defers recognition"
-    ],
-    "a": 1,
-    "why": "The estimate must achieve the allocation objective, using all reasonably available information, maximising observable inputs, and applying the method consistently.",
-    "ref": "IFRS 15.78"
-   },
-   {
-    "q": "How is a discount in the contract allocated?",
-    "opts": [
-     "Proportionally across all performance obligations, unless there is observable evidence that it relates to specific obligations",
-     "To the most expensive obligation",
-     "It is not allocated at all",
-     "To the last performance obligation"
-    ],
-    "a": 0,
-    "why": "The default is a proportional allocation of the discount across all performance obligations, unless there is observable evidence that the entire discount relates to one or more but not all of the obligations.",
-    "ref": "IFRS 15.81"
-   },
-   {
-    "q": "A property developer sells a specific apartment under a contract; the apartment has no alternative use, and the developer has a right to payment for work done if the contract is cancelled. Revenue is recognised:",
-    "opts": [
-     "At a point, on handover",
+     "On handover",
      "Over time, by progress towards completion",
-     "When fully collected",
+     "On collection",
      "On signing"
     ],
     "a": 1,
@@ -557,7 +355,19 @@ window.IFRS15_EN.topics[2] = {
     "why": "No alternative use plus an enforceable right to payment for performance completed to date means over-time recognition."
    },
    {
-    "q": "A distributor sells goods for 100 and earns a commission of 10. If it is an agent, its revenue is:",
+    "q": "A manufacturer builds a standard product sellable to anyone and delivers it. Revenue is recognised:",
+    "opts": [
+     "Over time",
+     "On delivery",
+     "On collection",
+     "By production stage"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.38",
+    "why": "A standard product has an alternative use, so revenue is recognised at the point control transfers, on delivery."
+   },
+   {
+    "q": "A distributor sells goods for 100, earns a commission of 10, and is an agent. Its revenue is:",
     "opts": [
      "100",
      "110",
@@ -566,7 +376,31 @@ window.IFRS15_EN.topics[2] = {
     ],
     "a": 2,
     "ref": "IFRS 15.B34",
-    "why": "An agent recognises only its commission; a principal recognises the gross amount."
+    "why": "An agent recognises the commission only; a principal recognises the gross amount."
+   },
+   {
+    "q": "Goods travel at the buyer's risk from your warehouse on loading. Control transfers:",
+    "opts": [
+     "On loading",
+     "On arrival at the buyer",
+     "On invoice",
+     "On collection"
+    ],
+    "a": 0,
+    "ref": "IFRS 15.38",
+    "why": "Shipping terms decide when control passes; at the buyer's risk from loading, it passes then."
+   },
+   {
+    "q": "One contract covers a unit, a parking space and two years of maintenance for a single price. Treatment:",
+    "opts": [
+     "One revenue on handover",
+     "Identify the performance obligations and allocate the price",
+     "Defer everything two years",
+     "Expense the maintenance"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.22",
+    "why": "Where each element is distinct, it is a separate performance obligation and takes a share of the transaction price."
    }
   ],
   "practical": [

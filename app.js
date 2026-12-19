@@ -87,16 +87,12 @@
     sec_explain_chip: { ar: "الشرح", en: "Explanation" },
     sec_explain: { ar: "الشرح العملي", en: "Practical explanation" },
     sec_entry: { ar: "القيد", en: "Entry" },
-    sec_video: { ar: "الحلقة", en: "Episode" },
     sec_reality_chip: { ar: "الأخطاء الشائعة", en: "Common mistakes" },
     sec_reality: { ar: "الأخطاء الشائعة في الشغل", en: "Common mistakes at work" },
     sec_quiz: { ar: "الأسئلة", en: "Questions" },
     entry_empty: { ar: "الموضوع ده مفيهوش قيد لوحده. القيد العملي عليه في السؤال العملي آخر الأسئلة.", en: "This topic has no entry of its own. Its practical entry comes with the last question." },
     practical_q: { ar: "السؤال العملي", en: "Practical question" },
     next_topic: { ar: "الموضوع اللي بعده: {title}", en: "Next topic: {title}" },
-    video_missing: { ar: "حلقة «{title}» لسه ما نزلتش. أول ما تنزل هتلاقي مكانها هنا.", en: "The episode for \"{title}\" isn't out yet. It will appear here once it's published." },
-    video_watch: { ar: "شوف الحلقة {n} — {name}", en: "Watch episode {n} — {name}" },
-    video_sub: { ar: "Google Drive · تفتح في تاب جديد", en: "Google Drive · opens in a new tab" },
     quiz_start: { ar: "ابدأ الأسئلة", en: "Start questions" },
     quiz_cont: { ar: "كمّل الأسئلة", en: "Continue questions" },
     quiz_review: { ar: "راجع الأسئلة", en: "Review questions" },
@@ -226,8 +222,6 @@
     for (var i = 0; i < list.length; i++) if (list[i].n === Number(n)) return list[i];
     return null;
   }
-
-  function videoUrl(id) { return "https://drive.google.com/file/d/" + id + "/view"; }
 
   /* ---------- البروفايل والتقدم ----------
      كل حاجة محلية: مفيش سيرفر ولا تسجيل دخول. المفتاح afham-progress
@@ -686,13 +680,21 @@
     var ready = [], soon = [];
     P.standards.forEach(function (s) { (s.status === "ready" ? ready : soon).push(s); });
 
+    /* عدد المواضيع بيتقري من قايمة مواضيع المعيار نفسه، مش رقم مكتوب في
+       data-meta. كده مستحيل يختلف عن الصفحة. */
+    function topicCount(slug) {
+      var c = contentFor(slug);
+      return c && c.topics ? c.topics.length : 0;
+    }
+
     function card(s) {
       var isReady = s.status === "ready";
+      var count = isReady ? topicCount(s.slug) : 0;
       var inner =
         '<div class="std-top">' +
         '<span class="std-code">' + esc(s.code) + "</span>" +
         '<span class="pill' + (isReady ? " on" : "") + '">' +
-        (isReady ? (s.episodes ? L("pill_ready_n", { n: s.episodes }) : L("pill_ready")) : L("pill_soon")) + "</span>" +
+        (isReady ? (count ? L("pill_ready_n", { n: count }) : L("pill_ready")) : L("pill_soon")) + "</span>" +
         "</div>" +
         '<div class="std-ar">' + esc(isEn() ? s.en : s.ar) + "</div>" +
         (isEn() ? "" : '<div class="std-en">' + esc(s.en) + "</div>") +
@@ -716,8 +718,8 @@
       '<div class="wrap">' +
       '<div class="section-label">' + L("sec_ready") + "</div>" +
       '<div class="std-list">' + ready.map(card).join("") + "</div>" +
-      '<div class="section-label">' + L("sec_soon") + "</div>" +
-      '<div class="std-list">' + soon.map(card).join("") + "</div>" +
+      (soon.length ? '<div class="section-label">' + L("sec_soon") + "</div>" +
+        '<div class="std-list">' + soon.map(card).join("") + "</div>" : "") +
       siteFooter() +
       "</div>";
 
@@ -776,24 +778,23 @@
       body + "</section>";
   }
 
-  function videoHtml(tp) {
-    var list = asList(tp.episode).filter(function (e) { return e && e.video; });
-    if (!list.length) return "";
-    return list.map(function (e) {
-      return '<a class="video-btn" href="' + videoUrl(e.video) + '" target="_blank" rel="noopener">' +
-        '<span class="play">▶</span>' +
-        "<span><span class=\"v-txt\">" + L("video_watch", { n: e.n, name: esc(e.name) }) + "</span>" +
-        '<span class="v-sub">' + L("video_sub") + "</span></span></a>";
-    }).join("");
-  }
-
+  /* الأخطاء الشائعة: كل خطأ كارت لوحده بعنوان قصير، زي الشرح العملي بالظبط —
+     مش كلام مرصوص في كارت واحد. */
   function realityCardHtml(r) {
-    return '<div class="card">' +
-      '<div class="sub-label"><span class="dot bad"></span>' + L("real_problems") + "</div>" + itemsHtml(r.problems) +
-      '<div class="sub-label"><span class="dot warn"></span>' + L("real_judge") + "</div>" + itemsHtml(r.judgements) +
-      '<div class="sub-label"><span class="dot ok"></span>' + L("real_mismatch") + "</div>" + itemsHtml(r.mismatches) +
-      (r.odoo ? '<div class="odoo-note"><b>Odoo:</b> ' + t(r.odoo) + "</div>" : "") +
-      "</div>";
+    if (!r) return "";
+    var out = "";
+    function group(label, dot, items) {
+      if (!items || !items.length) return;
+      out += '<div class="sub-label"><span class="dot ' + dot + '"></span>' + label + "</div>";
+      items.forEach(function (it) {
+        out += '<div class="card explain"><div class="ex-head">' + esc(it.t) + "</div>" +
+          "<p>" + t(it.b) + "</p></div>";
+      });
+    }
+    group(L("real_problems"), "bad", r.problems);
+    group(L("real_judge"), "warn", r.judgements);
+    group(L("real_mismatch"), "ok", r.mismatches);
+    return out ? '<div class="ex-wrap">' + out + "</div>" : "";
   }
 
   function quizCtaHtml(slug, tp) {
@@ -877,8 +878,6 @@
         body: '<div class="card"><p class="prof-lead">' + L("entry_empty") + "</p>" +
           '<a class="btn ghost" href="#/s/' + slug + "/t/" + tp.n + "/q/" + tp.quiz.theory.length + '">' + L("practical_q") + "</a></div>" });
     }
-    var vids = videoHtml(tp);
-    if (vids) secs.push({ id: "video", chip: L("sec_video"), title: L("sec_video"), body: vids });
     secs.push({ id: "reality", chip: L("sec_reality_chip"), title: L("sec_reality"),
       body: realityCardHtml(tp.reality) });
     secs.push({ id: "quiz", chip: L("sec_quiz"), title: L("sec_quiz"), body: quizCtaHtml(slug, tp) });

@@ -1,4 +1,4 @@
-/* IAS 2 — English mirror of data-ias2-t2.js */
+/* IAS2 — English mirror of data-ias2-t2.js */
 window.IAS2_EN = window.IAS2_EN || { topics: [], exam: null };
 
 window.IAS2_EN.topics[3] = {
@@ -16,38 +16,6 @@ window.IAS2_EN.topics[3] = {
    "And at the end: the lower of cost and net realisable value."
   ]
  },
- "episode": [
-  {
-   "n": 2,
-   "name": "Cost of purchase",
-   "video": "1Sm0WRH_mir3UgHlj8r7ae2_Vp0ZPJIuX"
-  },
-  {
-   "n": 3,
-   "name": "Cost of conversion",
-   "video": "15-sMqF2-QStZv5IMG5GuS0MvzRqjzwGL"
-  },
-  {
-   "n": 4,
-   "name": "Other costs and exclusions",
-   "video": "1MtOeGYK9Nj1R-NBw7kayDSKCiy6D6EA6"
-  },
-  {
-   "n": 5,
-   "name": "Measurement techniques",
-   "video": "1OrSV0kl67Dc3HI7IKeHvkMSkS3LMdYR2"
-  },
-  {
-   "n": 6,
-   "name": "Cost formulas",
-   "video": "1UY-qK7rmq7SD58gT25bu-e2AY9zhMtph"
-  },
-  {
-   "n": 7,
-   "name": "Net realisable value, write-down and reversal",
-   "video": "1l-dgC1lyZbvPhqkYF-XTpoetwTe_KOzZ"
-  }
- ],
  "paras": [
   "IAS 2.9",
   "IAS 2.10",
@@ -940,260 +908,71 @@ window.IAS2_EN.topics[3] = {
   "mismatches": [
    {
     "t": "The invoice does not carry everything",
-    "b": "If customs and transport are on the supplier's own invoice, Odoo brings them into cost automatically. If they are paid to a shipping company or to customs directly, you need Landed Costs, otherwise they stay as an expense against inventory rather than inside it."
-   },
-   {
-    "t": "Odoo absorbs on the actual",
-    "b": "The system builds the manufacturing order cost from materials and actual work centres. There is no setting for normal capacity, so if production is below capacity you will absorb all the fixed cost into the units produced, and that is wrong under ¶13."
-   },
-   {
-    "t": "Odoo does not separate the financing element",
-    "b": "A distant due date on a purchase bill records the whole difference in the purchase price. You need a manual interest entry over the financing period, otherwise inventory is inflated and the expense disappears."
-   },
-   {
-    "t": "The retail method does not exist in Odoo",
-    "b": "Odoo has FIFO, Average and Standard only. The retail method needs a calculation outside the system and the result loaded back, or a custom report."
-   },
-   {
-    "t": "Odoo matches the Standard on this point",
-    "b": "Odoo has FIFO, Average and Standard, and no LIFO. So if you come from an old system on LIFO, you have to convert to a permitted method, and the difference hits the opening balances."
-   },
-   {
-    "t": "Odoo shows the valuation but does not compare",
-    "b": "The Valuation report gives carrying value item by item, but there is no NRV in it and no reversal ceiling. The comparison and the adjustment happen on paper or in another program, then a manual entry or Adjust Valuation."
+    "b": "When customs and transport sit on the supplier's own invoice they are part of the cost of purchase. When they are paid to a shipping company or to customs directly, they still have to be added to the cost of inventory, otherwise they stay an expense against inventory rather than inside it."
    }
-  ],
-  "odoo": "Purchase → Bills for the invoice. Then Inventory → Operations → Landed Costs to spread customs and transport over the receipt. · Manufacturing → Orders: the manufacturing order cost = materials + work centre cost. Under-absorption has to be dealt with by a manual entry or an allocation across cost centres. · Nothing stops you charging storage or waste to inventory; it takes a manual entry or an allocation to an expense account. Deferred purchase comes from Purchase → Bills with a due date, and the interest is a manual entry. · Inventory → Configuration → Product Categories → Costing Method = Standard Price. Variances come from Adjust Valuation, or from a calculation outside the system in the retail case. · Inventory → Configuration → Product Categories → Costing Method = FIFO / Average / Standard. Reports come from Inventory → Reporting → Valuation. Set Tracking = Serial / Lot number if you are going to use specific identification. · Inventory → Reporting → Valuation for the item by item comparison. The write-down and the reversal come from Adjust Valuation or a manual entry, and Odoo does not calculate the reversal ceiling."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "The lower of cost and net realisable value rule applies:",
+    "q": "Invoice 240,000 with a 10% trade discount, non-recoverable customs 30,000, transport to the store 8,000. Cost of purchase?",
     "opts": [
-     "Once at the end of the financial year",
-     "At every reporting date",
-     "Only when the price falls",
-     "Only to imported goods"
+     "278,000",
+     "254,000",
+     "246,000",
+     "240,000"
     ],
     "a": 1,
-    "why": "The Standard says inventory is measured at the lower of cost and NRV, and the rule applies at every reporting date, not once.",
-    "ref": "IAS 2.9"
+    "ref": "IAS 2.11",
+    "why": "240,000 − 24,000 = 216,000, plus 30,000 and 8,000 gives 254,000. The trade discount is deducted; customs and transport are added."
    },
    {
-    "q": "Which of these costs is included in the cost of purchase of inventory?",
+    "q": "Storage costs after production is complete (not a production stage):",
     "opts": [
-     "Recoverable VAT",
-     "Non-refundable customs duties",
-     "Selling expenses",
-     "General administrative expenses"
+     "Added to inventory",
+     "Expensed in the period",
+     "Allocated to units",
+     "Deferred until sale"
     ],
     "a": 1,
-    "why": "Cost of purchase includes customs and non-refundable taxes. Recoverable tax is not included, and selling and administrative expenses are recorded as expenses.",
-    "ref": "IAS 2.11"
+    "ref": "IAS 2.16",
+    "why": "Storage after production does not bring the goods to their present location and condition, so it is expensed."
    },
    {
-    "q": "How are trade discounts and rebates treated?",
+    "q": "A plant produces 8,000 units against normal capacity of 10,000. Fixed costs are 100,000. What is absorbed?",
     "opts": [
-     "Recorded as income",
-     "Deducted from the cost of purchase",
-     "Spread over the financing period",
-     "Added to cost"
+     "100,000",
+     "80,000",
+     "20,000",
+     "125,000"
     ],
     "a": 1,
-    "why": "Trade discounts, rebates and similar items are deducted when determining the cost of purchase, not treated as income.",
-    "ref": "IAS 2.11"
+    "ref": "IAS 2.13",
+    "why": "Absorb on normal capacity: 10 per unit × 8,000 = 80,000; the remaining 20,000 is unabsorbed and expensed."
    },
    {
-    "q": "A company received goods and paid a shipping company 8,000 to move them to the warehouse. The right treatment is:",
+    "q": "A two-year deferred purchase at a price above the cash price. The difference is:",
     "opts": [
-     "Freight expense in profit or loss",
-     "Added to the cost of purchase of the inventory",
-     "Charged to the supplier account",
-     "Spread over the financing period"
+     "Part of inventory cost",
+     "A financing element spread over two years",
+     "An immediate expense",
+     "Deferred income"
     ],
     "a": 1,
-    "why": "Transport and handling are costs directly attributable to acquiring the goods, so they go into the cost of purchase.",
-    "ref": "IAS 2.11"
+    "ref": "IAS 2.18",
+    "why": "Inventory takes the cash price; the difference is finance cost spread over the financing period."
    },
    {
-    "q": "Fixed production overheads are allocated on the basis of:",
+    "q": "Abnormal waste in manufacturing:",
     "opts": [
-     "Actual production",
-     "Normal capacity",
-     "The highest production in the company's history",
-     "Maximum capacity"
+     "Absorbed into the cost of good units",
+     "Expensed in the period",
+     "Allocated across production",
+     "Deferred"
     ],
     "a": 1,
-    "why": "Allocation is on normal capacity: the level expected on average under normal circumstances, allowing for planned maintenance.",
-    "ref": "IAS 2.13"
-   },
-   {
-    "q": "If production is below normal capacity, the unallocated fixed cost:",
-    "opts": [
-     "Is charged to the units produced",
-     "Is carried forward to the next period",
-     "Is recorded as an expense in the same period",
-     "Is charged to opening inventory"
-    ],
-    "a": 2,
-    "why": "The amount per unit does not rise because production was low, and the unallocated difference is an expense of the period in which it arose.",
-    "ref": "IAS 2.13"
-   },
-   {
-    "q": "In periods of abnormally high production, the fixed cost per unit:",
-    "opts": [
-     "Rises",
-     "Falls",
-     "Stays the same",
-     "Is not calculated"
-    ],
-    "a": 1,
-    "why": "It falls, so that inventory is not measured above cost.",
-    "ref": "IAS 2.13"
-   },
-   {
-    "q": "Which of these is recorded as an expense in the period it arises?",
-    "opts": [
-     "Customs on goods purchased",
-     "Transport of the goods to the warehouse",
-     "Storage costs not necessary for production",
-     "Direct materials"
-    ],
-    "a": 2,
-    "why": "Storage is recorded as an expense unless it is a necessary stage in production before a further production stage.",
-    "ref": "IAS 2.16"
-   },
-   {
-    "q": "If a purchase is on deferred terms and carries a financing element, the difference between the cash price and the amount paid later:",
-    "opts": [
-     "Is added to the cost of inventory",
-     "Is recorded as interest over the financing period",
-     "Is deferred as income",
-     "Is not recorded"
-    ],
-    "a": 1,
-    "why": "The financing element is recorded as interest over the financing period, not as part of the cost of inventory.",
-    "ref": "IAS 2.18"
-   },
-   {
-    "q": "The cost of designing a product for a specific customer, incurred before production and specific to that product:",
-    "opts": [
-     "Is an expense in the period it arises",
-     "Goes into the cost of inventory because it brings the product to its present condition",
-     "Is spread over 5 years",
-     "Is charged directly to the customer"
-    ],
-    "a": 1,
-    "why": "The Standard gives the cost of designing a product for a specific customer as an example of costs that may be charged to inventory, because they bring the inventory to its present condition.",
-    "ref": "IAS 2.15"
-   },
-   {
-    "q": "Using standard cost is allowed on condition that:",
-    "opts": [
-     "It stays fixed every year",
-     "The results approximate cost",
-     "It is used together with LIFO",
-     "The auditor agrees"
-    ],
-    "a": 1,
-    "why": "Standard cost and the retail method are allowed as a convenience provided the result approximates cost, and standard cost is reviewed regularly.",
-    "ref": "IAS 2.21"
-   },
-   {
-    "q": "Under the retail method, how is the cost of inventory worked out?",
-    "opts": [
-     "Selling price less the appropriate gross margin percentage",
-     "Selling price",
-     "Average cost",
-     "The price of the latest purchase"
-    ],
-    "a": 0,
-    "why": "The selling value is reduced by the gross margin percentage, and that percentage takes account of goods whose price has been marked down.",
-    "ref": "IAS 2.22"
-   },
-   {
-    "q": "Standard cost must:",
-    "opts": [
-     "Stay fixed so comparisons hold",
-     "Be reviewed and revised in the light of current conditions",
-     "Change every month",
-     "Match the latest purchase"
-    ],
-    "a": 1,
-    "why": "The Standard says standard cost is reviewed regularly and revised where necessary in the light of current conditions.",
-    "ref": "IAS 2.21"
-   },
-   {
-    "q": "Specific identification of the cost of items is required when the items:",
-    "opts": [
-     "Are similar and repetitive",
-     "Are not interchangeable, or are segregated for a specific project",
-     "Have fallen in price",
-     "Are imported"
-    ],
-    "a": 1,
-    "why": "Items that are not interchangeable, and goods or services produced and segregated for specific projects, have their cost determined by identifying the individual items.",
-    "ref": "IAS 2.23"
-   },
-   {
-    "q": "The cost formulas permitted for inventory other than the items in ¶23:",
-    "opts": [
-     "FIFO or weighted average",
-     "FIFO or LIFO",
-     "LIFO or average",
-     "Any formula"
-    ],
-    "a": 0,
-    "why": "FIFO or weighted average are permitted. LIFO is not.",
-    "ref": "IAS 2.25"
-   },
-   {
-    "q": "A company must use the same cost formula for:",
-    "opts": [
-     "All inventory",
-     "Inventory of a similar nature and use",
-     "Each department separately",
-     "Imported inventory only"
-    ],
-    "a": 1,
-    "why": "The same formula applies to all inventory of a similar nature and use, and a different formula can be justified for inventory of a different nature.",
-    "ref": "IAS 2.25"
-   },
-   {
-    "q": "A write-down to net realisable value is done:",
-    "opts": [
-     "At company level",
-     "Item by item, and similar items may be grouped",
-     "At the 'finished goods' category level",
-     "At segment level"
-    ],
-    "a": 1,
-    "why": "Item by item, and grouping is allowed for items of a similar nature or that are related. Grouping by a broad classification such as finished goods, or by an entire segment, is not allowed.",
-    "ref": "IAS 2.29"
-   },
-   {
-    "q": "A reversal of a write-down in later periods:",
-    "opts": [
-     "Is prohibited",
-     "Is open with no ceiling",
-     "Is limited to the original write-down and capped at cost",
-     "Is recorded as revenue"
-    ],
-    "a": 2,
-    "why": "The reversal is limited to the amount of the original write-down, and the new carrying amount is the lower of cost and the revised NRV.",
-    "ref": "IAS 2.33"
-   },
-   {
-    "q": "Which of these is not a reason to write inventory down?",
-    "opts": [
-     "The inventory was damaged",
-     "The selling price fell",
-     "The cost of completion increased",
-     "The company changed its cost formula from FIFO to average"
-    ],
-    "a": 3,
-    "why": "Changing the cost formula is a change of accounting policy, not a reason why cost is not recoverable. The reasons are damage, obsolescence, a fall in price, and higher costs of completion or sale.",
-    "ref": "IAS 2.28"
+    "ref": "IAS 2.16",
+    "why": "Abnormal waste is not a production cost; it is expensed in its own period."
    }
   ],
   "practical": [

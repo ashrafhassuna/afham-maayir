@@ -1,4 +1,4 @@
-/* IFRS 15 — English mirror of data-ifrs15-t1.js */
+/* IFRS15 — English mirror of data-ifrs15-t1.js */
 window.IFRS15_EN = window.IFRS15_EN || { topics: [], exam: null };
 
 window.IFRS15_EN.topics[0] = {
@@ -50,34 +50,69 @@ window.IFRS15_EN.topics[0] = {
     "t": "Treating control as legal title",
     "b": "Not always the same. You can transfer an item and keep a repurchase right (a sale and repurchase), and then it is financing, not revenue."
    }
-  ],
-  "odoo": "In Odoo, revenue posts on delivery confirmation, not on sales order confirmation. Review the recognition policy at company level before closing the month."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "When is revenue recognised under the standard?",
+    "q": "Goods delivered on 20 December, paid in January, invoiced 25 December. Revenue is recognised:",
     "opts": [
-     "When cash is collected",
-     "When the invoice is issued",
-     "When control of the goods or service transfers to the customer",
-     "When the contract is signed"
+     "In January on collection",
+     "On 20 December on delivery",
+     "On 25 December on the invoice",
+     "On signing"
     ],
-    "a": 2,
+    "a": 1,
     "ref": "IFRS 15.31",
-    "why": "Recognition is tied to the transfer of control, not to collection or invoicing."
+    "why": "Recognition follows the transfer of control, which happened on delivery, not the invoice or the cash."
    },
    {
-    "q": "Revenue is measured at:",
+    "q": "Goods sell for 1,000 and a 10% return is expected. The transaction price is:",
     "opts": [
-     "List price",
-     "The amount the entity expects to be entitled to for what it transferred",
-     "Cost plus a fixed margin",
-     "Cash collected"
+     "1,000",
+     "900",
+     "1,100",
+     "1,000 until a return happens"
     ],
     "a": 1,
     "ref": "IFRS 15.47",
-    "why": "The transaction price is the amount expected to be entitled to, after expected discounts, returns and penalties."
+    "why": "The transaction price is the amount expected to be entitled to, after the expected return from the start."
+   },
+   {
+    "q": "A customer pays a 200,000 deposit before delivery. At the payment date:",
+    "opts": [
+     "Revenue of 200,000",
+     "A contract liability of 200,000",
+     "A contract asset",
+     "Deferred revenue in equity"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.106",
+    "why": "Collecting before delivery is a contract liability, not revenue, until control transfers."
+   },
+   {
+    "q": "Two companies in the same business recognised revenue differently. How does the standard fix that?",
+    "opts": [
+     "By setting a minimum revenue",
+     "With one control-based rule and five steps for everyone",
+     "By leaving it to each sector",
+     "By adopting management policy"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.1",
+    "why": "The aim is comparability through one rule, not a method per sector."
+   },
+   {
+    "q": "Control has passed but the seller keeps a right to repurchase. That is:",
+    "opts": [
+     "Full revenue",
+     "Financing, not revenue",
+     "Deferred revenue",
+     "Other comprehensive income"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.B66",
+    "why": "A sale with a repurchase right is accounted for as financing, because control has not really passed."
    }
   ]
  }
@@ -95,11 +130,6 @@ window.IFRS15_EN.topics[1] = {
    "A contract must be enforceable and create rights and obligations for both parties.",
    "Something that is not a contract, such as a gift or a forced sale, is outside the standard."
   ]
- },
- "episode": {
-  "n": 1,
-  "name": "The five step model",
-  "video": "1m6tJz3Cr6s_qcx7_MTPY0GB43RaFoDPb"
  },
  "paras": [
   "IFRS 15.5",
@@ -149,48 +179,71 @@ window.IFRS15_EN.topics[1] = {
   "mismatches": [
    {
     "t": "An invoice is not a contract",
-    "b": "In Odoo the invoice is generated after delivery. Revenue recognition follows the contract and the transfer of control, not the invoice date. If the order is recorded a month before the invoice, revenue comes before the invoice."
+    "b": "The invoice is generated after delivery, and revenue follows the contract and the transfer of control, not the invoice date. If the order is recorded a month before the invoice, revenue comes before the invoice."
    }
-  ],
-  "odoo": "Recurring revenue contracts are recorded in Odoo as sale subscriptions or contracts, and each sales order stays an execution document inside the contract. The difference between a framework agreement and a binding contract is what decides whether revenue is recorded or deferred."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "Which of these contracts is outside the scope of IFRS 15?",
+    "q": "A quotation sent to a prospective customer, not yet accepted, is:",
     "opts": [
-     "Selling goods to customers on instalments",
-     "A lease contract that falls under IFRS 16",
-     "An annual maintenance contract with a customer",
-     "A contract to deliver a project for a fixed fee"
+     "A contract within the standard",
+     "Not a contract, because it is not enforceable",
+     "A contract with no revenue",
+     "A contract if written"
     ],
     "a": 1,
-    "why": "The Standard excludes leases (IFRS 16), insurance (IFRS 17), financial instruments (IFRS 9 and the investment standards), and non-monetary exchanges between companies in the same line of business.",
-    "ref": "IFRS 15.5"
+    "ref": "IFRS 15.9",
+    "why": "A contract must create enforceable rights and obligations for both parties. A quotation does not."
    },
    {
-    "q": "A party that shares the risks and benefits of developing an asset with the company: is it a customer?",
+    "q": "An oral agreement where the company delivers and the customer pays is:",
     "opts": [
-     "Yes, any party that contracts and receives money is a customer",
-     "No, because it does not obtain the output of ordinary activities",
-     "Yes, if the contract is in writing",
-     "No, unless it paid a deposit"
+     "Not a contract because it is oral",
+     "A contract if the rights and obligations are clear and enforceable",
+     "A contract only once invoiced",
+     "Outside the standard"
     ],
     "a": 1,
-    "why": "A customer contracts to obtain goods or services that are the output of ordinary activities. A party sharing risks and benefits is not a customer.",
-    "ref": "IFRS 15.6"
+    "ref": "IFRS 15.9",
+    "why": "Writing is not required; the test is enforceable rights and obligations."
    },
    {
-    "q": "An oral contract with a customer created enforceable rights and obligations. How is it treated?",
+    "q": "A government grant with nothing given in return is:",
     "opts": [
-     "No revenue until it is written and signed",
-     "It is treated as a contract and the Standard applies to it",
-     "It is always recorded as deferred revenue",
-     "It is recorded only if there is a deposit"
+     "Within the standard, the government is a customer",
+     "Outside it, because a grant is not consideration for goods or services",
+     "Within it if invoiced",
+     "Within it if written"
     ],
     "a": 1,
-    "why": "Contracts may be written, oral, or implied by customary business practices, and what matters is legal enforceability.",
-    "ref": "IFRS 15.10"
+    "ref": "IFRS 15.5",
+    "why": "The standard covers contracts with customers for goods or services. Grants are covered by IAS 20."
+   },
+   {
+    "q": "A party paid to help a company sell to end users is:",
+    "opts": [
+     "A customer",
+     "Not a customer, because it is an intermediary",
+     "A customer if it pays",
+     "A customer if contracted"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.6",
+    "why": "A customer obtains goods or services for itself. An intermediary helping a sale is not the customer."
+   },
+   {
+    "q": "A contract has one performance obligation, already satisfied. Are all five steps still needed?",
+    "opts": [
+     "Yes, in order",
+     "No, the steps apply as far as the contract needs, and the answer is the same",
+     "No, the steps are optional",
+     "Yes, even with no contract"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.IN7",
+    "why": "The steps are a framework to reach the answer; a simple contract runs through them quickly."
    }
   ],
   "practical": {

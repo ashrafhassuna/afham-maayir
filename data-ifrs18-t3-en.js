@@ -1,4 +1,4 @@
-/* IFRS 18 — English mirror of data-ifrs18-t3.js */
+/* IFRS18 — English mirror of data-ifrs18-t3.js */
 window.IFRS18_EN = window.IFRS18_EN || { topics: [], exam: null };
 
 window.IFRS18_EN.topics[6] = {
@@ -53,34 +53,69 @@ window.IFRS18_EN.topics[6] = {
     "t": "Liquidity presentation for an ordinary trading company",
     "b": "The exception serves banks and entities where liquidity is more useful. A trading company presents current and non-current."
    }
-  ],
-  "odoo": "In Odoo, the account's classification as current or non-current in the chart of accounts builds the statement. Review new accounts before closing."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "Deferred tax assets are:",
+    "q": "A deferred tax asset is:",
     "opts": [
      "Current",
      "Non-current",
      "Not classified as current or non-current",
-     "Whatever management decides"
+     "Management choice"
     ],
     "a": 2,
     "ref": "IFRS 18.98",
-    "why": "The standard prohibits classifying them as current; they are presented in a separate line."
+    "why": "The standard prohibits classifying it as current; it is presented separately."
    },
    {
-    "q": "The exception to current/non-current presentation permits:",
+    "q": "An operating cycle of 18 months. Inventory expected to sell in 15 months is:",
     "opts": [
-     "Any presentation you like",
-     "A liquidity presentation when it is more useful",
-     "Hiding liabilities",
-     "Net presentation"
+     "Non-current because it exceeds 12 months",
+     "Current because the operating cycle is 18 months",
+     "Always non-current",
+     "By liquidity"
     ],
     "a": 1,
-    "ref": "IFRS 18.96",
-    "why": "A liquidity presentation is permitted when more useful, such as for banks, with disclosure of the long-dated portion."
+    "ref": "IFRS 18.99",
+    "why": "Current is set by the operating cycle or 12 months, whichever is longer."
+   },
+   {
+    "q": "A loan due in 3 years with an unconditional right to defer, but an intention to repay within a year:",
+    "opts": [
+     "Current because of the intention",
+     "Non-current because the right is unconditional",
+     "Always current",
+     "Split"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.102",
+    "why": "The unconditional right to defer governs, not the intention."
+   },
+   {
+    "q": "A bank presents assets by liquidity. It must:",
+    "opts": [
+     "Disclose the amount beyond 12 months for each line",
+     "Nothing",
+     "Also present current and non-current",
+     "Get consent"
+    ],
+    "a": 0,
+    "ref": "IFRS 18.97",
+    "why": "A liquidity presentation is permitted with disclosure of amounts beyond 12 months."
+   },
+   {
+    "q": "One line combines amounts due within and beyond 12 months:",
+    "opts": [
+     "No disclosure",
+     "Disclose the amount beyond 12 months",
+     "Must be split on the face",
+     "Remove it"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.97",
+    "why": "Disclosure of the long-dated portion is required for each such line."
    }
   ]
  },
@@ -171,25 +206,24 @@ window.IFRS18_EN.topics[7] = {
     "t": "\"Equity\" means \"share capital\"",
     "b": "Equity is every component: capital, share premium, reserves, retained earnings and accumulated comprehensive income."
    }
-  ],
-  "odoo": "In Odoo, distributions post to an equity account, not an expense. Check the account's classification before the statement."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "Distributions to owners are presented:",
+    "q": "Dividends to owners are:",
     "opts": [
-     "As an expense in profit or loss",
-     "In the statement of changes in equity",
-     "In other comprehensive income",
-     "Only in the notes"
+     "An expense in profit or loss",
+     "A transaction with owners in the statement of changes in equity",
+     "Other comprehensive income",
+     "A note only"
     ],
     "a": 1,
     "ref": "IFRS 18.107",
-    "why": "They are transactions with owners, presented in the statement of changes in equity."
+    "why": "Dividends are not an expense; they are presented as transactions with owners."
    },
    {
-    "q": "A change in ownership interest in a subsidiary without losing control is:",
+    "q": "Selling part of a subsidiary while keeping control:",
     "opts": [
      "A gain in profit or loss",
      "A transaction with owners in equity",
@@ -198,7 +232,43 @@ window.IFRS18_EN.topics[7] = {
     ],
     "a": 1,
     "ref": "IFRS 18.107",
-    "why": "It is a transaction with owners in their capacity as owners, not a trading result."
+    "why": "Without losing control the difference is presented in equity, not profit."
+   },
+   {
+    "q": "A retrospective correction of a material error is presented:",
+    "opts": [
+     "In profit",
+     "For each component of equity in the statement",
+     "Notes only",
+     "In assets"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.107",
+    "why": "The effect of retrospective application is presented for each component of equity."
+   },
+   {
+    "q": "The statement starts from:",
+    "opts": [
+     "Profit",
+     "The opening balance of each component of equity",
+     "Total assets",
+     "Distributions"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.107",
+    "why": "It reconciles the opening balance of each component to the closing balance."
+   },
+   {
+    "q": "Treasury shares bought back are:",
+    "opts": [
+     "An expense",
+     "A transaction with owners in equity",
+     "Other comprehensive income",
+     "An asset"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.107",
+    "why": "A buyback is a transaction with owners in their capacity as owners."
    }
   ]
  },
@@ -289,34 +359,69 @@ window.IFRS18_EN.topics[8] = {
     "t": "An MPM is a prohibited non-GAAP measure",
     "b": "It is permitted, with a definition, a reconciliation and the reason. What is prohibited is presenting it unexplained."
    }
-  ],
-  "odoo": "In Odoo there is nothing to configure for the notes; they are written outside the system. Keep the reconciliation file for any management measure beside the statements."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "A management-defined performance measure must be:",
+    "q": "An \"adjusted operating profit\" used with investors must be:",
     "opts": [
-     "Removed from the statements",
-     "Disclosed with a definition and a reconciliation to the nearest specified subtotal",
+     "Removed",
+     "Disclosed with a definition and a reconciliation to the nearest specified subtotal, and the reason",
      "Presented at the top of the statement",
      "Computed under the standard"
     ],
     "a": 1,
     "ref": "IFRS 18.117",
-    "why": "The standard requires the definition, reconciliation, reason, and the tax and NCI effect."
+    "why": "An MPM is disclosed with its definition, reconciliation and why it is useful, plus the tax and NCI effect."
    },
    {
     "q": "The notes must include:",
     "opts": [
      "Only the statement figures",
      "The basis of preparation, material policies, and what the standards require",
-     "Only management's view",
+     "Management opinion",
      "Nothing is required"
     ],
-    "a": 0,
+    "a": 1,
     "ref": "IFRS 18.113",
-    "why": "Basis and policies, everything required and not presented, and anything needed to understand the statements."
+    "why": "Three parts: basis and policies, everything required and not presented, and anything needed to understand the statements."
+   },
+   {
+    "q": "Each item in the statements must:",
+    "opts": [
+     "Be repeated in the notes",
+     "Carry a cross-reference to its note",
+     "Be removed",
+     "Be aggregated"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.114",
+    "why": "The standard requires a systematic order and a cross-reference for each item."
+   },
+   {
+    "q": "Immaterial information in the notes:",
+    "opts": [
+     "Kept for safety",
+     "Removed so it does not obscure what matters",
+     "Put at the end",
+     "Repeated"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.114",
+    "why": "Padding hides what matters; disclosure is not a place for volume."
+   },
+   {
+    "q": "An amount in the notes included in more than one line item:",
+    "opts": [
+     "Repeated",
+     "The note must say which line item it is included in",
+     "Removed",
+     "Allocated"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.114",
+    "why": "The standard requires identifying the line item or items in which the amount is included."
    }
   ]
  }

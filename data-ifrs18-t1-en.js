@@ -1,4 +1,4 @@
-/* IFRS 18 — English mirror of data-ifrs18-t1.js */
+/* IFRS18 — English mirror of data-ifrs18-t1.js */
 window.IFRS18_EN = window.IFRS18_EN || { topics: [], exam: null };
 
 window.IFRS18_EN.topics[0] = {
@@ -53,34 +53,69 @@ window.IFRS18_EN.topics[0] = {
     "t": "Confusing old and new \"operating profit\"",
     "b": "Before, each company computed it its own way. Now it has a fixed definition: every item in the operating category. The number can differ from what the company used to report."
    }
-  ],
-  "odoo": "In Odoo, the shape of the P&L comes from Accounting → Configuration → Settings and the chart of accounts and reports. Review each account's classification before the first statement in the new shape."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "What does this standard govern?",
+    "q": "A company uses an \"adjusted profit\" measure with investors. IFRS 18 requires:",
     "opts": [
-     "Measurement of revenue",
-     "Presentation and disclosure in the financial statements",
-     "Measurement of property, plant and equipment",
-     "Recognition of liabilities"
+     "Prohibiting it",
+     "Disclosing its definition and a reconciliation to the nearest specified subtotal",
+     "Presenting it at the top of the statement",
+     "Computing it under the standard"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.117",
+    "why": "Management measures are permitted, but disclosed with a definition and a reconciliation."
+   },
+   {
+    "q": "IFRS 18 replaces:",
+    "opts": [
+     "IAS 7",
+     "IAS 1",
+     "IAS 8",
+     "IFRS 15"
     ],
     "a": 1,
     "ref": "IFRS 18.1",
-    "why": "IFRS 18 is a presentation and disclosure standard. Measurement sits in standards such as IFRS 15 and IAS 16."
+    "why": "It supersedes IAS 1 Presentation of Financial Statements."
    },
    {
-    "q": "Which standard does it replace?",
+    "q": "The shape of the P&L changed but no number changed. Expected?",
     "opts": [
-     "IAS 7",
-     "IAS 8",
-     "IAS 1",
-     "IAS 16"
+     "No, the numbers must change",
+     "Yes, the standard governs presentation, not measurement",
+     "Yes, and it means nothing changed",
+     "No, revenue must change"
     ],
-    "a": 2,
+    "a": 1,
     "ref": "IFRS 18.1",
-    "why": "IFRS 18 supersedes IAS 1 Presentation of Financial Statements. IAS 7 covers cash flows and IAS 8 policies."
+    "why": "It is a presentation and disclosure standard; figures can stay the same while their place changes."
+   },
+   {
+    "q": "After the standard, \"operating profit\" is:",
+    "opts": [
+     "An optional number management defines",
+     "A fixed definition: every item in the operating category",
+     "The same as every company reported before",
+     "Gone"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.70",
+    "why": "The definition is now fixed, so the number can differ from what a company used to report."
+   },
+   {
+    "q": "Which of these is not new in IFRS 18?",
+    "opts": [
+     "The five categories",
+     "The three mandatory subtotals",
+     "Disclosure of management measures",
+     "The accrual basis"
+    ],
+    "a": 3,
+    "ref": "IFRS 18.27",
+    "why": "The accrual basis was in IAS 1 and is unchanged; the categories, subtotals and measures are new."
    }
   ]
  }
@@ -135,34 +170,69 @@ window.IFRS18_EN.topics[1] = {
     "t": "\"General purpose\" means \"published\"",
     "b": "General purpose describes the intended users (investors, lenders), not merely that the statements were printed somewhere."
    }
-  ],
-  "odoo": "Nothing in Odoo configures the scope itself; what matters is that the reports you give investors follow the new shape."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "IFRS 18 applies to:",
+    "q": "An internal monthly management pack. Does IFRS 18 apply?",
     "opts": [
-     "Internal management reports",
-     "General purpose financial statements prepared under IFRS",
-     "Tax statements",
-     "Monthly management packs"
+     "Yes",
+     "No, it applies to general purpose financial statements",
+     "Yes if published",
+     "Yes if in English"
     ],
     "a": 1,
     "ref": "IFRS 18.2",
     "why": "The scope is general purpose financial statements prepared under IFRS."
    },
    {
-    "q": "The statement of cash flows:",
+    "q": "The statement of cash flows under IFRS 18:",
     "opts": [
-     "Is wholly outside IFRS 18",
-     "Keeps its detail in IAS 7, with the general requirements of IFRS 18 applying too",
-     "Is now covered only by IFRS 18",
-     "Is no longer required"
+     "Wholly outside it",
+     "Detail in IAS 7, with the general requirements of IFRS 18 applying too",
+     "Covered only by IFRS 18 now",
+     "No longer required"
     ],
     "a": 1,
     "ref": "IFRS 18.3",
-    "why": "IAS 7 governs the detail; the general requirements of IFRS 18 apply as well."
+    "why": "IAS 7 governs the detail; the general requirements (fair presentation, materiality, aggregation) apply as well."
+   },
+   {
+    "q": "Statements prepared on a tax basis. The standard:",
+    "opts": [
+     "Applies",
+     "Does not apply, because they are not prepared under IFRS",
+     "Applies to profits only",
+     "Applies if written"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.2",
+    "why": "The accounting basis decides the scope; a tax basis is not IFRS."
+   },
+   {
+    "q": "Consolidated and separate statements:",
+    "opts": [
+     "The standard covers consolidated only",
+     "It covers both",
+     "Separate only",
+     "No rule"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.2",
+    "why": "The standard applies to consolidated and separate statements alike."
+   },
+   {
+    "q": "\"General purpose\" means:",
+    "opts": [
+     "Published in a newspaper",
+     "Intended for investors, lenders and other users",
+     "Approved by government",
+     "Translated"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.2",
+    "why": "General purpose is defined by the intended users, not by publication."
    }
   ]
  }
@@ -224,34 +294,69 @@ window.IFRS18_EN.topics[2] = {
     "t": "Confusing materiality with aggregation",
     "b": "Aggregation is no excuse to hide a material item. If it is material, it is presented separately even when small in amount."
    }
-  ],
-  "odoo": "In Odoo, lock dates and the recognition policy protect the accrual basis. Review Accounting → Settings before issuing any statement."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "Fair presentation means:",
+    "q": "A company is unsure it can continue. Required:",
     "opts": [
-     "Presenting better numbers than reality",
-     "Faithfully representing transactions while complying with the standards",
-     "Ignoring a standard that does not suit you",
-     "Always presenting historical cost"
+     "Prepare on a going concern basis and disclose the uncertainty",
+     "Change the basis without disclosure",
+     "Say nothing",
+     "Prepare tax statements"
     ],
-    "a": 1,
+    "a": 0,
     "ref": "IFRS 18.9",
-    "why": "Fair presentation is achieved through compliance plus sufficient disclosure; it is not a licence to depart."
+    "why": "A material uncertainty is disclosed; if the entity is not a going concern, the basis changes."
    },
    {
-    "q": "A complete set of financial statements includes:",
+    "q": "A company recognises revenue on collection. That breaches:",
     "opts": [
-     "Only the statement of financial position and profit or loss",
-     "Five statements plus the notes",
-     "Only profit or loss and cash flows",
-     "Only the statement of financial position and the notes"
+     "Fair presentation",
+     "The accrual basis",
+     "Materiality",
+     "Frequency"
     ],
     "a": 1,
+    "ref": "IFRS 18.27",
+    "why": "The accrual basis recognises revenue when it meets its definition, not when cash arrives."
+   },
+   {
+    "q": "A small item that would change an investor's decision:",
+    "opts": [
+     "Immaterial because it is small",
+     "Material and presented",
+     "Aggregated",
+     "Removed"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.30",
+    "why": "Materiality is not size alone; an item that changes a decision is material."
+   },
+   {
+    "q": "How many statements in a complete set?",
+    "opts": [
+     "3",
+     "4",
+     "5 plus the notes",
+     "2"
+    ],
+    "a": 2,
     "ref": "IFRS 18.12",
     "why": "Financial position, profit or loss, comprehensive income, changes in equity, cash flows, and the notes."
+   },
+   {
+    "q": "A company changes an accounting policy. Required:",
+    "opts": [
+     "Apply prospectively and disclose",
+     "Restate the comparative and disclose",
+     "No disclosure",
+     "Auditor consent"
+    ],
+    "a": 1,
+    "ref": "IFRS 18.38",
+    "why": "A change in policy is applied retrospectively with restated comparatives and disclosure."
    }
   ]
  }

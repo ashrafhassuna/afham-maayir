@@ -854,7 +854,7 @@ a.brand-mark:hover { color: var(--accent); text-decoration: none; }
 .explain p:last-child { margin-bottom: 0; }
 
 /* كروت الشرح: نفس المسافة اللي بين كروت المواضيع (var(--s3)) */
-.ex-wrap { display: flex; flex-direction: column; gap: var(--s3); }
+.ex-wrap { display: flex; flex-direction: column; gap: var(--s4); }
 
 /* فاصل قسم جوه شرح الموضوع: اسم القسم زي ما المعيار سماه (النطاق، التعريفات،
    قياس المخزون، الاعتراف كمصروف، الإفصاح). بيظهر في الموضوعات اللي فيها أقسام بس. */

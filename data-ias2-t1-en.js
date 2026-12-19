@@ -1,4 +1,4 @@
-/* IAS 2 — English mirror of data-ias2-t1.js */
+/* IAS2 — English mirror of data-ias2-t1.js */
 window.IAS2_EN = window.IAS2_EN || { topics: [], exam: null };
 
 window.IAS2_EN.topics[0] = {
@@ -49,34 +49,69 @@ window.IAS2_EN.topics[0] = {
     "t": "The objective is not application guidance",
     "b": "It is one paragraph of logic, not implementation steps. Steps live in the sections that follow."
    }
-  ],
-  "odoo": "Nothing in Odoo is configured by the objective itself; it governs the asset-or-expense decision in every section after it."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "Cost stays an asset on the balance sheet until when?",
+    "q": "A company pays 50,000 for one year of insurance on its inventory, covering next year. Under the logic of the standard?",
     "opts": [
-     "Until the revenue it relates to is recognised",
-     "Until the end of the financial year",
-     "Until you pay the supplier invoice",
-     "Until you sell half the quantity"
+     "Full expense this year",
+     "An asset spread over the period it serves",
+     "Added to the cost of inventory",
+     "Deferred until the goods are sold"
     ],
-    "a": 0,
+    "a": 1,
     "ref": "IAS 2.1",
-    "why": "The standard says the primary issue is the amount of cost recognised as an asset and carried forward until the related revenues are recognised. Not the payment date, not the balance sheet date."
+    "why": "Cost stays an asset until the revenue it relates to is recognised. Next year's insurance is not this year's expense, and it is not part of inventory cost."
    },
    {
-    "q": "Which of these does the standard NOT provide?",
+    "q": "Goods costing 100 with an expected selling price of 80 are carried at cost. The effect?",
     "opts": [
-     "How to determine cost",
-     "How to recognise cost as an expense",
-     "How to assign cost through cost formulas",
-     "How to compute tax on profits"
+     "No effect on profit",
+     "Inventory and profit are both overstated by 20 per unit",
+     "Expense rises by 20",
+     "Liabilities fall"
     ],
-    "a": 3,
+    "a": 1,
     "ref": "IAS 2.1",
-    "why": "It provides three things only: determination of cost, recognition as an expense including write-downs, and cost formulas. Tax on profits is a different standard."
+    "why": "Cost stays an asset only if it is recoverable. Carrying an unrecoverable cost inflates inventory and profit together."
+   },
+   {
+    "q": "A company expenses every cost immediately. The effect across two years?",
+    "opts": [
+     "Profit is right in both years",
+     "Profit is understated this year and overstated next year when the goods are sold",
+     "Inventory inflates",
+     "No difference, the total is the same"
+    ],
+    "a": 1,
+    "ref": "IAS 2.1",
+    "why": "Expensing early shifts profit between years: this year is punished and next year is credited for work done before."
+   },
+   {
+    "q": "Which sentence states the objective of the standard?",
+    "opts": [
+     "Determining the expected selling price",
+     "Determining the amount of cost recognised as an asset and carried forward until the related revenue is recognised",
+     "Setting a profit margin per product",
+     "Setting the purchasing policy"
+    ],
+    "a": 1,
+    "ref": "IAS 2.1",
+    "why": "That is the objective as written: the primary issue is the amount of cost recognised as an asset and carried forward until the related revenues are recognised."
+   },
+   {
+    "q": "Why does the standard require a write-down to net realisable value?",
+    "opts": [
+     "To reduce tax",
+     "So an asset is not carried above the amount recoverable",
+     "To increase profit",
+     "To align cost formulas"
+    ],
+    "a": 1,
+    "ref": "IAS 2.1",
+    "why": "If cost exceeds what will be recovered, the asset is carried above its recoverable amount; the write-down brings it back."
    }
   ]
  }
@@ -94,11 +129,6 @@ window.IAS2_EN.topics[1] = {
    "Financial instruments go to IFRS 9; biological assets and produce at harvest go to IAS 41.",
    "Producers of agriculture and minerals, and broker-traders, are out of measurement only, when they measure at NRV or fair value less costs to sell."
   ]
- },
- "episode": {
-  "n": 1,
-  "name": "Scope and definitions",
-  "video": "1xNdD6MjUkWAyN-mjyG7ihy1LvgZl2EwE"
  },
  "paras": [
   "IAS 2.2",
@@ -140,34 +170,69 @@ window.IAS2_EN.topics[1] = {
     "t": "The exception read as cancelling the standard",
     "b": "It removes measurement only. Recognition as an expense and disclosure still come from IAS 2."
    }
-  ],
-  "odoo": "If you carry agricultural produce or minerals at NRV, give them their own product category in Odoo (Inventory → Configuration → Product Categories) so they do not mix with cost-measured inventory."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "Inventory that is a financial instrument is accounted for under:",
+    "q": "A company holds bonds in a trading portfolio. That portfolio is accounted for under:",
     "opts": [
-     "IAS 2",
-     "IFRS 9",
+     "IAS 2, because it is held for sale",
+     "IFRS 9, because these are financial instruments",
      "IAS 41",
      "IAS 16"
     ],
     "a": 1,
     "ref": "IAS 2.2",
-    "why": "The standard explicitly excludes financial instruments and points to IAS 32 and IFRS 9. IAS 41 is agriculture, IAS 16 is property, plant and equipment."
+    "why": "The standard excludes financial instruments outright and points to IFRS 9, even for a trading house."
    },
    {
-    "q": "Agricultural produce after harvest is measured at NRV. That exception is from:",
+    "q": "A farm sells harvested produce under a forward contract. Measurement?",
     "opts": [
-     "The whole standard",
-     "The measurement requirements only",
-     "The disclosure requirements only",
-     "No exception: it is measured at cost"
+     "At growing cost",
+     "At net realisable value, with the change in profit or loss",
+     "At fair value with no adjustment",
+     "At the lower of cost and NRV"
+    ],
+    "a": 1,
+    "ref": "IAS 2.3",
+    "why": "Produce after harvest is measured at NRV when sale is assured, and the change goes to profit or loss in the period."
+   },
+   {
+    "q": "Same produce, but no forward contract and no active market. Measurement?",
+    "opts": [
+     "NRV anyway",
+     "The lower of cost and NRV like any inventory",
+     "Fair value less costs to sell",
+     "Market price with no costs"
     ],
     "a": 1,
     "ref": "IAS 2.4",
-    "why": "Such inventories are excluded from only the measurement requirements. Recognition as an expense and disclosure still come from IAS 2."
+    "why": "The exception runs only when sale is assured. Otherwise there is no exception and the standard applies."
+   },
+   {
+    "q": "What exactly does the exception in paragraphs 3-5 remove?",
+    "opts": [
+     "The whole standard",
+     "The measurement requirements only",
+     "Disclosure only",
+     "Recognition as an expense"
+    ],
+    "a": 1,
+    "ref": "IAS 2.4",
+    "why": "Such inventories are excluded from the measurement requirements only; recognition as an expense and disclosure still come from IAS 2."
+   },
+   {
+    "q": "A commodity broker-trader measures at fair value less costs to sell. Where does the change go?",
+    "opts": [
+     "Equity",
+     "Profit or loss in the period of the change",
+     "Other comprehensive income",
+     "Closing inventory only"
+    ],
+    "a": 1,
+    "ref": "IAS 2.3",
+    "why": "Changes in fair value less costs to sell are recognised in profit or loss in the period of the change."
    }
   ]
  }
@@ -238,51 +303,69 @@ window.IAS2_EN.topics[2] = {
     "b": "If that is the company's ordinary activity, it is inventory. The same asset held for use in operations is a fixed asset. Held for renting out and investment, it is investment property."
    }
   ],
-  "mismatches": [
-   {
-    "t": "Odoo does not calculate NRV",
-    "b": "The system shows carrying value at cost only. There is no field for net realisable value and no automatic comparison. So applying ¶9 has to come out of a report outside the system, followed by a manual adjustment to inventory."
-   }
-  ],
-  "odoo": "Inventory → Reporting → Valuation shows carrying value using the costing method you chose. NRV is not calculated automatically."
+  "mismatches": []
  },
  "quiz": {
   "theory": [
    {
-    "q": "Which of these is not inventory under the Standard?",
+    "q": "Goods held on consignment in your warehouse belong to a supplier. Whose inventory are they?",
     "opts": [
-     "Goods bought for resale",
-     "Raw materials waiting for production",
-     "Company equipment rented out to others",
-     "Finished goods not yet sold"
+     "Yours, because they are in your warehouse",
+     "The owner's (the supplier)",
+     "Nobody's",
+     "Split between you"
+    ],
+    "a": 1,
+    "ref": "IAS 2.6",
+    "why": "The standard judges by nature, ownership and purpose, not location. Consigned goods are the owner's inventory."
+   },
+   {
+    "q": "Spare parts for machinery, useful for 5 years, not part of production. Classified as:",
+    "opts": [
+     "Inventory because they are in the store",
+     "Property, plant and equipment because they serve more than one period",
+     "An expense immediately",
+     "An intangible"
+    ],
+    "a": 1,
+    "ref": "IAS 2.6",
+    "why": "Purpose and use decide. What serves several periods and is not part of production is a fixed asset."
+   },
+   {
+    "q": "Cost 500, expected selling price 700, completion 150, selling costs 80. NRV?",
+    "opts": [
+     "700",
+     "620",
+     "470",
+     "550"
     ],
     "a": 2,
-    "why": "Equipment rented out to others is a fixed asset that is depreciated, not inventory. Inventory is assets held for sale, in the process of production for sale, or materials to be consumed in production or in a service.",
-    "ref": "IAS 2.6"
+    "ref": "IAS 2.6",
+    "why": "NRV = 700 − 150 − 80 = 470. The selling price alone is not NRV."
    },
    {
-    "q": "Net realisable value (NRV) equals?",
+    "q": "Same example: is there a write-down?",
     "opts": [
-     "The estimated selling price",
-     "The estimated selling price less costs of completion and costs of sale",
-     "Fair value less costs of sale",
-     "Cost less depreciation"
+     "No, the selling price is above cost",
+     "Yes, 30",
+     "Yes, 150",
+     "No comparison is needed"
     ],
     "a": 1,
-    "why": "NRV is the estimated selling price in the ordinary course of business, less the costs of completion, less the costs necessary to make the sale.",
-    "ref": "IAS 2.6"
+    "ref": "IAS 2.9",
+    "why": "Cost 500 against NRV 470 gives a write-down of 30. The comparison is with NRV, not with the selling price."
    },
    {
-    "q": "What is the difference between NRV and fair value?",
+    "q": "Fair value differs from NRV because fair value:",
     "opts": [
-     "No difference, it is the same figure",
-     "Fair value is market based and governed by IFRS 13, while NRV is tied to the company's own costs",
-     "NRV is always higher",
-     "Fair value is only used in an active market"
+     "Deducts completion and selling costs",
+     "Is a market price between market participants, not your number after your costs",
+     "Is always higher",
+     "Is computed per unit"
     ],
     "a": 1,
-    "why": "Fair value is an exit price between market participants at the measurement date (IFRS 13). NRV is the company's estimated selling price less the costs of completion and sale.",
-    "ref": "IAS 2.6"
+    "ref": "IAS 2.6",
+    "why": "Fair value is a market price in an orderly transaction; NRV is your own number after completion and selling costs."
    }
   ]
  }

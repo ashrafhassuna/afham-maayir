@@ -1,4 +1,4 @@
-/* IFRS 15 — English mirror of data-ifrs15-t3.js */
+/* IFRS15 — English mirror of data-ifrs15-t3.js */
 window.IFRS15_EN = window.IFRS15_EN || { topics: [], exam: null };
 
 window.IFRS15_EN.topics[3] = {
@@ -109,48 +109,71 @@ window.IFRS15_EN.topics[3] = {
   "mismatches": [
    {
     "t": "The commission on the order",
-    "b": "In Odoo a commission may be calculated on the invoice. For accounting it has to be recorded as an asset when the contract is signed and amortised alongside revenue, not expensed with the invoice."
+    "b": "A commission may be calculated on the invoice, but for accounting it has to be recorded as an asset when the contract is signed and amortised with the revenue, not expensed with the invoice."
    }
-  ],
-  "odoo": "If you pay commissions from the system, tie them to the sales order and the contract date. Where payment runs through payroll, accrue the amount to a contract costs account so that the amortisation runs correctly."
+  ]
  },
  "quiz": {
   "theory": [
    {
-    "q": "An incremental cost of obtaining a contract is recorded:",
+    "q": "A 5% sales commission payable only if the contract is won. When is it capitalised?",
     "opts": [
-     "As an expense immediately",
-     "As an asset if it is expected to be recovered",
-     "As deferred revenue",
-     "As a reduction of revenue"
+     "Never",
+     "When recovery is expected, then amortised over the contract",
+     "Always",
+     "Only if longer than a year"
     ],
     "a": 1,
-    "why": "The Standard requires incremental costs of obtaining a contract to be recognised as an asset if they are expected to be recovered, such as a sales commission.",
-    "ref": "IFRS 15.91"
+    "ref": "IFRS 15.91",
+    "why": "Incremental costs of obtaining a contract are capitalised when expected to be recovered."
    },
    {
-    "q": "Fixed salaries of the sales team:",
+    "q": "A design cost specific to this contract that generates resources used in fulfilling it:",
     "opts": [
-     "Are an asset amortised over the contract term",
-     "Are an expense of the period because they are not incremental",
-     "Are capitalised if the contract is long",
-     "Are deducted from revenue"
+     "An expense",
+     "Capitalised as a cost to fulfil the contract",
+     "Billed to the customer immediately",
+     "Deferred until invoicing"
     ],
     "a": 1,
-    "why": "An incremental cost is one that would not have been incurred had the contract not been obtained. Fixed salaries are incurred either way, so they are an expense.",
-    "ref": "IFRS 15.92"
+    "ref": "IFRS 15.95",
+    "why": "Costs to fulfil are capitalised when they relate to a specific contract and generate resources used to fulfil it."
    },
    {
-    "q": "Costs of fulfilling a contract are recognised as an asset if:",
+    "q": "General administration costs incurred whether or not the contract is won:",
     "opts": [
-     "They relate to a contract, generate resources for future use, and are expected to be recovered",
-     "Any cost you spend on the contract",
-     "They exceed 10% of the contract value",
-     "The customer approved them"
+     "Capitalised",
+     "Expensed",
+     "Charged to the contract",
+     "Allocated to customers"
     ],
-    "a": 0,
-    "why": "All three conditions together, and provided the cost is not within the scope of another standard such as IAS 2, IAS 16 or IAS 38.",
-    "ref": "IFRS 15.95"
+    "a": 1,
+    "ref": "IFRS 15.93",
+    "why": "A cost that would have been incurred regardless is not incremental to obtaining the contract, so it is expensed."
+   },
+   {
+    "q": "The contract cost asset is amortised:",
+    "opts": [
+     "At once",
+     "Over the period the related goods or services transfer",
+     "As depreciation",
+     "At year end"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.99",
+    "why": "Amortisation follows the pattern of transfer of the goods or services to which the asset relates."
+   },
+   {
+    "q": "There is evidence the contract cost asset will not be recovered. Required:",
+    "opts": [
+     "Defer the loss",
+     "Recognise an impairment loss in the period",
+     "Reclassify to inventory",
+     "Revalue it"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.101",
+    "why": "Where recovery is not expected the asset is impaired and the loss goes to profit or loss."
    }
   ],
   "practical": {
@@ -301,51 +324,69 @@ window.IFRS15_EN.topics[4] = {
     "b": "The Standard does not prohibit a different label in the statement of financial position, provided you disclose enough to distinguish receivables from contract assets."
    }
   ],
-  "mismatches": [
-   {
-    "t": "Odoo shows it all in receivables",
-    "b": "Customer balances in Odoo aggregate invoices. A contract asset (work done but not invoiced) will not appear there, so you need a separate account and a periodic review of the difference."
-   }
-  ],
-  "odoo": "Use separate contract asset and contract liability accounts in the chart of accounts, and do not record deposits to the revenue account, so the reports stay right."
+  "mismatches": []
  },
  "quiz": {
   "theory": [
    {
-    "q": "The customer pays in advance before the service is performed. What is presented?",
+    "q": "Work done, not yet invoiced, and the customer is obliged to pay. That is:",
     "opts": [
-     "Revenue",
-     "A contract liability",
+     "A receivable",
      "A contract asset",
+     "A contract liability",
+     "Inventory"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.105",
+    "why": "A contract asset is a right to consideration for performance completed before billing; a receivable is unconditional."
+   },
+   {
+    "q": "A deposit received before work starts:",
+    "opts": [
+     "A contract asset",
+     "A contract liability",
+     "Revenue",
      "A receivable"
     ],
     "a": 1,
-    "why": "Payment before performance is presented as a contract liability, because it is an obligation to transfer goods or services for consideration already received.",
-    "ref": "IFRS 15.106"
+    "ref": "IFRS 15.106",
+    "why": "Collecting before performance is a contract liability, an obligation to transfer goods or services."
    },
    {
-    "q": "The basic difference between a contract asset and a receivable:",
+    "q": "The difference between a contract asset and a receivable:",
     "opts": [
-     "There is no difference",
-     "A receivable is an unconditional right, while a contract asset is conditional on something other than the passage of time",
-     "A contract asset is never measured",
-     "A receivable is recorded in income"
+     "None",
+     "A contract asset is conditional on further performance; a receivable is unconditional",
+     "Contract assets are for suppliers",
+     "Receivables are for long contracts"
     ],
     "a": 1,
-    "why": "An unconditional right is one where the passage of time alone makes it due (a receivable); anything else is a contract asset.",
-    "ref": "IFRS 15.107"
+    "ref": "IFRS 15.105",
+    "why": "A receivable is an unconditional right to payment; a contract asset depends on further performance or acceptance."
    },
    {
-    "q": "A contract asset is assessed for impairment:",
+    "q": "A contract expected to be loss-making, with work started:",
     "opts": [
-     "There is no assessment",
-     "Under IFRS 9",
-     "Under IAS 2",
-     "Only under IAS 36"
+     "Defer the loss",
+     "A provision for the onerous contract in the period",
+     "Reclassify to inventory",
+     "No treatment"
     ],
     "a": 1,
-    "why": "The Standard requires a contract asset to be assessed for impairment under IFRS 9, with measurement, presentation and disclosure on the same basis as a financial asset.",
-    "ref": "IFRS 15.107"
+    "ref": "IAS 37.66",
+    "why": "Expected contract losses are treated as an onerous contract provision under IAS 37."
+   },
+   {
+    "q": "Contract balances are presented:",
+    "opts": [
+     "Merged with trade receivables",
+     "Separately, or with enough disclosure to distinguish them",
+     "In equity",
+     "In the notes only"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.105",
+    "why": "The standard requires receivables and contract assets and liabilities to be distinguishable."
    }
   ],
   "practical": {
@@ -395,6 +436,35 @@ window.IFRS15_EN.topics[4] = {
    ],
    "note": "A contract asset is not a receivable: the conditions for invoicing are not yet met. Once the invoice is issued it becomes a receivable."
   }
+ },
+ "calc": {
+  "title": "Contract balances in the example",
+  "rows": [
+   [
+    "1) Deposit collected before performance",
+    "300,000"
+   ],
+   [
+    "2) Contract liability after collection = 300,000",
+    "300,000"
+   ],
+   [
+    "3) Work performed before invoicing",
+    "150,000"
+   ],
+   [
+    "4) Contract asset = 150,000",
+    "150,000"
+   ],
+   [
+    "5) Net contract balance = 300,000 − 150,000",
+    "150,000"
+   ]
+  ],
+  "total": [
+   "Total contract balances (300,000 + 150,000)",
+   "450,000"
+  ]
  }
 };
 
@@ -457,51 +527,69 @@ window.IFRS15_EN.topics[5] = {
     "b": "Where the remaining obligation is for a year or less, you may use the disclosure expedient, stating that you have done so."
    }
   ],
-  "mismatches": [
-   {
-    "t": "The ready made reports in Odoo",
-    "b": "Revenue reports in Odoo show what has been invoiced. The required disclosure starts from revenue recognised for accounting, and the gap between the two is contract assets and liabilities."
-   }
-  ],
-  "odoo": "Prepare a monthly report comparing revenue recognised with revenue invoiced, and let the difference show as a contract asset or liability. That report is the base you write the disclosure from."
+  "mismatches": []
  },
  "quiz": {
   "theory": [
    {
-    "q": "The objective of the revenue disclosure is:",
+    "q": "Performance obligations not yet satisfied:",
     "opts": [
-     "To show profit only",
-     "For the reader to understand the nature, amount, timing and uncertainty of revenue and cash flows",
-     "Tax compliance",
-     "To reduce revenue"
+     "Not disclosed",
+     "Disclose the transaction price allocated to them",
+     "Disclose only when satisfied",
+     "Disclose in equity"
     ],
     "a": 1,
-    "why": "The objective is to enable readers of the financial statements to understand the nature, amount, timing and uncertainty of revenue and cash flows from contracts with customers.",
-    "ref": "IFRS 15.110"
+    "ref": "IFRS 15.120",
+    "why": "The standard requires disclosure of the transaction price allocated to remaining performance obligations, with a practical expedient for a year or less."
    },
    {
-    "q": "Revenue from contracts with customers is disclosed:",
+    "q": "Revenue must be disaggregated by:",
     "opts": [
-     "Combined with other income",
-     "Separately from any other source of revenue",
-     "Net of expenses",
-     "In the notes only"
+     "Branches only",
+     "How, when and what was transferred",
+     "Contract size",
+     "Customer type only"
     ],
     "a": 1,
-    "why": "The Standard requires revenue from contracts with customers to be disclosed separately from other sources of revenue, and impairment losses on receivables and contract assets separately as well.",
-    "ref": "IFRS 15.113"
+    "ref": "IFRS 15.114",
+    "why": "Disaggregation shows how the nature, timing and amount of revenue are affected by economic factors."
    },
    {
-    "q": "The disclosure of remaining performance obligations includes:",
+    "q": "A company uses the practical expedient for remaining obligations of a year or less. It must:",
     "opts": [
-     "The aggregate transaction price allocated to unperformed obligations and when it is expected to be recognised",
-     "The value of inventory",
-     "The number of employees",
-     "Selling expenses"
+     "Say that it used it",
+     "Say nothing",
+     "Disclose the full amount",
+     "Obtain auditor consent"
     ],
     "a": 0,
-    "why": "The disclosure includes the aggregate amount remaining and an explanation of when it will be recognised, either in quantitative time bands or as qualitative information.",
-    "ref": "IFRS 15.120"
+    "ref": "IFRS 15.122",
+    "why": "The expedient is available, but its use must be stated."
+   },
+   {
+    "q": "Significant judgements in applying the standard, such as the timing of satisfaction:",
+    "opts": [
+     "Not disclosed",
+     "Disclosed with the amounts involved",
+     "Disclosed only if large",
+     "Disclosed to the board"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.123",
+    "why": "Significant judgements and the amounts involved are disclosed in the notes."
+   },
+   {
+    "q": "The movement in contract balances between periods shows:",
+    "opts": [
+     "Nothing useful",
+     "The relationship between recognition and collection, and the quality of earnings",
+     "Liquidity only",
+     "Company size"
+    ],
+    "a": 1,
+    "ref": "IFRS 15.118",
+    "why": "The movement reveals the gap between revenue recognised and cash collected, a key quality-of-earnings signal."
    }
   ],
   "practical": {
