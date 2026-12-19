@@ -118,7 +118,7 @@ window.IAS2_EN.topics[3] = {
   "The question that settles directly attributable",
   "A discount reduces cost, it is not income",
   "Tax you will recover is not cost",
-  "The episode example, slowly",
+  "The example, slowly, step by step",
   "Step 1: start from the invoice and take off the discount",
   "Step 2: add what you paid to get the goods in",
   "Step 3: add them up",
