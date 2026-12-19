@@ -11,11 +11,21 @@ const root = __dirname;
 global.window = {};
 global.registerStandard = function () {};
 const load = (f) => require(path.join(root, f));
-["data-ias2", "data-ias2-t1", "data-ias2-t2", "data-ias2-t3", "data-ias2-exam",
- "data-ifrs15", "data-ifrs15-t1", "data-ifrs15-t2", "data-ifrs15-t3", "data-ifrs15-exam",
- "data-ias2-t1-en", "data-ias2-t2-en", "data-ias2-t3-en", "data-ias2-exam-en",
- "data-ifrs15-t1-en", "data-ifrs15-t2-en", "data-ifrs15-t3-en", "data-ifrs15-exam-en",
- "data-en"].forEach(load);
+/* الملفات بتتقري من index.html نفسه، زي check-reconcile: أي معيار جديد يتضاف
+   بملفاته وسطور script بتاعته، والفحص بيغطيه أوتوماتيك — مفيش قائمة ثابتة هنا. */
+const scriptFiles = [];
+{
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const re = /<script[^>]+src=["']([^"']+)["']/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const f = m[1].replace(/^\.?\//, "");
+    if (/^https?:/i.test(f)) continue;
+    if (f === "app.js") continue;
+    if (fs.existsSync(path.join(root, f))) scriptFiles.push(f);
+  }
+}
+scriptFiles.forEach(load);
 
 const AR = /[\u0600-\u06FF]/;
 const problems = [];
@@ -65,10 +75,10 @@ function compare(arNode, enNode, label) {
   }
 }
 
-const pairs = [
-  ["ias2", window.IAS2, window.IAS2_EN],
-  ["ifrs15", window.IFRS15, window.IFRS15_EN]
-];
+/* كل معيار ليه طبقة إنجليزية بجواره: window.X و window.X_EN */
+const pairs = Object.keys(window)
+  .filter((k) => /^[A-Z0-9_]+$/.test(k) && !/_EN$/.test(k) && window[k] && Array.isArray(window[k].topics))
+  .map((k) => [k.toLowerCase(), window[k], window[k + "_EN"]]);
 pairs.forEach(([slug, ar, en]) => {
   if (!en) return problems.push(slug + ": no English layer loaded");
   compare(ar, en, slug);
